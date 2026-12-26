@@ -17,12 +17,38 @@ def c(s):
     return BT + s + BT
 
 
+EXAMPLE_MAP = {
+    "spec2stateful": "ls13-trial-eligibility",
+    "world_model": "ls08-microscope-control",
+    "toolgraph_mcp": "ls09-assay-toolchain",
+    "procedural": "ls10-trial-randomization",
+    "selfplay": "ls11-dose-selfplay",
+    "difficulty_adapt": "ls07-panel-difficulty",
+    "verifier_synth": "ls05-variant-filter",
+    "experience_traj": "ls06-fastq-qc",
+    "domain_vertical": "ls15-docking-rank",
+}
+
+
+def example_dir(mid):
+    p = os.path.join(ROOT, "examples", mid)
+    if os.path.isdir(p):
+        return p
+    alt = EXAMPLE_MAP.get(mid)
+    if alt and os.path.isdir(os.path.join(ROOT, "examples", alt)):
+        return os.path.join(ROOT, "examples", alt)
+    return None
+
+
 def read_json(p, default=None):
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
 
 
 def example_summary(mid):
-    ex = os.path.join(ROOT, "examples", mid)
+    ex = example_dir(mid)
+    if ex is None:
+        return {"meta": {"env_id": "(历史快照)", "tools": []}, "checks": [], "n_steps": 0,
+                "dir": "skills/envdream-" + mid + "/references/worked-example.md"}
     meta = read_json(os.path.join(ex, "env.json"), {}) or {}
     sol = read_json(os.path.join(ex, "solution.json"), []) or []
     checks_path = os.path.join(ex, "checks.py")
@@ -169,7 +195,9 @@ def method_skill_md(m, k):
 
 def worked_example_md(m):
     mid = m["id"]
-    ex = os.path.join(ROOT, "examples", mid)
+    ex = example_dir(mid)
+    if ex is None:
+        return None
     L = ["# 参考示例：%s" % mid, ""]
     for f in ["env.json", "scenario.json", "solution.json", "env.py", "checks.py"]:
         p = os.path.join(ex, f)
@@ -240,8 +268,10 @@ def main():
         os.makedirs(os.path.join(d, "references"), exist_ok=True)
         with open(os.path.join(d, "SKILL.md"), "w", encoding="utf-8") as f:
             f.write(method_skill_md(m, k))
-        with open(os.path.join(d, "references", "worked-example.md"), "w", encoding="utf-8") as f:
-            f.write(worked_example_md(m))
+        we = worked_example_md(m)
+        if we is not None:
+            with open(os.path.join(d, "references", "worked-example.md"), "w", encoding="utf-8") as f:
+                f.write(we)
         knowledge_json[mid] = {
             "method_id": mid, "name": m["name"], "skill": "envdream-" + mid,
             "mcp_server": "envdream-" + mid,
