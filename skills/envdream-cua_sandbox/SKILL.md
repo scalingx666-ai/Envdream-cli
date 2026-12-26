@@ -104,10 +104,10 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/cua_sandbox`
-- env_id：`tiny_desktop`；工具：`click`, `open_app`, `snapshot`, `type_text`
-- checks（5 个）：`check_notes_saved`, `check_dark_mode_on`, `check_save_clicked`, `check_toggle_clicked`, `check_foreground_is_settings`
-- solution 步数：5；完整文件见 `references/worked-example.md`
+- 目录：`skills/envdream-cua_sandbox/references/worked-example.md`
+- env_id：`(历史快照)`；工具：
+- checks（0 个）：
+- solution 步数：0；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
 

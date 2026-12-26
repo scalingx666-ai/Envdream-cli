@@ -45,7 +45,7 @@ def _entries(root):
 def _parse_count(intent, default=4):
     m = re.search(r"(\d+)\s*(?:个|道|条|份|题)", intent)
     if m:
-        return max(1, min(12, int(m.group(1))))
+        return max(1, min(50, int(m.group(1))))
     for ch, n in CN_NUM.items():
         for suffix in ("个", "道", "题", "份", "条"):
             if ch + suffix in intent:
