@@ -104,10 +104,10 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/web2replica`
-- env_id：`bookharbor_web`；工具：`browse`, `submit`, `view_cart`
-- checks（5 个）：`check_order_created`, `check_money_correct`, `check_stock_decremented`, `check_cart_cleared`, `check_order_paid`
-- solution 步数：5；完整文件见 `references/worked-example.md`
+- 目录：`skills/envdream-web2replica/references/worked-example.md`
+- env_id：`(历史快照)`；工具：
+- checks（0 个）：
+- solution 步数：0；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
 

@@ -101,10 +101,10 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/world_model`
-- env_id：`datacenter_plant`；工具：`control`, `observe`
-- checks（5 个）：`check_temp_target`, `check_humidity_target`, `check_alarm_off`, `check_budget_respected`, `check_dynamics_consistent`
-- solution 步数：3；完整文件见 `references/worked-example.md`
+- 目录：`examples/ls08-microscope-control`
+- env_id：`ls08_microscope_control`；工具：`control`, `observe`
+- checks（4 个）：`check_focus_target`, `check_temp_target`, `check_budget_and_steps`, `check_in_focus_flag`
+- solution 步数：4；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
 
