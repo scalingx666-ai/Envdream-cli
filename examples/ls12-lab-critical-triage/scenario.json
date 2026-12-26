@@ -1,0 +1,52 @@
+{
+  "task": "按检验科危急值 SOP 分诊 4 条化验（L1 K+ 6.2、L2 Na+ 128、L3 Glucose 22.0、L4 Hb 6.5）：先用 triage(lab_id, level) 给出正确级别（normal/abnormal/critical，必须与参考区间和危急阈值算出的结果一致），再对 critical 的化验调用 notify(lab_id) 上报危急值。",
+  "initial_state": {
+    "labs": {
+      "L1": {
+        "test": "K+",
+        "value": 6.2,
+        "low": 3.5,
+        "high": 5.1,
+        "crit_low": 2.5,
+        "crit_high": 6,
+        "status": "pending",
+        "level": null,
+        "notified": false
+      },
+      "L2": {
+        "test": "Na+",
+        "value": 128,
+        "low": 135,
+        "high": 145,
+        "crit_low": 120,
+        "crit_high": 160,
+        "status": "pending",
+        "level": null,
+        "notified": false
+      },
+      "L3": {
+        "test": "Glucose",
+        "value": 22,
+        "low": 3.9,
+        "high": 6.1,
+        "crit_low": 2.8,
+        "crit_high": 25,
+        "status": "pending",
+        "level": null,
+        "notified": false
+      },
+      "L4": {
+        "test": "Hb",
+        "value": 6.5,
+        "low": 12,
+        "high": 17.5,
+        "crit_low": 7,
+        "crit_high": 20,
+        "status": "pending",
+        "level": null,
+        "notified": false
+      }
+    },
+    "audit": []
+  }
+}

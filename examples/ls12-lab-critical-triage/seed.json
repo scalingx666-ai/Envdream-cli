@@ -1,0 +1,11 @@
+{
+  "id": "ls12-lab-critical-triage",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "检验科危急值分诊（分级 + 上报 + 审计）",
+  "hint": "state labs{id:{test,value,low,high,crit_low,crit_high,status,level,notified}}, audit[]; tools list_labs/triage/notify; 分级按阈值算、仅 critical 可 notify。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

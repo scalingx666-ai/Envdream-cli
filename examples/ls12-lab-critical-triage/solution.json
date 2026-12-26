@@ -1,0 +1,42 @@
+[
+  {
+    "tool": "triage",
+    "args": {
+      "lab_id": "L1",
+      "level": "critical"
+    }
+  },
+  {
+    "tool": "triage",
+    "args": {
+      "lab_id": "L2",
+      "level": "abnormal"
+    }
+  },
+  {
+    "tool": "triage",
+    "args": {
+      "lab_id": "L3",
+      "level": "abnormal"
+    }
+  },
+  {
+    "tool": "triage",
+    "args": {
+      "lab_id": "L4",
+      "level": "critical"
+    }
+  },
+  {
+    "tool": "notify",
+    "args": {
+      "lab_id": "L1"
+    }
+  },
+  {
+    "tool": "notify",
+    "args": {
+      "lab_id": "L4"
+    }
+  }
+]

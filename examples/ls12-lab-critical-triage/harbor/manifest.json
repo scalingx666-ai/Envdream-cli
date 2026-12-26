@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls12_lab_critical_triage",
+      "task_dir": "examples/ls12-lab-critical-triage/harbor/ls12_lab_critical_triage",
+      "method_id": "domain_vertical",
+      "domain": "life_science",
+      "run_dir": "examples/ls12-lab-critical-triage",
+      "env_id": "ls12_lab_critical_triage",
+      "record_id": "ls12-lab-critical-triage",
+      "tools": [
+        "list_labs",
+        "notify",
+        "triage"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

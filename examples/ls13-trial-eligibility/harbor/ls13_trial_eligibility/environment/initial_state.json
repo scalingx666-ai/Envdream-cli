@@ -1,0 +1,50 @@
+{
+  "subjects": {
+    "S1": {
+      "age": 45,
+      "egfr": 60,
+      "prior_lines": 0,
+      "pregnant": false,
+      "status": "pending",
+      "verdict": null,
+      "enrolled": false
+    },
+    "S2": {
+      "age": 17,
+      "egfr": 60,
+      "prior_lines": 0,
+      "pregnant": false,
+      "status": "pending",
+      "verdict": null,
+      "enrolled": false
+    },
+    "S3": {
+      "age": 52,
+      "egfr": 30,
+      "prior_lines": 0,
+      "pregnant": false,
+      "status": "pending",
+      "verdict": null,
+      "enrolled": false
+    },
+    "S4": {
+      "age": 60,
+      "egfr": 80,
+      "prior_lines": 1,
+      "pregnant": false,
+      "status": "pending",
+      "verdict": null,
+      "enrolled": false
+    },
+    "S5": {
+      "age": 33,
+      "egfr": 55,
+      "prior_lines": 0,
+      "pregnant": true,
+      "status": "pending",
+      "verdict": null,
+      "enrolled": false
+    }
+  },
+  "audit": []
+}
