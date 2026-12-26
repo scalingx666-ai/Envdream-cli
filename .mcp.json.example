@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "envdream": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "/abs/path/envdream-cli/mcp_server/server.py",
+        "--root",
+        "/abs/path/envdream-cli",
+        "--run",
+        "/abs/path/envdream-cli/examples/world_model",
+        "--export",
+        "/abs/path/envdream-cli/datasets/examples.jsonl"
+      ],
+      "enabled": true
+    }
+  }
+}
