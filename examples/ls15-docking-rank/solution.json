@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "evaluate",
+    "args": {
+      "candidate_id": "C1"
+    }
+  },
+  {
+    "tool": "evaluate",
+    "args": {
+      "candidate_id": "C5"
+    }
+  },
+  {
+    "tool": "select",
+    "args": {
+      "candidate_id": "C1"
+    }
+  },
+  {
+    "tool": "select",
+    "args": {
+      "candidate_id": "C5"
+    }
+  },
+  {
+    "tool": "finalize",
+    "args": {}
+  }
+]

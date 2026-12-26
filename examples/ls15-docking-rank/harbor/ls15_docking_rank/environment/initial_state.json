@@ -1,0 +1,37 @@
+{
+  "thresholds": {
+    "dock_score_max": -7.5,
+    "hbond_min": 2,
+    "clogp_max": 3.5
+  },
+  "candidates": {
+    "C1": {
+      "dock_score": -8.2,
+      "hbond": 3,
+      "clogp": 2.1
+    },
+    "C2": {
+      "dock_score": -6.9,
+      "hbond": 3,
+      "clogp": 1.5
+    },
+    "C3": {
+      "dock_score": -7.8,
+      "hbond": 1,
+      "clogp": 2
+    },
+    "C4": {
+      "dock_score": -9.1,
+      "hbond": 2,
+      "clogp": 3.8
+    },
+    "C5": {
+      "dock_score": -7.6,
+      "hbond": 2,
+      "clogp": 3
+    }
+  },
+  "selected": [],
+  "finalized": false,
+  "log": []
+}

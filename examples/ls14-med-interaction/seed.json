@@ -1,0 +1,11 @@
+{
+  "id": "ls14-med-interaction",
+  "method": "spec2stateful",
+  "family": "规格→有状态工具环境",
+  "topic": "处方药物相互作用审核（定级 + 决策）",
+  "hint": "state orders{id:{drugs[],status,decision,severity}}, audit[], 相互作用表; tools list_orders/assess/resolve; major 仅可 reject。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

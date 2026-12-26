@@ -1,0 +1,11 @@
+{
+  "id": "ls15-docking-rank",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "分子对接候选筛选（三阈值 + finalize）",
+  "hint": "state thresholds, candidates{id:{dock_score,hbond,clogp}}, selected[], finalized; tools list_candidates/evaluate/select/finalize。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

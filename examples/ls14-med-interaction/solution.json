@@ -1,0 +1,29 @@
+[
+  {
+    "tool": "assess",
+    "args": {
+      "order_id": "O1"
+    }
+  },
+  {
+    "tool": "resolve",
+    "args": {
+      "order_id": "O1",
+      "decision": "reject"
+    }
+  },
+  {
+    "tool": "resolve",
+    "args": {
+      "order_id": "O2",
+      "decision": "approve"
+    }
+  },
+  {
+    "tool": "resolve",
+    "args": {
+      "order_id": "O3",
+      "decision": "approve"
+    }
+  }
+]

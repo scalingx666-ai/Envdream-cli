@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls15_docking_rank",
+      "task_dir": "examples/ls15-docking-rank/harbor/ls15_docking_rank",
+      "method_id": "domain_vertical",
+      "domain": "life_science",
+      "run_dir": "examples/ls15-docking-rank",
+      "env_id": "ls15_docking_rank",
+      "record_id": "ls15-docking-rank",
+      "tools": [
+        "evaluate",
+        "finalize",
+        "list_candidates",
+        "select"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}
