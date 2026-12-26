@@ -5,133 +5,123 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1242px; height: 1660px; }
-  body {
-    font-family: "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Zen Hei", sans-serif;
-    background: #070d19;
-    color: #e8eefc;
-    position: relative;
-    overflow: hidden;
-  }
-  .bg {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(900px 620px at 85% -10%, rgba(34,211,238,.20), transparent 60%),
-      radial-gradient(760px 560px at -10% 105%, rgba(52,211,153,.16), transparent 62%),
-      linear-gradient(160deg, #0a1222 0%, #070d19 55%, #060a13 100%);
-  }
-  .grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(148,197,255,.065) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148,197,255,.065) 1px, transparent 1px);
-    background-size: 62px 62px;
-    mask-image: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25) 70%, transparent);
-  }
-  .glow { position:absolute; border-radius:50%; filter: blur(2px); }
-  .content { position: relative; padding: 66px 80px 46px; height: 100%; display: flex; flex-direction: column; }
-  .kicker { display: inline-flex; align-items: center; gap: 16px; font-size: 23px; letter-spacing: 7px; color: #7fe7d5; font-weight: 500; }
-  .kicker::before { content: ""; width: 44px; height: 3px; background: #22d3ee; border-radius: 2px; }
-  h1 { margin-top: 30px; font-size: 104px; line-height: 1.12; font-weight: 900; letter-spacing: 1px; color: #f6f9ff; }
+  body { font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif; background: #070d19; color: #e8eefc; position: relative; overflow: hidden; }
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(900px 600px at 88% -8%, rgba(34,211,238,.22), transparent 60%),
+      radial-gradient(760px 560px at -8% 105%, rgba(52,211,153,.16), transparent 62%),
+      linear-gradient(160deg, #0a1222 0%, #070d19 55%, #060a13 100%); }
+  .grid { position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(148,197,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148,197,255,.06) 1px, transparent 1px);
+      background-size: 60px 60px; mask-image: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25) 72%, transparent); }
+  .content { position: relative; padding: 60px 80px 42px; height: 100%; display: flex; flex-direction: column; }
+  .kicker { display: inline-flex; align-items: center; gap: 14px; font-size: 22px; letter-spacing: 6px; color: #7fe7d5; font-weight: 500; }
+  .kicker::before { content: ""; width: 40px; height: 3px; background: #22d3ee; border-radius: 2px; }
+  h1 { margin-top: 26px; font-size: 86px; line-height: 1.14; font-weight: 900; letter-spacing: .5px; color: #f6f9ff; }
   h1 .num { color: #22d3ee; }
-  .sub { margin-top: 22px; font-size: 33px; color: #9db4d6; font-weight: 500; letter-spacing: 1px; }
-  .sub b { color: #e8eefc; font-weight: 700; }
-  .sub .dot { color: #22d3ee; margin: 0 12px; }
-  .pipeline { margin-top: 42px; display: flex; align-items: stretch; gap: 0; }
-  .step { flex: 1; padding: 20px 8px; text-align: center; background: rgba(15, 30, 54, .78); border: 1.5px solid rgba(86, 179, 222, .34); border-radius: 14px; font-size: 27px; font-weight: 700; color: #dce8ff; display: flex; align-items: center; justify-content: center; min-height: 80px; }
-  .step.hot { border-color: rgba(34,211,238,.85); box-shadow: 0 0 0 1px rgba(34,211,238,.25), 0 10px 34px rgba(34,211,238,.14); color: #9ff3ff; }
-  .arrow { width: 40px; display:flex; align-items:center; justify-content:center; color:#22d3ee; font-size: 30px; font-weight:700; }
-  .cards { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .card { background: linear-gradient(180deg, rgba(19,36,62,.92), rgba(12,22,40,.92)); border: 1.5px solid rgba(86, 179, 222, .26); border-radius: 18px; padding: 24px 22px 22px; }
-  .card .big { font-size: 46px; font-weight: 900; color: #34e3c6; letter-spacing: 1px; }
-  .card .big small { font-size: 25px; font-weight: 700; color: #8ff0e0; margin-left: 6px; }
-  .card .cap { margin-top: 10px; font-size: 21px; color: #9bb1d0; line-height: 1.45; }
-  .strip { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; background: rgba(13, 28, 45, .82); border: 1.5px solid rgba(52, 211, 153, .42); border-radius: 16px; padding: 22px 30px; }
-  .strip .label { font-size: 26px; color: #b7f5d8; font-weight: 700; }
-  .strip .value { font-size: 29px; font-weight: 800; color: #eafff5; letter-spacing: .5px; }
+  .sub { margin-top: 20px; font-size: 30px; color: #a9bfdd; font-weight: 500; }
+  .sub b { color: #eaf2ff; font-weight: 700; }
+  .sub .dot { color: #22d3ee; margin: 0 10px; }
+  .pipeline { margin-top: 34px; display: flex; align-items: center; }
+  .step { flex: 1; padding: 16px 6px; text-align: center; background: rgba(15, 30, 54, .78); border: 1.5px solid rgba(86, 179, 222, .32); border-radius: 13px; font-size: 24px; font-weight: 700; color: #dce8ff; }
+  .step.hot { border-color: rgba(34,211,238,.85); color: #9ff3ff; box-shadow: 0 8px 26px rgba(34,211,238,.14); }
+  .arrow { width: 34px; text-align: center; color: #22d3ee; font-size: 26px; font-weight: 700; }
+  .cards { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .card { position: relative; background: linear-gradient(180deg, rgba(19,36,62,.92), rgba(12,22,40,.92)); border: 1.5px solid rgba(86,179,222,.24); border-radius: 16px; padding: 20px 22px 18px 24px; }
+  .card .no { position: absolute; right: 18px; top: 14px; font-size: 22px; font-weight: 800; color: rgba(52,227,198,.55); letter-spacing: 1px; }
+  .card h3 { font-size: 28px; font-weight: 800; color: #eaf3ff; letter-spacing: .5px; }
+  .card h3 em { font-style: normal; color: #34e3c6; }
+  .card p { margin-top: 8px; font-size: 20.5px; line-height: 1.5; color: #9db4d5; }
+  .card p b { color: #d7e5fb; font-weight: 700; }
+  .strip { margin-top: 28px; display: flex; align-items: center; justify-content: space-between; background: rgba(13,28,45,.84); border: 1.5px solid rgba(52,211,153,.42); border-radius: 15px; padding: 18px 28px; }
+  .strip .label { font-size: 25px; color: #b7f5d8; font-weight: 700; }
+  .strip .value { font-size: 27px; font-weight: 800; color: #eafff5; }
   .strip .value em { color: #34e3c6; font-style: normal; }
-  .chips { margin-top: 26px; display: flex; gap: 14px; flex-wrap: wrap; }
-  .chip { font-size: 22px; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(148,197,255,.28); color: #a9c0e0; background: rgba(13,26,45,.6); }
-  .families { margin-top: 30px; }
-  .families-title { font-size: 24px; font-weight: 700; color: #cfe0f7; letter-spacing: 1px; margin-bottom: 14px; }
-  .families-title::before { content: ""; display: inline-block; width: 10px; height: 10px; background: #22d3ee; border-radius: 2px; margin-right: 12px; vertical-align: 2px; }
-  .families-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 12px; }
-  .families-grid span { font-size: 21px; color: #b8cbe6; padding: 10px 8px; text-align: center; background: rgba(14, 28, 48, .66); border: 1px solid rgba(120, 165, 220, .22); border-radius: 10px; white-space: nowrap; }
-  .quote { margin-top: 34px; padding: 22px 28px; border-left: 4px solid #22d3ee; background: rgba(12, 26, 44, .72); border-radius: 0 14px 14px 0; }
-  .q-k { font-size: 20px; color: #6f9bd0; letter-spacing: 2px; }
-  .q-v { margin-top: 8px; font-size: 25px; color: #e3edff; font-weight: 600; }
-  .q-r { margin-top: 8px; font-size: 21px; color: #93b3d6; }
-  .q-r b { color: #34e3c6; font-weight: 700; }
-  .footer { margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(148,197,255,.16); display:flex; justify-content: space-between; align-items: flex-end; }
-  .footer .repo { font-size: 26px; color: #c6d7f0; letter-spacing: .3px; }
+  .chips { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip { font-size: 21px; padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(148,197,255,.26); color: #a9c0e0; background: rgba(13,26,45,.6); }
+  .examples { margin-top: 20px; font-size: 19.5px; line-height: 1.85; color: #8ea6c8; letter-spacing: .2px; }
+  .examples .ex-title { display: inline-block; margin-right: 10px; padding: 2px 12px; border-radius: 999px; background: rgba(34,211,238,.14); border: 1px solid rgba(34,211,238,.38); color: #8ff0fb; font-size: 18.5px; font-weight: 700; }
+  .footer { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(148,197,255,.16); display: flex; justify-content: space-between; align-items: flex-end; }
+  .footer .repo { font-size: 23px; color: #c6d7f0; white-space: nowrap; }
   .footer .repo b { color: #22d3ee; font-weight: 700; }
-  .footer .meta { font-size: 21px; color: #6f87a8; text-align: right; line-height: 1.5; }
+  .footer .meta { font-size: 20px; color: #6f87a8; text-align: right; line-height: 1.5; white-space: nowrap; }
 </style>
 </head>
 <body>
   <div class="bg"></div>
   <div class="grid"></div>
   <div class="content">
-    <div class="kicker">环境合成 · 开源工具</div>
-    <h1>把 <span class="num">755</span> 篇论文<br>压成 <span class="num">14</span> 个工具</h1>
-    <div class="sub"><b>Envdream-cli</b><span class="dot">·</span>生命科学 RL 环境：一句话造出可验收的 Harbor 任务包</div>
+    <div class="kicker">生命科学 · RL 环境合成 · 开源</div>
+    <h1>一句话，合成 <span class="num">20</span> 个<br>生命科学 RL 环境</h1>
+    <div class="sub"><b>Envdream-cli</b><span class="dot">·</span>14 方法族<span class="dot">·</span>15 个 skill<span class="dot">·</span>Harbor 原生</div>
 
     <div class="pipeline">
       <div class="step">一句话需求</div>
       <div class="arrow">→</div>
       <div class="step hot">自动路由</div>
       <div class="arrow">→</div>
-      <div class="step">批量环境</div>
+      <div class="step">方法技能</div>
+      <div class="arrow">→</div>
+      <div class="step">五道闸门</div>
       <div class="arrow">→</div>
       <div class="step">Harbor 任务包</div>
     </div>
 
     <div class="cards">
       <div class="card">
-        <div class="big">14<small>种方法族</small></div>
-        <div class="cap">755 行目录 · 690 个作品<br>每条都带来源链接</div>
+        <div class="no">01</div>
+        <h3>自动<em>路由</em>，不用手挑方法</h3>
+        <p>领域识别 + <b>14 方法族打分</b> + 目录证据；<b>任务数与格式从原话解析</b>（“20 个 … harbor 格式”）→ 直接出任务计划与 seed。</p>
       </div>
       <div class="card">
-        <div class="big">5<small>道闸门</small></div>
-        <div class="cap">产物 · 接口 · 回放<br>可证伪 · 来源</div>
+        <div class="no">02</div>
+        <h3>方法即<em>技能</em>，技能绑 <em>MCP</em></h3>
+        <p>1 个路由 skill + <b>14 个方法 skill</b>（各含流程/状态设计/硬规则/checks 必查/常见坑）；每个方法有独立 <b>envdream-&lt;method&gt;</b> MCP（配方、知识、示例、目录检索）。</p>
       </div>
       <div class="card">
-        <div class="big">7.6<small>分钟</small></div>
-        <div class="cap">真实模型跑通<br>一条完整合成</div>
+        <div class="no">03</div>
+        <h3><em>五道闸门</em>，不过不落盘</h3>
+        <p>产物 → 接口 → solution 回放 → <b>可证伪</b>（每个真前缀至少 1 条 check 为假）→ 来源（method_id + 真实链接）；任一失败 <b>拒绝导出</b>。</p>
+      </div>
+      <div class="card">
+        <div class="no">04</div>
+        <h3><em>Harbor 原生</em>，reward 0 → 1</h3>
+        <p>每个环境产出 <b>instruction.md / task.toml(1.4) / environment(Dockerfile+envctl) / tests(test.sh+checks)</b>；<b>20/20</b> 通过，回放 <b>0.0000 → 1.0000</b>。</p>
+      </div>
+      <div class="card">
+        <div class="no">05</div>
+        <h3>不绑 Agent，<em>MCP + ACP</em> 皆可</h3>
+        <p>只有 <b>stdio MCP</b> + <b>纯文本 skill</b>：mcode / Claude Code / Codex / Gemini / Cursor / <b>任意 ACP Agent</b> 都能接；<b>agent_setup</b> 一键生成配置。</p>
+      </div>
+      <div class="card">
+        <div class="no">06</div>
+        <h3><em>20 个</em>生命科学环境，全部实测</h3>
+        <p>单细胞质控 / 注释 / 扰动 DE / 细胞周期 / 变异验证器 / 测序流水线 / 入排 / 危急值 / 药物相互作用 / 对接 / 结构域 / ICU / 流式 / 图像 / 队列表格。</p>
       </div>
     </div>
 
     <div class="strip">
-      <div class="label">实测 · 20 个生命科学环境全部通过</div>
-      <div class="value">回放 <em>0.0000</em> → <em>1.0000</em></div>
+      <div class="label">实测 · 20 个生命科学 RL 环境</div>
+      <div class="value">五道闸门 <em>20/20</em> · 回放 <em>0.0000 → 1.0000</em></div>
     </div>
 
     <div class="chips">
       <div class="chip">自动路由</div>
-      <div class="chip">批量计划</div>
+      <div class="chip">15 skill</div>
+      <div class="chip">14 方法绑定 MCP</div>
       <div class="chip">五道闸门</div>
-      <div class="chip">Harbor 打包</div>
-      <div class="chip">MCP + 技能</div>
+      <div class="chip">Harbor 任务包</div>
+      <div class="chip">MCP / ACP 兼容</div>
+      <div class="chip">可复现数据集</div>
     </div>
 
-    <div class="families">
-      <div class="families-title">14 个方法族 · 全部有配方与示例</div>
-      <div class="families-grid">
-        <span>规格→有状态环境</span><span>代码库→RL 环境</span><span>网站副本</span><span>桌面沙箱</span>
-        <span>任务演化</span><span>世界模型</span><span>工具依赖图</span><span>程序化生成</span>
-        <span>自博弈</span><span>难度自适应</span><span>验证器合成</span><span>轨迹合成</span>
-        <span>行业 SOP</span><span>具身多智能体</span>
-      </div>
-    </div>
-
-    <div class="quote">
-      <div class="q-k">真实需求示例</div>
-      <div class="q-v">「我想合成生命科学领域的细胞层面的，四个环境题目，harbor 格式的」</div>
-      <div class="q-r">→ 自动路由到 <b>domain_vertical</b> · 拆出 20 个生命科学任务：质控 / 注释 / 入排 / 危急值 / 对接 …</div>
+    <div class="examples">
+      <span class="ex-title">20 个题目</span>
+      ls01 单细胞质控 · ls02 细胞注释 · ls03 扰动差异表达 · ls04 细胞周期 · ls05 变异验证器 · ls06 测序流水线 · ls07 难度校准 · ls08 显微对焦 · ls09 实验工具链 · ls10 随机化 · ls11 剂量自博弈 · ls12 危急值分诊 · ls13 入排筛选 · ls14 药物相互作用 · ls15 对接筛选 · ls16 结构域 · ls17 ICU 体征 · ls18 流式门控 · ls19 图像筛选 · ls20 队列清洗
     </div>
 
     <div class="footer">
       <div class="repo">开源地址 <b>github.com/scalingx666-ai/Envdream-cli</b></div>
-      <div class="meta">MIT 许可<br>可离线复现</div>
+      <div class="meta">MIT 许可 · 可离线复现</div>
     </div>
   </div>
 </body>
