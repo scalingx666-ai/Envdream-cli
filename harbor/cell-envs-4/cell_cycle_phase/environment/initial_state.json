@@ -1,0 +1,27 @@
+{
+  "cells": {
+    "C1": {
+      "s_score": 0.1,
+      "g2m_score": 0.05
+    },
+    "C2": {
+      "s_score": 0.8,
+      "g2m_score": 0.1
+    },
+    "C3": {
+      "s_score": 0.2,
+      "g2m_score": 0.85
+    },
+    "C4": {
+      "s_score": 0.15,
+      "g2m_score": 0.12
+    },
+    "C5": {
+      "s_score": 0.75,
+      "g2m_score": 0.6
+    }
+  },
+  "threshold": 0.5,
+  "phases": {},
+  "log": []
+}

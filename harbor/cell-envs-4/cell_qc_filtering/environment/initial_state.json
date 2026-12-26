@@ -1,0 +1,37 @@
+{
+  "cells": {
+    "C1": {
+      "n_genes": 1800,
+      "mito_frac": 0.05
+    },
+    "C2": {
+      "n_genes": 900,
+      "mito_frac": 0.04
+    },
+    "C3": {
+      "n_genes": 2100,
+      "mito_frac": 0.18
+    },
+    "C4": {
+      "n_genes": 1500,
+      "mito_frac": 0.09
+    },
+    "C5": {
+      "n_genes": 1200,
+      "mito_frac": 0.02
+    },
+    "C6": {
+      "n_genes": 700,
+      "mito_frac": 0.12
+    }
+  },
+  "genes": {
+    "G1": 5,
+    "G2": 3,
+    "G3": 0,
+    "G4": 2
+  },
+  "removed": [],
+  "filters": [],
+  "log": []
+}
