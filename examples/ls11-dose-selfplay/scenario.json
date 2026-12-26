@@ -1,0 +1,10 @@
+{
+  "task": "让设计师与 PK 模型共演化 3 轮：用 design(dose_index) 出题、用 attempt(model) 作答（model 用 pk_model）。依次跑剂量档 2（应成功）、4（应失败）、3（应成功），用来定位模型当前的可解边界。",
+  "initial_state": {
+    "rounds": [],
+    "pending_design": null,
+    "designs": [],
+    "solver_skill": 3,
+    "note": "solver skill fixed at 3"
+  }
+}

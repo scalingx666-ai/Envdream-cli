@@ -1,0 +1,38 @@
+[
+  {
+    "tool": "design",
+    "args": {
+      "dose_index": 2
+    }
+  },
+  {
+    "tool": "attempt",
+    "args": {
+      "model": "pk_model"
+    }
+  },
+  {
+    "tool": "design",
+    "args": {
+      "dose_index": 4
+    }
+  },
+  {
+    "tool": "attempt",
+    "args": {
+      "model": "pk_model"
+    }
+  },
+  {
+    "tool": "design",
+    "args": {
+      "dose_index": 3
+    }
+  },
+  {
+    "tool": "attempt",
+    "args": {
+      "model": "pk_model"
+    }
+  }
+]

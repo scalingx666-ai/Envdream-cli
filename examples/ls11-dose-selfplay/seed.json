@@ -1,0 +1,11 @@
+{
+  "id": "ls11-dose-selfplay",
+  "method": "selfplay",
+  "family": "设计师↔求解者自博弈",
+  "topic": "剂量反应建模自博弈（设计师↔PK 模型）",
+  "hint": "state rounds[], pending_design, designs[], solver_skill; tools design(dose_index)/attempt(model)/list_rounds/best_solvable; 规则判定成败并定位边界。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

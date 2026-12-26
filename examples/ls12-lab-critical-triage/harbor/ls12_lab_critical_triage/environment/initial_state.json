@@ -1,0 +1,49 @@
+{
+  "labs": {
+    "L1": {
+      "test": "K+",
+      "value": 6.2,
+      "low": 3.5,
+      "high": 5.1,
+      "crit_low": 2.5,
+      "crit_high": 6,
+      "status": "pending",
+      "level": null,
+      "notified": false
+    },
+    "L2": {
+      "test": "Na+",
+      "value": 128,
+      "low": 135,
+      "high": 145,
+      "crit_low": 120,
+      "crit_high": 160,
+      "status": "pending",
+      "level": null,
+      "notified": false
+    },
+    "L3": {
+      "test": "Glucose",
+      "value": 22,
+      "low": 3.9,
+      "high": 6.1,
+      "crit_low": 2.8,
+      "crit_high": 25,
+      "status": "pending",
+      "level": null,
+      "notified": false
+    },
+    "L4": {
+      "test": "Hb",
+      "value": 6.5,
+      "low": 12,
+      "high": 17.5,
+      "crit_low": 7,
+      "crit_high": 20,
+      "status": "pending",
+      "level": null,
+      "notified": false
+    }
+  },
+  "audit": []
+}

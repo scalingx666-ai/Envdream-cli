@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls11_dose_selfplay",
+      "task_dir": "examples/ls11-dose-selfplay/harbor/ls11_dose_selfplay",
+      "method_id": "selfplay",
+      "domain": "life_science",
+      "run_dir": "examples/ls11-dose-selfplay",
+      "env_id": "ls11_dose_selfplay",
+      "record_id": "ls11-dose-selfplay",
+      "tools": [
+        "attempt",
+        "best_solvable",
+        "design",
+        "list_rounds"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}
