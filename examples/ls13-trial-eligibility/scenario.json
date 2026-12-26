@@ -1,0 +1,53 @@
+{
+  "task": "按入排标准筛选试验受试者：年龄>=18、EGFR>=45、既往治疗线数<=1、且未怀孕。先用 screen(subject_id, verdict) 对 S1–S5 给出 eligible/ineligible（必须与标准一致），再用 enroll(subject_id) 入组合格者。不要修改受试者原始字段。",
+  "initial_state": {
+    "subjects": {
+      "S1": {
+        "age": 45,
+        "egfr": 60,
+        "prior_lines": 0,
+        "pregnant": false,
+        "status": "pending",
+        "verdict": null,
+        "enrolled": false
+      },
+      "S2": {
+        "age": 17,
+        "egfr": 60,
+        "prior_lines": 0,
+        "pregnant": false,
+        "status": "pending",
+        "verdict": null,
+        "enrolled": false
+      },
+      "S3": {
+        "age": 52,
+        "egfr": 30,
+        "prior_lines": 0,
+        "pregnant": false,
+        "status": "pending",
+        "verdict": null,
+        "enrolled": false
+      },
+      "S4": {
+        "age": 60,
+        "egfr": 80,
+        "prior_lines": 1,
+        "pregnant": false,
+        "status": "pending",
+        "verdict": null,
+        "enrolled": false
+      },
+      "S5": {
+        "age": 33,
+        "egfr": 55,
+        "prior_lines": 0,
+        "pregnant": true,
+        "status": "pending",
+        "verdict": null,
+        "enrolled": false
+      }
+    },
+    "audit": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls13_trial_eligibility",
+      "task_dir": "examples/ls13-trial-eligibility/harbor/ls13_trial_eligibility",
+      "method_id": "spec2stateful",
+      "domain": "life_science",
+      "run_dir": "examples/ls13-trial-eligibility",
+      "env_id": "ls13_trial_eligibility",
+      "record_id": "ls13-trial-eligibility",
+      "tools": [
+        "enroll",
+        "list_subjects",
+        "screen"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

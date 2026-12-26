@@ -1,0 +1,35 @@
+{
+  "orders": {
+    "O1": {
+      "patient": "P-201",
+      "drugs": [
+        "warfarin",
+        "ibuprofen"
+      ],
+      "status": "pending",
+      "decision": null,
+      "severity": null
+    },
+    "O2": {
+      "patient": "P-202",
+      "drugs": [
+        "warfarin",
+        "amiodarone"
+      ],
+      "status": "pending",
+      "decision": null,
+      "severity": null
+    },
+    "O3": {
+      "patient": "P-203",
+      "drugs": [
+        "metformin",
+        "ibuprofen"
+      ],
+      "status": "pending",
+      "decision": null,
+      "severity": null
+    }
+  },
+  "audit": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ls13-trial-eligibility",
+  "method": "spec2stateful",
+  "family": "规格→有状态工具环境",
+  "topic": "临床试验入排筛选（screen + enroll）",
+  "hint": "state subjects{id:{age,egfr,prior_lines,pregnant,status,verdict,enrolled}}, audit[]; tools list_subjects/screen/enroll; 判定必须与入排标准一致。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

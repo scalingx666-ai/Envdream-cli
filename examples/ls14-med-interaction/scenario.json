@@ -1,0 +1,38 @@
+{
+  "task": "用药审核：用 assess(order_id) 查看每张处方的最高相互作用等级，再用 resolve(order_id, decision) 给出结论。规则：出现 major 相互作用的处方只能 reject，其余 approve；不要修改处方里的药物列表。",
+  "initial_state": {
+    "orders": {
+      "O1": {
+        "patient": "P-201",
+        "drugs": [
+          "warfarin",
+          "ibuprofen"
+        ],
+        "status": "pending",
+        "decision": null,
+        "severity": null
+      },
+      "O2": {
+        "patient": "P-202",
+        "drugs": [
+          "warfarin",
+          "amiodarone"
+        ],
+        "status": "pending",
+        "decision": null,
+        "severity": null
+      },
+      "O3": {
+        "patient": "P-203",
+        "drugs": [
+          "metformin",
+          "ibuprofen"
+        ],
+        "status": "pending",
+        "decision": null,
+        "severity": null
+      }
+    },
+    "audit": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls14_med_interaction",
+      "task_dir": "examples/ls14-med-interaction/harbor/ls14_med_interaction",
+      "method_id": "spec2stateful",
+      "domain": "life_science",
+      "run_dir": "examples/ls14-med-interaction",
+      "env_id": "ls14_med_interaction",
+      "record_id": "ls14-med-interaction",
+      "tools": [
+        "assess",
+        "list_orders",
+        "resolve"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

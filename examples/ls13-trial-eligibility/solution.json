@@ -1,0 +1,49 @@
+[
+  {
+    "tool": "screen",
+    "args": {
+      "subject_id": "S1",
+      "verdict": "eligible"
+    }
+  },
+  {
+    "tool": "screen",
+    "args": {
+      "subject_id": "S2",
+      "verdict": "ineligible"
+    }
+  },
+  {
+    "tool": "screen",
+    "args": {
+      "subject_id": "S3",
+      "verdict": "ineligible"
+    }
+  },
+  {
+    "tool": "screen",
+    "args": {
+      "subject_id": "S4",
+      "verdict": "eligible"
+    }
+  },
+  {
+    "tool": "screen",
+    "args": {
+      "subject_id": "S5",
+      "verdict": "ineligible"
+    }
+  },
+  {
+    "tool": "enroll",
+    "args": {
+      "subject_id": "S1"
+    }
+  },
+  {
+    "tool": "enroll",
+    "args": {
+      "subject_id": "S4"
+    }
+  }
+]
