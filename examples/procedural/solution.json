@@ -1,0 +1,38 @@
+[
+  {
+    "tool": "generate",
+    "args": {
+      "count": 5
+    }
+  },
+  {
+    "tool": "verify",
+    "args": {
+      "instance_id": "task-1"
+    }
+  },
+  {
+    "tool": "verify",
+    "args": {
+      "instance_id": "task-2"
+    }
+  },
+  {
+    "tool": "verify",
+    "args": {
+      "instance_id": "task-3"
+    }
+  },
+  {
+    "tool": "verify",
+    "args": {
+      "instance_id": "task-4"
+    }
+  },
+  {
+    "tool": "verify",
+    "args": {
+      "instance_id": "task-5"
+    }
+  }
+]

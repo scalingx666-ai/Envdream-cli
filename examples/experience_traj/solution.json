@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "observe",
+    "args": {}
+  },
+  {
+    "tool": "act",
+    "args": {
+      "step": "form"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "step": "photo"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "step": "appointment"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "step": "payment"
+    }
+  }
+]

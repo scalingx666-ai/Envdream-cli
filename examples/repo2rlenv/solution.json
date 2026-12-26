@@ -1,0 +1,13 @@
+[
+  {
+    "tool": "write_file",
+    "args": {
+      "path": "calc.py",
+      "content": "def add(a, b):\n    return a + b\n\n\ndef mul(a, b):\n    return a * b\n"
+    }
+  },
+  {
+    "tool": "run_tests",
+    "args": {}
+  }
+]
