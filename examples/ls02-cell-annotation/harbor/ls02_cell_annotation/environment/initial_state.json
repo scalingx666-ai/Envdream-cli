@@ -1,0 +1,70 @@
+{
+  "clusters": {
+    "CL1": {
+      "CD3D": 0.9,
+      "CD4": 0.8,
+      "CD8A": 0.1,
+      "EPCAM": 0,
+      "CD14": 0,
+      "MS4A1": 0
+    },
+    "CL2": {
+      "CD3D": 0.2,
+      "CD4": 0.1,
+      "CD8A": 0.85,
+      "EPCAM": 0.05,
+      "CD14": 0,
+      "MS4A1": 0
+    },
+    "CL3": {
+      "CD3D": 0.1,
+      "CD4": 0,
+      "CD8A": 0,
+      "EPCAM": 0.05,
+      "CD14": 0.1,
+      "MS4A1": 0.9
+    },
+    "CL4": {
+      "CD3D": 0,
+      "CD4": 0.05,
+      "CD8A": 0,
+      "EPCAM": 0.1,
+      "CD14": 0.88,
+      "MS4A1": 0.05
+    },
+    "CL5": {
+      "CD3D": 0.02,
+      "CD4": 0,
+      "CD8A": 0,
+      "EPCAM": 0.92,
+      "CD14": 0.05,
+      "MS4A1": 0
+    }
+  },
+  "labels": {},
+  "allowed_labels": [
+    "B_cell",
+    "Epithelial",
+    "Monocyte",
+    "T_cell"
+  ],
+  "rules": {
+    "marker_groups": {
+      "T_cell": [
+        "CD3D",
+        "CD4",
+        "CD8A"
+      ],
+      "B_cell": [
+        "MS4A1"
+      ],
+      "Monocyte": [
+        "CD14"
+      ],
+      "Epithelial": [
+        "EPCAM"
+      ]
+    }
+  },
+  "log": []
+}

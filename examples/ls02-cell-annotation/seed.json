@@ -1,0 +1,11 @@
+{
+  "id": "ls02-cell-annotation",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "细胞类型注释：用 marker 分数标注 cluster",
+  "hint": "state clusters{id:{marker:score}}, labels{}, allowed_labels[]; tools list_clusters/marker_scores/annotate/unannotated; 未知 cluster/未知 label/重复注释抛 ValueError。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

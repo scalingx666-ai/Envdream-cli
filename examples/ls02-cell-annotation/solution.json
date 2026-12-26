@@ -1,0 +1,37 @@
+[
+  {
+    "tool": "annotate",
+    "args": {
+      "cluster": "CL1",
+      "label": "T_cell"
+    }
+  },
+  {
+    "tool": "annotate",
+    "args": {
+      "cluster": "CL2",
+      "label": "T_cell"
+    }
+  },
+  {
+    "tool": "annotate",
+    "args": {
+      "cluster": "CL3",
+      "label": "B_cell"
+    }
+  },
+  {
+    "tool": "annotate",
+    "args": {
+      "cluster": "CL4",
+      "label": "Monocyte"
+    }
+  },
+  {
+    "tool": "annotate",
+    "args": {
+      "cluster": "CL5",
+      "label": "Epithelial"
+    }
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls02_cell_annotation",
+      "task_dir": "examples/ls02-cell-annotation/harbor/ls02_cell_annotation",
+      "method_id": "domain_vertical",
+      "domain": "life_science",
+      "run_dir": "examples/ls02-cell-annotation",
+      "env_id": "ls02_cell_annotation",
+      "record_id": "ls02-cell-annotation",
+      "tools": [
+        "annotate",
+        "list_clusters",
+        "marker_scores",
+        "unannotated"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}
