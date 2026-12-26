@@ -1,0 +1,7 @@
+{
+  "id": "library-loan",
+  "method": "spec2stateful",
+  "family": "规格→有状态工具环境",
+  "topic": "图书馆借阅与预约管理",
+  "created_by": "envdream plan_run"
+}

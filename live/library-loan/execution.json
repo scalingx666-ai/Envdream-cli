@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.2",
+  "sessionId": "mvs_6a0246ad7d5f4696a9dc462dd4c2a943",
+  "turnId": "turn_my4lf4bj_6cwyie",
+  "runId": "exec_turn_my4lf4bj_6cwyie",
+  "startedAt": 1798300050631,
+  "model": {
+    "providerId": "custom_provider:volc-ark",
+    "modelId": "deepseek-v4-1-flash-1214-261214",
+    "variant": "",
+    "providerSource": "custom_provider",
+    "providerKind": "custom",
+    "protocol": "openai-completions"
+  },
+  "status": "succeeded",
+  "durationMs": 465151,
+  "endedAt": 1798300517448,
+  "shutdownComplete": true,
+  "exitCode": 0
+}

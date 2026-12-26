@@ -1,0 +1,25 @@
+{
+  "model": {
+    "provider": "custom_provider:volc-ark",
+    "model_id": "deepseek-v4-1-flash-1214-261214",
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+    "protocol": "openai-completions"
+  },
+  "cli": "mcode 0.9.2 (@minimax-ai/code)",
+  "command": "mcode exec --cwd runs/library-loan --output-format json --prompt-mode coding --permission full --max-steps 80 --timeout 20m --diagnostics-dir /workspace/_ark_diag5 --file skills/envdream/SKILL.md <prompt>",
+  "status": "succeeded",
+  "duration_ms": 465151,
+  "usage": {
+    "inputTokens": 11550,
+    "outputTokens": 13688,
+    "cacheReadTokens": 210944,
+    "totalTokens": 236182
+  },
+  "mcp_tool_calls": [
+    "validate_env",
+    "validate_scenario",
+    "gate_report",
+    "export_record"
+  ],
+  "record": "datasets/ark_live.jsonl#library-loan"
+}
