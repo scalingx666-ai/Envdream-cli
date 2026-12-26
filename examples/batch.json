@@ -1,0 +1,233 @@
+{
+  "batch_id": "life-science-20",
+  "intent": "用我们这套 CLI 合成 20 个生命科学领域的 RL Env，harbor 格式",
+  "output_format": "harbor",
+  "routing": {
+    "domain": "life_science",
+    "domain_name": "生命科学·医学",
+    "primary_method": "domain_vertical",
+    "secondary_methods": [
+      "experience_traj",
+      "spec2stateful",
+      "difficulty_adapt"
+    ],
+    "scores": {
+      "domain_vertical": 8.0,
+      "experience_traj": 1.6,
+      "spec2stateful": 1.6,
+      "difficulty_adapt": 1.3,
+      "selfplay": 1.3,
+      "procedural": 1.0,
+      "toolgraph_mcp": 1.0,
+      "verifier_synth": 1.0,
+      "world_model": 1.0,
+      "terminal_evolution": 0.6,
+      "repo2rlenv": 0.3
+    },
+    "rationale": [
+      "领域识别为 生命科学·医学（life_science），命中领域关键词 1 个",
+      "领域先验方法 = domain_vertical",
+      "主方法关键词命中：生命科学、科学",
+      "目录证据：14 条 awesome-environment 条目（如 HeurekaBench (ICLR 2026)）",
+      "输出格式=harbor，任务数=20"
+    ],
+    "catalog_evidence": [
+      {
+        "title": "HeurekaBench (ICLR 2026)",
+        "section": "17. Key Points from Representative Works",
+        "links": [],
+        "families": [
+          "spec2stateful"
+        ]
+      },
+      {
+        "title": "BugPilot",
+        "section": "3. Experience / Interaction Synthesis",
+        "links": [
+          {
+            "label": "arXiv:2510.19898",
+            "url": "https://arxiv.org/abs/2510.19898"
+          }
+        ],
+        "families": [
+          "selfplay"
+        ]
+      },
+      {
+        "title": "RAGShaper",
+        "section": "3. Experience / Interaction Synthesis",
+        "links": [
+          {
+            "label": "arXiv:2601.08699",
+            "url": "https://arxiv.org/abs/2601.08699"
+          }
+        ],
+        "families": [
+          "experience_traj"
+        ]
+      },
+      {
+        "title": "BixBench: a Comprehensive Benchmark for LLM-based Agents in Computational Biology",
+        "section": "9. Enterprise / Office / Scientific & Professional Environments",
+        "links": [
+          {
+            "label": "arXiv:2503.00096",
+            "url": "https://arxiv.org/abs/2503.00096"
+          }
+        ],
+        "families": [
+          "domain_vertical"
+        ]
+      },
+      {
+        "title": "BixBench3: Benchmarking AI agents on research-study-scale computational biology tasks",
+        "section": "9. Enterprise / Office / Scientific & Professional Environments",
+        "links": [
+          {
+            "label": "arXiv:2608.25286",
+            "url": "https://arxiv.org/abs/2608.25286"
+          }
+        ],
+        "families": [
+          "domain_vertical"
+        ]
+      },
+      {
+        "title": "MedAgentGym",
+        "section": "9. Enterprise / Office / Scientific & Professional Environments",
+        "links": [
+          {
+            "label": "arXiv:2506.04405",
+            "url": "https://arxiv.org/abs/2506.04405"
+          }
+        ],
+        "families": [
+          "domain_vertical"
+        ]
+      }
+    ]
+  },
+  "export": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/envdream-cli/datasets/life-science-20.jsonl",
+  "tasks": [
+    {
+      "task_id": "ls01-cell-qc",
+      "method_id": "domain_vertical",
+      "topic": "单细胞 RNA-seq 质控：过滤低质量细胞与基因",
+      "run_dir": "runs/life-science-20/ls01-cell-qc"
+    },
+    {
+      "task_id": "ls02-cell-annotation",
+      "method_id": "domain_vertical",
+      "topic": "细胞类型注释：用 marker 分数标注 cluster",
+      "run_dir": "runs/life-science-20/ls02-cell-annotation"
+    },
+    {
+      "task_id": "ls03-perturbation-de",
+      "method_id": "domain_vertical",
+      "topic": "药物扰动差异表达：筛选显著基因",
+      "run_dir": "runs/life-science-20/ls03-perturbation-de"
+    },
+    {
+      "task_id": "ls04-cell-cycle",
+      "method_id": "domain_vertical",
+      "topic": "细胞周期分期：按 S/G2M 评分分期并统计比例",
+      "run_dir": "runs/life-science-20/ls04-cell-cycle"
+    },
+    {
+      "task_id": "ls05-variant-filter",
+      "method_id": "verifier_synth",
+      "topic": "变异判读验证器防作弊（补检查项 + hack 反证）",
+      "run_dir": "runs/life-science-20/ls05-variant-filter"
+    },
+    {
+      "task_id": "ls06-fastq-qc",
+      "method_id": "experience_traj",
+      "topic": "测序质控流水线（有序轨迹 + 回执）",
+      "run_dir": "runs/life-science-20/ls06-fastq-qc"
+    },
+    {
+      "task_id": "ls07-panel-difficulty",
+      "method_id": "difficulty_adapt",
+      "topic": "基因面板难度校准（通过率入带）",
+      "run_dir": "runs/life-science-20/ls07-panel-difficulty"
+    },
+    {
+      "task_id": "ls08-microscope-control",
+      "method_id": "world_model",
+      "topic": "显微成像平台对焦与温控（确定性动力学）",
+      "run_dir": "runs/life-science-20/ls08-microscope-control"
+    },
+    {
+      "task_id": "ls09-assay-toolchain",
+      "method_id": "toolgraph_mcp",
+      "topic": "实验流水线工具解锁（登记→提取→建库→QC）",
+      "run_dir": "runs/life-science-20/ls09-assay-toolchain"
+    },
+    {
+      "task_id": "ls10-trial-randomization",
+      "method_id": "procedural",
+      "topic": "临床队列随机化（LCG 确定性生成 + 均衡分臂）",
+      "run_dir": "runs/life-science-20/ls10-trial-randomization"
+    },
+    {
+      "task_id": "ls11-dose-selfplay",
+      "method_id": "selfplay",
+      "topic": "剂量反应建模自博弈（设计师↔PK 模型）",
+      "run_dir": "runs/life-science-20/ls11-dose-selfplay"
+    },
+    {
+      "task_id": "ls12-lab-critical-triage",
+      "method_id": "domain_vertical",
+      "topic": "检验科危急值分诊（分级 + 上报 + 审计）",
+      "run_dir": "runs/life-science-20/ls12-lab-critical-triage"
+    },
+    {
+      "task_id": "ls13-trial-eligibility",
+      "method_id": "spec2stateful",
+      "topic": "临床试验入排筛选（screen + enroll）",
+      "run_dir": "runs/life-science-20/ls13-trial-eligibility"
+    },
+    {
+      "task_id": "ls14-med-interaction",
+      "method_id": "spec2stateful",
+      "topic": "处方药物相互作用审核（定级 + 决策）",
+      "run_dir": "runs/life-science-20/ls14-med-interaction"
+    },
+    {
+      "task_id": "ls15-docking-rank",
+      "method_id": "domain_vertical",
+      "topic": "分子对接候选筛选（三阈值 + finalize）",
+      "run_dir": "runs/life-science-20/ls15-docking-rank"
+    },
+    {
+      "task_id": "ls16-protein-domain",
+      "method_id": "domain_vertical",
+      "topic": "蛋白结构域注释（打分 argmax）",
+      "run_dir": "runs/life-science-20/ls16-protein-domain"
+    },
+    {
+      "task_id": "ls17-icu-vitals",
+      "method_id": "world_model",
+      "topic": "ICU 生命体征控制（升压药/补液动力学）",
+      "run_dir": "runs/life-science-20/ls17-icu-vitals"
+    },
+    {
+      "task_id": "ls18-flow-gating",
+      "method_id": "experience_traj",
+      "topic": "流式细胞术门控序列（有序轨迹 + 回执）",
+      "run_dir": "runs/life-science-20/ls18-flow-gating"
+    },
+    {
+      "task_id": "ls19-bioimage-seg",
+      "method_id": "domain_vertical",
+      "topic": "显微图像筛选（面积/圆度/强度三阈值）",
+      "run_dir": "runs/life-science-20/ls19-bioimage-seg"
+    },
+    {
+      "task_id": "ls20-cohort-qc",
+      "method_id": "domain_vertical",
+      "topic": "临床队列表格清洗（校验 + 修复 + 锁定）",
+      "run_dir": "runs/life-science-20/ls20-cohort-qc"
+    }
+  ]
+}

@@ -29,7 +29,7 @@
 
 🔥 **实测，不是 PPT**
 1) 输入一句：「我想合成生命科学领域的细胞层面的，四个环境题目，harbor 格式的」
-   → 路由到 `domain_vertical`，拆出 4 个细胞任务：RNA-seq 质控 / marker 注释 / 扰动差异表达 / 细胞周期分期
+   → 路由到 `domain_vertical`，拆出 20 个生命科学任务：RNA-seq 质控 / marker 注释 / 扰动差异表达 / 细胞周期分期
    → 每个环境 4 个工具、4–5 个 check，全部过闸门
    → `export_harbor` 打包出 4 个 Harbor 任务（instruction.md + task.toml + environment/ + tests/）
    → 本地回放：初始状态 reward **0.0000**，按参考解走完 envctl 后 **1.0000**，5/5 全绿
@@ -41,7 +41,7 @@
 • Harbor 包与 benchmark 规范对齐（`schema_version = "1.4"`），可接现有评测/训练管线
 • 记录可复现：`datasets/examples.jsonl` 14 条 + `cell-envs-4.jsonl` 4 条 + 1 条真实模型记录
 
-⚠️ 诚实提醒：分类是关键词+章节投票的启发式；4 个细胞环境是围绕路由 seed 实现的真实环境；抽象是"族级"而非"逐篇 755 套代码"；Harbor 包本地用无 Docker 回放验证，镜像构建还没在真集群跑。
+⚠️ 诚实提醒：分类是关键词+章节投票的启发式；20 个生命科学环境是围绕路由 seed 实现的真实环境；抽象是"族级"而非"逐篇 755 套代码"；Harbor 包本地用无 Docker 回放验证，镜像构建还没在真集群跑。
 
 🔗 仓库：github.com/scalingx666-ai/Envdream-cli
 同系列：FVCB · Frontier Life Science 1.0（"Can Frontier Agent Harnesses Post-Train Virtual Cell Models?"）
@@ -56,7 +56,7 @@
 - 一句话需求自动路由：领域识别 + 方法打分 + 拆 N 个任务
 - 五道闸门：接口 / 回放 / 可证伪 / 来源 / 产物
 - 导出：JSONL 或 Harbor 任务包（instruction + task.toml + environment + tests）
-- 实测：4 个细胞环境全绿；真模型（DeepSeek 1214）7.6 分钟跑通一条完整合成
+- 实测：20 个生命科学环境全绿；真模型（DeepSeek 1214）7.6 分钟跑通一条完整合成
 仓库：github.com/scalingx666-ai/Envdream-cli
 
 ## 标签

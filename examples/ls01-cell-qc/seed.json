@@ -1,0 +1,11 @@
+{
+  "id": "ls01-cell-qc",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "单细胞 RNA-seq 质控：过滤低质量细胞与基因",
+  "hint": "state cells{id:{n_genes,mito_frac}}, genes{gene:n_cells}, removed[], filters[]; tools inspect_matrix/filter_cells(min_genes,max_mito_pct)/filter_genes(min_cells)/summary; 重复过滤与非法阈值抛 ValueError。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

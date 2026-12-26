@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls01_cell_qc",
+      "task_dir": "examples/ls01-cell-qc/harbor/ls01_cell_qc",
+      "method_id": "domain_vertical",
+      "domain": "life_science",
+      "run_dir": "examples/ls01-cell-qc",
+      "env_id": "ls01_cell_qc",
+      "record_id": "ls01-cell-qc",
+      "tools": [
+        "filter_cells",
+        "filter_genes",
+        "inspect_matrix",
+        "summary"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}
