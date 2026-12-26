@@ -1,0 +1,29 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls08_microscope_control",
+      "task_dir": "examples/ls08-microscope-control/harbor/ls08_microscope_control",
+      "method_id": "world_model",
+      "domain": "life_science",
+      "run_dir": "examples/ls08-microscope-control",
+      "env_id": "ls08_microscope_control",
+      "record_id": "ls08-microscope-control",
+      "tools": [
+        "control",
+        "observe"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

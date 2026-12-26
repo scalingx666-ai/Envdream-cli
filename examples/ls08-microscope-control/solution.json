@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "control",
+    "args": {
+      "device": "focus_motor",
+      "value": 12
+    }
+  },
+  {
+    "tool": "control",
+    "args": {
+      "device": "cooler",
+      "value": 1
+    }
+  },
+  {
+    "tool": "control",
+    "args": {
+      "device": "cooler",
+      "value": 1
+    }
+  },
+  {
+    "tool": "control",
+    "args": {
+      "device": "cooler",
+      "value": 1
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "task": "把基因位点面板的难度校准到模型的可学习带：通过率需落在 [0.3, 0.7]。用 try_difficulty(d) 依次试 d=3、d=7、d=5，然后 commit(5) 锁定；最多只能试 4 次。",
+  "initial_state": {
+    "difficulty": 1,
+    "ability": 5,
+    "band": [
+      0.3,
+      0.7
+    ],
+    "rounds": [],
+    "committed": null,
+    "budget": 4,
+    "note": "panel calibration round"
+  }
+}

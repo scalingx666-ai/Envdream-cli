@@ -1,0 +1,14 @@
+{
+  "step": 0,
+  "max_steps": 6,
+  "sensors": {
+    "focus_um": 128,
+    "temp_c": 25,
+    "in_focus": false
+  },
+  "devices": {
+    "focus_motor": 50,
+    "cooler": 0
+  },
+  "history": []
+}

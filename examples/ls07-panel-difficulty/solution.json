@@ -1,0 +1,26 @@
+[
+  {
+    "tool": "try_difficulty",
+    "args": {
+      "d": 3
+    }
+  },
+  {
+    "tool": "try_difficulty",
+    "args": {
+      "d": 7
+    }
+  },
+  {
+    "tool": "try_difficulty",
+    "args": {
+      "d": 5
+    }
+  },
+  {
+    "tool": "commit",
+    "args": {
+      "d": 5
+    }
+  }
+]

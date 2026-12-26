@@ -1,0 +1,11 @@
+{
+  "id": "ls07-panel-difficulty",
+  "method": "difficulty_adapt",
+  "family": "难度自适应/能力边界校准",
+  "topic": "基因面板难度校准（通过率入带）",
+  "hint": "state difficulty, ability, band[0.3,0.7], rounds[], committed, budget; tools try_difficulty/commit/summary; 通过率用 logistic 复算。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

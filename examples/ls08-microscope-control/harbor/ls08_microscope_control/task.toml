@@ -1,0 +1,30 @@
+schema_version = "1.4"
+
+[task]
+name = "envdream/ls08_microscope_control"
+version = "0.1.0"
+authors = []
+keywords = []
+
+[metadata]
+difficulty = "medium"
+category = "envdream-world_model"
+tags = ["envdream", "world_model", "life_science"]
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 2048
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[environment.env]

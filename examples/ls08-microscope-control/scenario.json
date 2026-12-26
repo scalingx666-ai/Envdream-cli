@@ -1,0 +1,17 @@
+{
+  "task": "显微成像平台当前焦点 128.0um、温度 25.0°C、6 步预算。请用 control(device, value) 调对焦电机 focus_motor（0-100）和制冷器 cooler（0/1），把焦点调到 99.5–100.5um 之间并把温度降到 24.0°C 以下。每次 control 消耗 1 步。",
+  "initial_state": {
+    "step": 0,
+    "max_steps": 6,
+    "sensors": {
+      "focus_um": 128,
+      "temp_c": 25,
+      "in_focus": false
+    },
+    "devices": {
+      "focus_motor": 50,
+      "cooler": 0
+    },
+    "history": []
+  }
+}

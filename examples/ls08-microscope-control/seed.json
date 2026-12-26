@@ -1,0 +1,11 @@
+{
+  "id": "ls08-microscope-control",
+  "method": "world_model",
+  "family": "世界模型/LLM 模拟环境",
+  "topic": "显微成像平台对焦与温控（确定性动力学）",
+  "hint": "state step,max_steps,sensors{focus_um,temp_c,in_focus},devices{focus_motor,cooler},history; tools observe/control; 每步按固定公式推进并计预算。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}
