@@ -1,0 +1,1 @@
+{"id":"cooling-plant","method":"world_model","topic":"机房制冷控制","hint":"隐状态+动力学+控制预算；温度、湿度、告警三个可观测量"}
