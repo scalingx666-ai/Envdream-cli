@@ -1,0 +1,52 @@
+{
+  "task": "把仓库里的 CSV 解析任务从 version 1 演化到 version 2：新增需求 quoted_fields（引号包裹的字段内部可以含逗号，不能被简单 split 切开），并附带一条可执行测试 t2（输入 name,city / \"Ada,Lovelace\",London，期望 [{name: Ada,Lovelace, city: London}]）；提交一个能同时通过 t1 与 t2 的新解法 v2，然后执行 evolve() 升到 version 2。",
+  "initial_state": {
+    "task": {
+      "version": 1,
+      "requirements": [
+        {
+          "id": "basic_rows",
+          "text": "parse plain comma-separated rows into list of dicts"
+        }
+      ],
+      "tests": [
+        {
+          "id": "t1",
+          "input": "name,city\nAda,London\nBob,Paris\n",
+          "expected": [
+            {
+              "name": "Ada",
+              "city": "London"
+            },
+            {
+              "name": "Bob",
+              "city": "Paris"
+            }
+          ]
+        }
+      ]
+    },
+    "verifier": {
+      "test_ids": [
+        "t1"
+      ]
+    },
+    "submissions": {
+      "v1": {
+        "code": "def parse_csv(text):\n    lines = [l for l in text.strip().split(chr(10)) if l]\n    header = lines[0].split(chr(44))\n    return [dict(zip(header, l.split(chr(44)))) for l in lines[1:]]\n",
+        "result": {
+          "passed": [
+            "t1"
+          ],
+          "failed": []
+        }
+      }
+    },
+    "history": [
+      {
+        "op": "seed_loaded",
+        "version": 1
+      }
+    ]
+  }
+}

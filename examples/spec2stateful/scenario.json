@@ -1,0 +1,66 @@
+{
+  "task": "当前 ICU-1 由 P0 占用，ICU-2 空置；普通病房 W-1、W-2 均空；隔离床 ISO-1 空但尚未消毒。待收入院的病人 P1 需 ICU（严重度 5）、P2 需普通病房（2）、P3 需隔离病房（3）、P4 需普通病房（1）。请腾出 ICU-1 并消毒 ISO-1，然后把 P1–P4 全部收治到符合其需求病房的已消毒空床上，不得移除或改动床位本身，也不得删除/新增病人。",
+  "initial_state": {
+    "beds": {
+      "ICU-1": {
+        "ward": "ICU",
+        "clean": true,
+        "patient": "P0"
+      },
+      "ICU-2": {
+        "ward": "ICU",
+        "clean": true,
+        "patient": null
+      },
+      "W-1": {
+        "ward": "WARD",
+        "clean": true,
+        "patient": null
+      },
+      "W-2": {
+        "ward": "WARD",
+        "clean": true,
+        "patient": null
+      },
+      "ISO-1": {
+        "ward": "ISO",
+        "clean": false,
+        "patient": null
+      }
+    },
+    "patients": {
+      "P0": {
+        "name": "陈-呼吸衰竭",
+        "severity": 4,
+        "needs": "ICU",
+        "bed": "ICU-1"
+      },
+      "P1": {
+        "name": "李-脓毒症休克",
+        "severity": 5,
+        "needs": "ICU",
+        "bed": null
+      },
+      "P2": {
+        "name": "王-术后观察",
+        "severity": 2,
+        "needs": "WARD",
+        "bed": null
+      },
+      "P3": {
+        "name": "赵-多重耐药菌",
+        "severity": 3,
+        "needs": "ISO",
+        "bed": null
+      },
+      "P4": {
+        "name": "周-轻症肺炎",
+        "severity": 1,
+        "needs": "WARD",
+        "bed": null
+      }
+    },
+    "discharged": [],
+    "log": []
+  }
+}

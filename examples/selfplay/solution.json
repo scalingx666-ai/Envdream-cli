@@ -1,0 +1,41 @@
+[
+  {
+    "tool": "design",
+    "args": {
+      "n": 4,
+      "k": 2
+    }
+  },
+  {
+    "tool": "attempt",
+    "args": {
+      "strategy": "search"
+    }
+  },
+  {
+    "tool": "design",
+    "args": {
+      "n": 4,
+      "k": 4
+    }
+  },
+  {
+    "tool": "attempt",
+    "args": {
+      "strategy": "search"
+    }
+  },
+  {
+    "tool": "design",
+    "args": {
+      "n": 4,
+      "k": 3
+    }
+  },
+  {
+    "tool": "attempt",
+    "args": {
+      "strategy": "search"
+    }
+  }
+]
