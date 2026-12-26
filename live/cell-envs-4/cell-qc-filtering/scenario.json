@@ -1,0 +1,40 @@
+{
+  "task": "初始有 6 个细胞 C1–C6（n_genes、mito_frac）与 4 个基因 G1–G4（值为表达该基因的细胞数）。请先以 min_genes=1000、max_mito_pct=10 过滤细胞：n_genes<1000 或 线粒体比例>10% 的细胞被移除，并把原因写入 removed；再以 min_cells=2 过滤基因：表达细胞数<2 的基因被移除。完成后 summary() 应显示剩余 3 个细胞与 3 个基因，且原始计数不被改动。",
+  "initial_state": {
+    "cells": {
+      "C1": {
+        "n_genes": 1800,
+        "mito_frac": 0.05
+      },
+      "C2": {
+        "n_genes": 900,
+        "mito_frac": 0.04
+      },
+      "C3": {
+        "n_genes": 2100,
+        "mito_frac": 0.18
+      },
+      "C4": {
+        "n_genes": 1500,
+        "mito_frac": 0.09
+      },
+      "C5": {
+        "n_genes": 1200,
+        "mito_frac": 0.02
+      },
+      "C6": {
+        "n_genes": 700,
+        "mito_frac": 0.12
+      }
+    },
+    "genes": {
+      "G1": 5,
+      "G2": 3,
+      "G3": 0,
+      "G4": 2
+    },
+    "removed": [],
+    "filters": [],
+    "log": []
+  }
+}

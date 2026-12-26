@@ -1,0 +1,132 @@
+{
+  "batch_id": "cell-envs-4",
+  "intent": "我想合成生命科学领域的细胞层面的，四个环境题目，harbor 格式的",
+  "output_format": "harbor",
+  "routing": {
+    "domain": "life_science_cell",
+    "domain_name": "生命科学·细胞层面",
+    "primary_method": "domain_vertical",
+    "secondary_methods": [
+      "spec2stateful",
+      "verifier_synth",
+      "experience_traj"
+    ],
+    "scores": {
+      "domain_vertical": 8.1,
+      "spec2stateful": 1.6,
+      "verifier_synth": 1.0,
+      "experience_traj": 0.3,
+      "repo2rlenv": 0.3,
+      "selfplay": 0.3
+    },
+    "rationale": [
+      "领域识别为 生命科学·细胞层面（life_science_cell），命中领域关键词 2 个",
+      "领域先验方法 = domain_vertical",
+      "主方法关键词命中：生命科学、细胞、科学",
+      "目录证据：9 条 awesome-environment 条目（如 HeurekaBench (ICLR 2026)）",
+      "输出格式=harbor，任务数=4"
+    ],
+    "catalog_evidence": [
+      {
+        "title": "HeurekaBench (ICLR 2026)",
+        "section": "17. Key Points from Representative Works",
+        "links": [],
+        "families": [
+          "spec2stateful"
+        ]
+      },
+      {
+        "title": "BugPilot",
+        "section": "3. Experience / Interaction Synthesis",
+        "links": [
+          {
+            "label": "arXiv:2510.19898",
+            "url": "https://arxiv.org/abs/2510.19898"
+          }
+        ],
+        "families": [
+          "selfplay"
+        ]
+      },
+      {
+        "title": "RAGShaper",
+        "section": "3. Experience / Interaction Synthesis",
+        "links": [
+          {
+            "label": "arXiv:2601.08699",
+            "url": "https://arxiv.org/abs/2601.08699"
+          }
+        ],
+        "families": [
+          "experience_traj"
+        ]
+      },
+      {
+        "title": "BixBench: a Comprehensive Benchmark for LLM-based Agents in Computational Biology",
+        "section": "9. Enterprise / Office / Scientific & Professional Environments",
+        "links": [
+          {
+            "label": "arXiv:2503.00096",
+            "url": "https://arxiv.org/abs/2503.00096"
+          }
+        ],
+        "families": [
+          "domain_vertical"
+        ]
+      },
+      {
+        "title": "BixBench3: Benchmarking AI agents on research-study-scale computational biology tasks",
+        "section": "9. Enterprise / Office / Scientific & Professional Environments",
+        "links": [
+          {
+            "label": "arXiv:2608.25286",
+            "url": "https://arxiv.org/abs/2608.25286"
+          }
+        ],
+        "families": [
+          "domain_vertical"
+        ]
+      },
+      {
+        "title": "MedAgentGym",
+        "section": "9. Enterprise / Office / Scientific & Professional Environments",
+        "links": [
+          {
+            "label": "arXiv:2506.04405",
+            "url": "https://arxiv.org/abs/2506.04405"
+          }
+        ],
+        "families": [
+          "domain_vertical"
+        ]
+      }
+    ]
+  },
+  "export": "/workspace/envdream-cli/datasets/cell-envs-4.jsonl",
+  "tasks": [
+    {
+      "task_id": "cell-qc-filtering",
+      "method_id": "domain_vertical",
+      "topic": "单细胞 RNA-seq 质控：按基因数与线粒体比例过滤细胞与基因",
+      "run_dir": "../../../../../../workspace/envdream-cli/runs/cell-envs-4/cell-qc-filtering"
+    },
+    {
+      "task_id": "cell-type-annotation",
+      "method_id": "domain_vertical",
+      "topic": "细胞类型注释：用 marker 基因分数把 cluster 标注为细胞类型",
+      "run_dir": "../../../../../../workspace/envdream-cli/runs/cell-envs-4/cell-type-annotation"
+    },
+    {
+      "task_id": "perturbation-de",
+      "method_id": "domain_vertical",
+      "topic": "药物扰动差异表达：筛选显著差异基因并计算效应量",
+      "run_dir": "../../../../../../workspace/envdream-cli/runs/cell-envs-4/perturbation-de"
+    },
+    {
+      "task_id": "cell-cycle-phase",
+      "method_id": "domain_vertical",
+      "topic": "细胞周期分期：按 S/G2M 评分给细胞分期并统计比例",
+      "run_dir": "../../../../../../workspace/envdream-cli/runs/cell-envs-4/cell-cycle-phase"
+    }
+  ]
+}

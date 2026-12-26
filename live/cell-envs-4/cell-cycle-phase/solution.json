@@ -1,0 +1,41 @@
+[
+  {
+    "tool": "assign_phase",
+    "args": {
+      "cell": "C1",
+      "phase": "G1"
+    }
+  },
+  {
+    "tool": "assign_phase",
+    "args": {
+      "cell": "C2",
+      "phase": "S"
+    }
+  },
+  {
+    "tool": "assign_phase",
+    "args": {
+      "cell": "C3",
+      "phase": "G2M"
+    }
+  },
+  {
+    "tool": "assign_phase",
+    "args": {
+      "cell": "C4",
+      "phase": "G1"
+    }
+  },
+  {
+    "tool": "assign_phase",
+    "args": {
+      "cell": "C5",
+      "phase": "S"
+    }
+  },
+  {
+    "tool": "proportions",
+    "args": {}
+  }
+]

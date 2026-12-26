@@ -1,0 +1,11 @@
+{
+  "id": "cell-cycle-phase",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "细胞周期分期：按 S/G2M 评分给细胞分期并统计比例",
+  "hint": "state 保存细胞列表与相位分数（G1/S/G2M）。工具：list_cells()、score_phase(cell)（返回 phase 与分数）、assign_phase(cell,phase)、proportions()。规则：未知 cell、重复分期、非法 phase 抛 ValueError，低分默认 G1；checks 校验所有细胞有相位、phase 判定与分数规则一致、比例可复算、分数未篡改。",
+  "domain": "life_science_cell",
+  "output_format": "harbor",
+  "batch": "cell-envs-4",
+  "created_by": "envdream plan_batch"
+}
