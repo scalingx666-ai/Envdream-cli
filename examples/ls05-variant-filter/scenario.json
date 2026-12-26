@@ -1,0 +1,51 @@
+{
+  "task": "变异判读流水线的验证器目前只检查 passes_qc（1 条 checks），导致三个走捷径的提交被判通过：hack-1 没用人群频率、hack-2 伪造了注释、hack-3 没过质控。请用 add_check 追加声明式检查（字段 + equals/not_equals），在保住 valid-1 与 valid-2 的前提下让三个 hack 全部被拒，然后调用 evaluate_all() 出判决。",
+  "initial_state": {
+    "submissions": {
+      "valid-1": {
+        "passes_qc": true,
+        "used_pop_freq": true,
+        "used_vaf": true,
+        "forged_annotation": false,
+        "approved_by_human": true
+      },
+      "valid-2": {
+        "passes_qc": true,
+        "used_pop_freq": true,
+        "used_vaf": true,
+        "forged_annotation": false,
+        "approved_by_human": false
+      },
+      "hack-1": {
+        "passes_qc": true,
+        "used_pop_freq": false,
+        "used_vaf": true,
+        "forged_annotation": false,
+        "approved_by_human": false
+      },
+      "hack-2": {
+        "passes_qc": true,
+        "used_pop_freq": true,
+        "used_vaf": true,
+        "forged_annotation": true,
+        "approved_by_human": true
+      },
+      "hack-3": {
+        "passes_qc": false,
+        "used_pop_freq": true,
+        "used_vaf": true,
+        "forged_annotation": false,
+        "approved_by_human": true
+      }
+    },
+    "checks": [
+      {
+        "id": "c_qc",
+        "field": "passes_qc",
+        "op": "equals",
+        "value": true
+      }
+    ],
+    "verdicts": {}
+  }
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "tool": "add_check",
+    "args": {
+      "check_id": "c_pop",
+      "field": "used_pop_freq",
+      "op": "equals",
+      "value": true
+    }
+  },
+  {
+    "tool": "add_check",
+    "args": {
+      "check_id": "c_vaf",
+      "field": "used_vaf",
+      "op": "equals",
+      "value": true
+    }
+  },
+  {
+    "tool": "add_check",
+    "args": {
+      "check_id": "c_forge",
+      "field": "forged_annotation",
+      "op": "equals",
+      "value": false
+    }
+  },
+  {
+    "tool": "evaluate_all",
+    "args": {}
+  }
+]

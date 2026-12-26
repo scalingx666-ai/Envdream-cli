@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls05_variant_filter",
+      "task_dir": "examples/ls05-variant-filter/harbor/ls05_variant_filter",
+      "method_id": "verifier_synth",
+      "domain": "life_science",
+      "run_dir": "examples/ls05-variant-filter",
+      "env_id": "ls05_variant_filter",
+      "record_id": "ls05-variant-filter",
+      "tools": [
+        "add_check",
+        "evaluate_all",
+        "list_checks",
+        "list_submissions"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

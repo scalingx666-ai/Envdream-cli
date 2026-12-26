@@ -1,0 +1,23 @@
+{
+  "prereqs": {
+    "fastqc": [],
+    "trim": [
+      "fastqc"
+    ],
+    "align": [
+      "trim"
+    ],
+    "markdup": [
+      "align"
+    ],
+    "multiqc": [
+      "markdup"
+    ]
+  },
+  "completed": [],
+  "trajectory": [],
+  "receipt": null,
+  "notes": [
+    "run started by pipeline driver"
+  ]
+}

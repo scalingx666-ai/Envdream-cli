@@ -1,0 +1,11 @@
+{
+  "id": "ls05-variant-filter",
+  "method": "verifier_synth",
+  "family": "验证器/奖励合成与防作弊",
+  "topic": "变异判读验证器防作弊（补检查项 + hack 反证）",
+  "hint": "state submissions{valid-*, hack-*}, checks[], verdicts{}; tools list_submissions/list_checks/add_check/evaluate_all; 让 3 个 hack 全拒、2 个 valid 全过。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}
