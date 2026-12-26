@@ -101,10 +101,10 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/toolgraph_mcp`
-- env_id：`orders_toolgraph`；工具：`invoke`, `list_tools`, `unlock`
-- checks（6 个）：`check_all_tools_unlocked`, `check_invocation_sequence`, `check_unlock_order_valid`, `check_report_exact`, `check_summary_correct`, `check_world_intact`
-- solution 步数：7；完整文件见 `references/worked-example.md`
+- 目录：`examples/ls09-assay-toolchain`
+- env_id：`ls09_assay_toolchain`；工具：`invoke`, `list_tools`, `unlock`
+- checks（5 个）：`check_all_tools_unlocked`, `check_unlock_order`, `check_invocations`, `check_report_exact`, `check_world_intact`
+- solution 步数：9；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
 

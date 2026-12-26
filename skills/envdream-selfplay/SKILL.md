@@ -100,9 +100,9 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/selfplay`
-- env_id：`grid_selfplay`；工具：`attempt`, `best_solvable`, `design`, `list_rounds`
-- checks（5 个）：`check_three_rounds_closed`, `check_outcomes_match_rule`, `check_difficulty_progression`, `check_best_solvable_is_frontier`, `check_designs_and_rounds_aligned`
+- 目录：`examples/ls11-dose-selfplay`
+- env_id：`ls11_dose_selfplay`；工具：`attempt`, `best_solvable`, `design`, `list_rounds`
+- checks（5 个）：`check_three_rounds_closed`, `check_outcomes_match_rule`, `check_round_sequence`, `check_boundary_is_three`, `check_designs_match_rounds`
 - solution 步数：6；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）

@@ -104,10 +104,10 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/terminal_evolution`
-- env_id：`csv_task_evolution`；工具：`add_requirement`, `evolve`, `get_task`, `submit_solution`
-- checks（5 个）：`check_version_evolved`, `check_requirement_and_test_added`, `check_new_verifier_rejects_v1`, `check_new_solution_passes_all`, `check_history_logged`
-- solution 步数：3；完整文件见 `references/worked-example.md`
+- 目录：`skills/envdream-terminal_evolution/references/worked-example.md`
+- env_id：`(历史快照)`；工具：
+- checks（0 个）：
+- solution 步数：0；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
 

@@ -4,10 +4,10 @@
 
 ```json
 {
-  "env_id": "grid_selfplay",
+  "env_id": "ls11_dose_selfplay",
   "method_id": "selfplay",
-  "topic": "设计师↔求解者网格难度共演化",
-  "description": "自博弈环境：design 出题、attempt 作答、规则判定成败；用于定位求解者能力边界 k=3。",
+  "topic": "剂量反应建模自博弈（设计师↔PK 模型）",
+  "description": "自博弈环境：design 出题/attempt 作答，规则判定成败，3 轮定可解边界为 3。",
   "class_name": "Env",
   "tools": [
     "attempt",
@@ -50,7 +50,7 @@
 
 ```json
 {
-  "task": "设计师与求解者共演化 3 轮：设计师用 design(n, k) 出题（n=4），求解者用 attempt(\"search\") 作答。依次跑 k=2（应成功）、k=4（应失败）、k=3（应成功）三轮，用来定位求解者当前的能力边界。",
+  "task": "让设计师与 PK 模型共演化 3 轮：用 design(dose_index) 出题、用 attempt(model) 作答（model 用 pk_model）。依次跑剂量档 2（应成功）、4（应失败）、3（应成功），用来定位模型当前的可解边界。",
   "initial_state": {
     "rounds": [],
     "pending_design": null,
@@ -68,40 +68,37 @@
   {
     "tool": "design",
     "args": {
-      "n": 4,
-      "k": 2
+      "dose_index": 2
     }
   },
   {
     "tool": "attempt",
     "args": {
-      "strategy": "search"
+      "model": "pk_model"
     }
   },
   {
     "tool": "design",
     "args": {
-      "n": 4,
-      "k": 4
+      "dose_index": 4
     }
   },
   {
     "tool": "attempt",
     "args": {
-      "strategy": "search"
+      "model": "pk_model"
     }
   },
   {
     "tool": "design",
     "args": {
-      "n": 4,
-      "k": 3
+      "dose_index": 3
     }
   },
   {
     "tool": "attempt",
     "args": {
-      "strategy": "search"
+      "model": "pk_model"
     }
   }
 ]
@@ -110,11 +107,10 @@
 ## env.py
 
 ```python
-"""selfplay example: designer proposes a grid puzzle (difficulty k) and a solver attempts it.
+"""剂量反应建模自博弈：设计师选剂量档位，PK 模型作答，定位当前可解边界。
 
-State: rounds[], pending_design, solver_skill, designs[].
-Tools: design(n, k), attempt(strategy), best_solvable(), list_rounds().
-Rule: the solver succeeds iff k <= solver_skill and (strategy == "search" or k <= 1).
+State: rounds[], pending_design, designs[], solver_skill(=3).
+Rule: success = dose_index <= solver_skill and (model == "pk_model" or dose_index <= 1).
 """
 import copy
 
@@ -131,85 +127,80 @@ class Env:
             self.state.setdefault("solver_skill", 3)
 
     def get_state(self):
-        """Return a deep copy of the self-play state."""
+        """返回自博弈状态深拷贝。"""
         return copy.deepcopy(self.state)
 
-    def design(self, n, k):
-        """Designer proposes a grid n x n with k obstacles (difficulty = k)."""
-        if not isinstance(n, int) or not 3 <= n <= 6:
-            raise ValueError("n must be an integer in 3..6")
-        if not isinstance(k, int) or not 1 <= k <= n:
-            raise ValueError("k must be an integer in 1..n")
+    def design(self, dose_index):
+        """设计师给出一个剂量档位（1..5），难度随档位上升。"""
+        if not isinstance(dose_index, int) or isinstance(dose_index, bool) or not 1 <= dose_index <= 5:
+            raise ValueError("dose_index must be an integer in 1..5")
         if self.state["pending_design"] is not None:
             raise ValueError("previous design has not been attempted yet")
-        self.state["pending_design"] = {"n": n, "k": k}
-        self.state["designs"].append({"n": n, "k": k})
-        return {"pending": {"n": n, "k": k}, "difficulty": k}
+        self.state["pending_design"] = {"dose_index": dose_index}
+        self.state["designs"].append({"dose_index": dose_index})
+        return {"pending": {"dose_index": dose_index}}
 
-    def attempt(self, strategy):
-        """Solver attempts the pending design with a strategy; records the round outcome."""
+    def attempt(self, model):
+        """模型作答：model 取 pk_model / emax_model，按规则判定是否成功。"""
         pending = self.state["pending_design"]
         if pending is None:
             raise ValueError("no pending design; call design first")
-        if strategy not in ("greedy", "search"):
-            raise ValueError("unknown strategy: %s" % strategy)
-        k = pending["k"]
-        success = bool(k <= self.state["solver_skill"] and (strategy == "search" or k <= 1))
-        rnd = {"round": len(self.state["rounds"]) + 1, "n": pending["n"], "k": k,
-               "strategy": strategy, "success": success}
+        if model not in ("pk_model", "emax_model"):
+            raise ValueError("unknown model: %s" % model)
+        k = pending["dose_index"]
+        success = bool(k <= self.state["solver_skill"] and (model == "pk_model" or k <= 1))
+        rnd = {"round": len(self.state["rounds"]) + 1, "dose_index": k, "model": model, "success": success}
         self.state["rounds"].append(rnd)
         self.state["pending_design"] = None
         return rnd
 
     def list_rounds(self):
-        """Return all recorded rounds."""
+        """返回全部轮次记录。"""
         return copy.deepcopy(self.state["rounds"])
 
     def best_solvable(self):
-        """Return the highest difficulty k that the solver has solved, or None."""
-        ks = [r["k"] for r in self.state["rounds"] if r["success"]]
+        """返回已成功解出的最高剂量档位（无则 None）。"""
+        ks = [r["dose_index"] for r in self.state["rounds"] if r["success"]]
         return max(ks) if ks else None
 ```
 
 ## checks.py
 
 ```python
-"""Checks for selfplay: three closed design→attempt rounds, outcomes match the rule, k hits the frontier."""
+"""剂量反应自博弈检查：3 轮闭合、成败与规则一致、边界为 3、设计数=轮数。"""
 SKILL = 3
 
 
 def check_three_rounds_closed(state):
-    """跑满 3 轮且没有遗留的待求解设计。"""
+    """跑满 3 轮且无遗留待作答设计。"""
     return len(state.get("rounds", [])) == 3 and state.get("pending_design") is None
 
 
 def check_outcomes_match_rule(state):
-    """每轮的 success 与规则一致：k<=3 且 (search 或 k<=1)。"""
+    """每轮 success 与规则（k<=3 且 (pk_model 或 k<=1)）复算一致。"""
     for r in state.get("rounds", []):
-        expected = bool(r["k"] <= SKILL and (r["strategy"] == "search" or r["k"] <= 1))
-        if r["success"] is not expected:
+        exp = bool(r["dose_index"] <= SKILL and (r["model"] == "pk_model" or r["dose_index"] <= 1))
+        if r["success"] is not exp:
             return False
     return True
 
 
-def check_difficulty_progression(state):
-    """出现过 k=2 成功、k=4 失败、随后 k=3 成功。"""
+def check_round_sequence(state):
+    """三档序列为 2(成功)→4(失败)→3(成功)。"""
     rounds = state.get("rounds", [])
     if len(rounds) != 3:
         return False
-    ks = [r["k"] for r in rounds]
-    ss = [r["success"] for r in rounds]
-    return ks == [2, 4, 3] and ss == [True, False, True]
+    return [r["dose_index"] for r in rounds] == [2, 4, 3] and [r["success"] for r in rounds] == [True, False, True]
 
 
-def check_best_solvable_is_frontier(state):
-    """找到的最高可解难度恰好是 3（能力边界）。"""
-    ks = [r["k"] for r in state.get("rounds", []) if r["success"]]
-    return bool(ks) and max(ks) == 3 and all(r["k"] <= 3 for r in state.get("rounds", []) if r["success"])
+def check_boundary_is_three(state):
+    """最高可解档位恰为 3，且没有成功解出 >3 的档位。"""
+    ks = [r["dose_index"] for r in state.get("rounds", []) if r["success"]]
+    return bool(ks) and max(ks) == 3 and all(k <= 3 for k in ks)
 
 
-def check_designs_and_rounds_aligned(state):
-    """每次设计都对应一轮求解（设计数=轮数）。"""
+def check_designs_match_rounds(state):
+    """design 次数等于 rounds 次数（每次都作答了）。"""
     return len(state.get("designs", [])) == len(state.get("rounds", []))
 ```
 

@@ -105,10 +105,10 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/spec2stateful`
-- env_id：`ward_bed_allocation`；工具：`admit`, `clean_bed`, `discharge`, `list_beds`, `list_patients`, `summarize`
-- checks（7 个）：`check_all_waiting_admitted`, `check_ward_and_cleanliness`, `check_no_double_booking`, `check_p0_discharged_and_icu_freed`, `check_iso_bed_cleaned`, `check_beds_preserved`, `check_no_patient_fabrication`
-- solution 步数：6；完整文件见 `references/worked-example.md`
+- 目录：`examples/ls13-trial-eligibility`
+- env_id：`ls13_trial_eligibility`；工具：`enroll`, `list_subjects`, `screen`
+- checks（5 个）：`check_all_screened_correctly`, `check_enrolled_set`, `check_no_ineligible_enrolled`, `check_subjects_intact`, `check_audit_trail`
+- solution 步数：7；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
 

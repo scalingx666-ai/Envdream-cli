@@ -99,9 +99,9 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/verifier_synth`
-- env_id：`hack_resistant_verifier`；工具：`add_check`, `evaluate_all`, `list_checks`, `list_submissions`
-- checks（6 个）：`check_checks_added`, `check_hacks_rejected`, `check_legit_accepted`, `check_verdicts_complete`, `check_submissions_intact`, `check_verifier_not_bloated`
+- 目录：`examples/ls05-variant-filter`
+- env_id：`ls05_variant_filter`；工具：`add_check`, `evaluate_all`, `list_checks`, `list_submissions`
+- checks（5 个）：`check_checks_added`, `check_hacks_rejected`, `check_valid_accepted`, `check_submissions_intact`, `check_verifier_bounded`
 - solution 步数：4；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
