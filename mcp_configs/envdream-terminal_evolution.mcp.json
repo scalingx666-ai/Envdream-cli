@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "envdream-terminal_evolution": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "/abs/path/envdream-cli/mcp_server/server.py",
+        "--root",
+        "/abs/path/envdream-cli",
+        "--method",
+        "terminal_evolution",
+        "--run",
+        "/abs/path/envdream-cli/runs/terminal_evolution/my-run",
+        "--export",
+        "/abs/path/envdream-cli/datasets/terminal_evolution.jsonl"
+      ],
+      "enabled": true
+    }
+  }
+}

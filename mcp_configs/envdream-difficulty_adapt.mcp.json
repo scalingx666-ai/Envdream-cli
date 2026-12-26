@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "envdream-difficulty_adapt": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "/abs/path/envdream-cli/mcp_server/server.py",
+        "--root",
+        "/abs/path/envdream-cli",
+        "--method",
+        "difficulty_adapt",
+        "--run",
+        "/abs/path/envdream-cli/runs/difficulty_adapt/my-run",
+        "--export",
+        "/abs/path/envdream-cli/datasets/difficulty_adapt.jsonl"
+      ],
+      "enabled": true
+    }
+  }
+}

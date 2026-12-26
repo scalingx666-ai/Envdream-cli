@@ -137,14 +137,8 @@ def tool_plan_run(root, run, method_id, seed_id=None, topic=None, write_mcp=True
         f.write("\n".join(cards))
 
     if write_mcp:
-        cfg = {"mcpServers": {"envdream": {
-            "type": "stdio", "command": "python3",
-            "args": [os.path.join(HERE, "server.py"), "--root", os.path.abspath(root),
-                     "--run", run, "--export", os.path.join(os.path.abspath(root), "datasets", "examples.jsonl")],
-            "enabled": True}}}
-        with open(os.path.join(run, ".mcp.json"), "w", encoding="utf-8") as f:
-            json.dump(cfg, f, ensure_ascii=False, indent=2)
-            f.write("\n")
+        _write_mcp_json(root, run, os.path.join(os.path.abspath(root), "datasets", m["id"] + ".jsonl"),
+                        method=m["id"])
 
     return {"ok": True, "run": run, "method": m["id"],
             "files": sorted(os.listdir(run)),
@@ -262,12 +256,13 @@ def _write_method_card(run, m):
         f.write("\n".join(lines))
 
 
-def _write_mcp_json(root, run, export_path):
-    cfg = {"mcpServers": {"envdream": {
-        "type": "stdio", "command": "python3",
-        "args": [os.path.join(HERE, "server.py"), "--root", os.path.abspath(root),
-                 "--run", os.path.abspath(run), "--export", os.path.abspath(export_path)],
-        "enabled": True}}}
+def _write_mcp_json(root, run, export_path, method=None):
+    name = ("envdream-" + method) if method else "envdream"
+    args = [os.path.join(HERE, "server.py"), "--root", os.path.abspath(root)]
+    if method:
+        args += ["--method", method]
+    args += ["--run", os.path.abspath(run), "--export", os.path.abspath(export_path)]
+    cfg = {"mcpServers": {name: {"type": "stdio", "command": "python3", "args": args, "enabled": True}}}
     with open(os.path.join(run, ".mcp.json"), "w", encoding="utf-8") as f:
         json.dump(cfg, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -310,7 +305,7 @@ def tool_plan_batch(root, intent=None, run_dir=None, batch_id=None, n_tasks=None
             json.dump(seed, f, ensure_ascii=False, indent=2)
             f.write("\n")
         _write_method_card(d, m)
-        _write_mcp_json(root, d, export_path)
+        _write_mcp_json(root, d, export_path, method=m["id"])
         tasks.append({"task_id": t["task_id"], "method_id": m["id"], "topic": t["topic"],
                       "run_dir": d, "output_format": seed["output_format"]})
     manifest = {"batch_id": batch_id, "intent": intent, "output_format": fmt,
@@ -357,6 +352,42 @@ def tool_export_harbor(root, run, out_dir=None, task_id=None):
         f.write("\n")
     return {"ok": True, "task_id": info["task_id"], "task_dir": info["task_dir"],
             "files": info["files"], "manifest": manifest_path, "n_tasks": manifest["n_tasks"]}
+
+
+# ---------------------------------------------------------------- per-method knowledge tools
+def _knowledge(root, method_id):
+    data = _read_json(os.path.join(root, "catalog", "method_knowledge.json"), {}) or {}
+    return (data.get("methods") or {}).get(method_id)
+
+
+def tool_get_knowledge(root, method_id):
+    k = _knowledge(root, method_id or "")
+    if k is None:
+        return {"ok": False, "errors": ["unknown method: %s" % method_id]}
+    return {"ok": True, "knowledge": k}
+
+
+def tool_get_example(root, method_id):
+    m = _method(root, method_id or "")
+    if m is None:
+        return {"ok": False, "errors": ["unknown method: %s" % method_id]}
+    ex = os.path.join(root, m["example"])
+    files = {}
+    for f in ("env.py", "env.json", "scenario.json", "solution.json", "checks.py", "seed.json"):
+        p = os.path.join(ex, f)
+        if os.path.exists(p):
+            files[f] = open(p, encoding="utf-8").read()
+    return {"ok": True, "method_id": m["id"], "example_dir": m["example"], "files": files}
+
+
+def tool_list_catalog_entries(root, method_id, limit=10):
+    hits = []
+    for e in _entries(root):
+        if method_id in (e.get("families") or []):
+            hits.append({"title": e["title"], "section": e["section"],
+                         "summary": e["summary"][:220], "links": e["links"][:2]})
+    return {"ok": True, "method_id": method_id, "n_hits": len(hits),
+            "entries": hits[: int(limit or 10)]}
 
 
 def tool_coverage_report(root, export_path):

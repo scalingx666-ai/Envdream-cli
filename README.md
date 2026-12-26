@@ -1,10 +1,10 @@
 # Envdream-cli
 
-把 [awesome-environment](https://github.com/scalingx666-ai/awesome-environment) 里的环境合成方法抽象成 **1 个 MCP server + 1 个 skill + 14 个方法族 + 14 个已实测通过的可运行示例** 的最小 CLI 数据合成栈。
+把 [awesome-environment](https://github.com/scalingx666-ai/awesome-environment) 里的环境合成方法抽象成 **14 个方法族 × 14 个方法 skill × 14 个方法绑定 MCP（+ 1 个路由 skill + 1 个 router MCP）+ 14 个已实测通过的可运行示例** 的最小 CLI 数据合成栈。
 
 - **目录来源**：awesome-environment（MIT，commit `f36e845`）共解析 **755 行**、**690 个唯一作品**、**594 篇 arXiv**、**131 个 GitHub 仓库**，逐行映射到 14 个方法族（覆盖 100% 的行）。
 - **MCP server**：0 外部依赖的 stdlib stdio JSON-RPC 2.0 服务，14 个工具（目录检索 / 方法配方 / 建 run / **自动路由** / **批量计划** / 校验 / 闸门 / 导出 / **Harbor 导出** / 覆盖率）。
-- **skill**：`skills/envdream/SKILL.md` + `references/methods/*.md` 14 张方法卡（已同步到工作区 `.skills/envdream/`）。
+- **skill（15 个）**：`skills/envdream/SKILL.md` 只做路由；`skills/envdream-<method>/SKILL.md`（×14）各讲一种方法（约 120–135 行：何时用、绑定 MCP、6 个产物契约、0–8 步流程、状态/工具设计、硬规则、checks 必查项、常见坑、参考示例、质量清单），并各自带 `references/worked-example.md`；已同步到工作区 `.skills/envdream*`。
 - **真实示例**：`examples/` 下 14 个方法族各 1 个真环境（`env.py` 由 `runner.py` 子进程真实导入执行），合 **73 个 check、71 步参考解、71 个“真前缀必然失败”反证**，全部通过 5 道闸门并导出到 `datasets/examples.jsonl`（14 条）。
 
 ## 方法族（14 个）× 真实示例
@@ -32,8 +32,8 @@
 
 ```
 mcode exec --cwd <run_dir>              ← 循环层（MiniMax Code CLI）
-   ├─ skill  .skills/envdream/SKILL.md   ← 怎么写：选方法族 → 写 5 个文件 → 校验 → 导出
-   └─ MCP    <run_dir>/.mcp.json         ← 只能落盘通过闸门的东西
+   ├─ skill  .skills/envdream-<method>/SKILL.md   ← 该方法专属流程：设计状态 → 写 6 文件 → 校验 → 导出
+   └─ MCP    <run_dir>/.mcp.json         ← server 名 envdream-<method>（方法绑定，12 工具）
         list_methods / get_method / search_catalog      ← 14 方法族 + 755 行目录
         plan_run(method_id, seed_id, topic)             ← 建 run：seed.json / METHOD.md / .mcp.json
         validate_env                                    ← 导入 Env：dict state + ≥2 公开工具
@@ -55,6 +55,28 @@ mcode exec --cwd <run_dir>              ← 循环层（MiniMax Code CLI）
 | `provenance` | `env.json.method_id` 命中 14 方法族；`provenance` 至少一条真实 URL（由 `tools/fill_env_meta.py` 从目录库回填） |
 
 任一闸门失败，`export_record` 直接拒绝写盘（已实测：截断 `solution.json` 后 `scenario_replay` / `falsifiable` 变红，导出目录保持空）。
+
+## 15 个 skill = 1 个路由 + 14 个方法（各自绑定一个 MCP）
+
+**一个 skill 只讲一种方法**，不再由单个 skill 承载 14 种方法：
+
+| skill | 配套 MCP | 工具数 | 说明 |
+|---|---|---|---|
+| `envdream` | `envdream`（router） | 14 | 只做路由：`route_intent` / `plan_batch` / `list_methods` / `get_method` / `search_catalog` + 校验流水线 7 个 |
+| `envdream-<method>` ×14 | `envdream-<method>` | 12 | 知识 4 个（`get_method_recipe` / `get_knowledge` / `get_example` / `list_catalog_entries`）+ 绑定的 `plan_run` + 校验 7 个 |
+
+```bash
+# router MCP（14 个工具）
+python3 mcp_client.py --root . list-tools
+# 方法绑定 MCP（12 个工具，server 名 envdream-verifier_synth）
+python3 mcp_client.py --root . --method verifier_synth list-tools
+python3 mcp_client.py --root . --method verifier_synth --run examples/verifier_synth call get_knowledge '{}'
+python3 mcp_client.py --root . --method verifier_synth --run examples/verifier_synth call get_example '{}'
+```
+
+- `plan_run`（方法绑定）默认建到 `runs/<method>/<seed_id>/`，并写 server 名 `envdream-<method>`、带 `--method` 的 `.mcp.json`；
+- `mcp_configs/envdream-<method>.mcp.json` 是 14 份模板；`tools/bootstrap_mcp.py` 会按 `seed.json.method` 自动写绑定配置；
+- 每个方法 skill 都带 `references/worked-example.md`（该族已通过五道闸门的示例全文），详见 `reports/per-method-skills.md`。
 
 ## 一句话需求 → 自动路由 → 批量环境 → Harbor 任务包
 
@@ -143,10 +165,13 @@ envdream-cli/
 │   ├── repos.jsonl          131 个 GitHub 仓库及其出处条目
 │   ├── methods.json         14 个方法族配方（stages / artifacts / gates / representative_works）
 │   ├── domain_seeds.json    领域任务种子库（含 life_science_cell 四个细胞层面任务）
+│   ├── method_knowledge.json 14 方法知识库（供 envdream-<method> MCP 的 get_knowledge 读取）
 │   └── coverage.json        统计：行数、唯一作品、链接数、每族条目数
 ├── mcp_server/{server.py,core.py,runner.py,routing.py,harbor.py}
 ├── mcp_client.py            stdlib MCP 客户端（库 + CLI）
-├── skills/envdream/{SKILL.md,references/methods/*.md}
+├── skills/envdream/            路由 skill（只做分流，不含方法细节）
+├── skills/envdream-<method>/   14 个方法 skill：SKILL.md + references/worked-example.md
+├── mcp_configs/envdream-<method>.mcp.json   14 份方法绑定 MCP 模板配置
 ├── examples/<method_id>/    seed.json env.py env.json scenario.json solution.json checks.py METHOD.md
 ├── runs/cell-envs-4/        自动路由批量：4 个细胞 run（+ batch.json）
 ├── live/library-loan/       真实 LLM（DeepSeek 1214）合成产物与 trace

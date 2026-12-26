@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "envdream-web2replica": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "/abs/path/envdream-cli/mcp_server/server.py",
+        "--root",
+        "/abs/path/envdream-cli",
+        "--method",
+        "web2replica",
+        "--run",
+        "/abs/path/envdream-cli/runs/web2replica/my-run",
+        "--export",
+        "/abs/path/envdream-cli/datasets/web2replica.jsonl"
+      ],
+      "enabled": true
+    }
+  }
+}

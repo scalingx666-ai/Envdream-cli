@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "envdream-embodied_multiagent": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "/abs/path/envdream-cli/mcp_server/server.py",
+        "--root",
+        "/abs/path/envdream-cli",
+        "--method",
+        "embodied_multiagent",
+        "--run",
+        "/abs/path/envdream-cli/runs/embodied_multiagent/my-run",
+        "--export",
+        "/abs/path/envdream-cli/datasets/embodied_multiagent.jsonl"
+      ],
+      "enabled": true
+    }
+  }
+}

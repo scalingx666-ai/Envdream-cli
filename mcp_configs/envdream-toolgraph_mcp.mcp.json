@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "envdream-toolgraph_mcp": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "/abs/path/envdream-cli/mcp_server/server.py",
+        "--root",
+        "/abs/path/envdream-cli",
+        "--method",
+        "toolgraph_mcp",
+        "--run",
+        "/abs/path/envdream-cli/runs/toolgraph_mcp/my-run",
+        "--export",
+        "/abs/path/envdream-cli/datasets/toolgraph_mcp.jsonl"
+      ],
+      "enabled": true
+    }
+  }
+}
