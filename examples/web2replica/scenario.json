@@ -1,0 +1,29 @@
+{
+  "task": "在 BookHarbor 站点上完成一笔下单：把《Deep Work》加入购物车 1 本、把《The Pragmatic Programmer》加入购物车 2 本，使用优惠码 SAVE10，然后以姓名 Ada、卡号 4242 结账。最终应生成一张订单且购物车清空。",
+  "initial_state": {
+    "site": "bookharbor",
+    "catalog": {
+      "B1": {
+        "title": "Deep Work",
+        "price": 18,
+        "stock": 4
+      },
+      "B2": {
+        "title": "The Pragmatic Programmer",
+        "price": 42,
+        "stock": 2
+      },
+      "B3": {
+        "title": "Clean Code",
+        "price": 30,
+        "stock": 1
+      }
+    },
+    "session": {
+      "cart": [],
+      "coupon": null,
+      "user": null
+    },
+    "orders": []
+  }
+}

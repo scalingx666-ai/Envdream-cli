@@ -1,0 +1,50 @@
+[
+  {
+    "tool": "invoke",
+    "args": {
+      "tool_name": "auth_login",
+      "args": {
+        "user": "analyst"
+      }
+    }
+  },
+  {
+    "tool": "unlock",
+    "args": {
+      "tool_name": "query_orders"
+    }
+  },
+  {
+    "tool": "invoke",
+    "args": {
+      "tool_name": "query_orders",
+      "args": {}
+    }
+  },
+  {
+    "tool": "unlock",
+    "args": {
+      "tool_name": "aggregate"
+    }
+  },
+  {
+    "tool": "invoke",
+    "args": {
+      "tool_name": "aggregate",
+      "args": {}
+    }
+  },
+  {
+    "tool": "unlock",
+    "args": {
+      "tool_name": "render_report"
+    }
+  },
+  {
+    "tool": "invoke",
+    "args": {
+      "tool_name": "render_report",
+      "args": {}
+    }
+  }
+]

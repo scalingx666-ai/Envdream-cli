@@ -1,0 +1,47 @@
+[
+  {
+    "tool": "browse",
+    "args": {
+      "path": "/"
+    }
+  },
+  {
+    "tool": "submit",
+    "args": {
+      "path": "/cart/add",
+      "payload": {
+        "book_id": "B1",
+        "qty": 1
+      }
+    }
+  },
+  {
+    "tool": "submit",
+    "args": {
+      "path": "/cart/add",
+      "payload": {
+        "book_id": "B2",
+        "qty": 2
+      }
+    }
+  },
+  {
+    "tool": "submit",
+    "args": {
+      "path": "/cart/coupon",
+      "payload": {
+        "code": "SAVE10"
+      }
+    }
+  },
+  {
+    "tool": "submit",
+    "args": {
+      "path": "/checkout",
+      "payload": {
+        "name": "Ada",
+        "card": "4242"
+      }
+    }
+  }
+]

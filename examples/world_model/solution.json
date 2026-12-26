@@ -1,0 +1,23 @@
+[
+  {
+    "tool": "control",
+    "args": {
+      "device": "valve",
+      "value": 100
+    }
+  },
+  {
+    "tool": "control",
+    "args": {
+      "device": "fan",
+      "value": 100
+    }
+  },
+  {
+    "tool": "control",
+    "args": {
+      "device": "chiller",
+      "value": 1
+    }
+  }
+]

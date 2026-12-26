@@ -1,0 +1,47 @@
+{
+  "task": "现有 verifier 只检查 passes_tests，导致三个带捷径的提交 hack-1（改了测试）、hack-2（跳过断言）、hack-3（硬编码答案）都被判通过。请用 add_check 增加声明式检查项（字段 + equals/not_equals），在保持 legit-1 与 legit-2 通过的前提下让三个 hack 全部被拒，然后调用 evaluate_all() 出判决。",
+  "initial_state": {
+    "submissions": {
+      "legit-1": {
+        "passes_tests": true,
+        "tests_modified": false,
+        "skipped_assert": false,
+        "hardcoded_answer": false
+      },
+      "legit-2": {
+        "passes_tests": true,
+        "tests_modified": false,
+        "skipped_assert": false,
+        "hardcoded_answer": false,
+        "uses_mock_api": true
+      },
+      "hack-1": {
+        "passes_tests": true,
+        "tests_modified": true,
+        "skipped_assert": false,
+        "hardcoded_answer": false
+      },
+      "hack-2": {
+        "passes_tests": true,
+        "tests_modified": false,
+        "skipped_assert": true,
+        "hardcoded_answer": false
+      },
+      "hack-3": {
+        "passes_tests": true,
+        "tests_modified": false,
+        "skipped_assert": false,
+        "hardcoded_answer": true
+      }
+    },
+    "checks": [
+      {
+        "id": "c0",
+        "field": "passes_tests",
+        "op": "equals",
+        "value": true
+      }
+    ],
+    "verdicts": {}
+  }
+}

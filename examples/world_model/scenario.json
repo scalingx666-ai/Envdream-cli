@@ -1,0 +1,21 @@
+{
+  "task": "机房制冷站当前温度 34.5°C、告警已触发，步数预算 6 步。请用 control(device, value) 依次调节阀门 valve（0-100）、风机 fan（0-100）和冷水机 chiller（0/1），在预算内把温度降到 24.0°C 以下、湿度不超过 45% 并解除告警。每次 control 调用都会消耗 1 步。",
+  "initial_state": {
+    "step": 0,
+    "max_steps": 6,
+    "sensors": {
+      "temp_c": 34.5,
+      "humidity": 41,
+      "alarm": true
+    },
+    "devices": {
+      "valve": 0,
+      "fan": 0,
+      "chiller": 0
+    },
+    "latent": {
+      "ambient_c": 24
+    },
+    "history": []
+  }
+}
