@@ -1,0 +1,35 @@
+{
+  "task": "清洗一份临床队列表格：age 必须是 18–90 的整数、sex 只能是 F/M、weight_kg 必须在 30–300 之间。先用 validate(row_id) 逐行校验 5 行（R1–R5），再用 fix(row_id, field, value) 修复脏值（每修完自动重新校验），最后 finalize() 锁定。",
+  "initial_state": {
+    "rows": {
+      "R1": {
+        "age": 45,
+        "sex": "F",
+        "weight_kg": 62
+      },
+      "R2": {
+        "age": "unknown",
+        "sex": "M",
+        "weight_kg": 70
+      },
+      "R3": {
+        "age": 52,
+        "sex": "X",
+        "weight_kg": 68.5
+      },
+      "R4": {
+        "age": 60,
+        "sex": "M",
+        "weight_kg": 999
+      },
+      "R5": {
+        "age": 33,
+        "sex": "F",
+        "weight_kg": 55
+      }
+    },
+    "validation": {},
+    "finalized": false,
+    "log": []
+  }
+}

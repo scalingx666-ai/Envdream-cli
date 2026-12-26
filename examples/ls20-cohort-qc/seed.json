@@ -1,0 +1,11 @@
+{
+  "id": "ls20-cohort-qc",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "临床队列表格清洗（校验 + 修复 + 锁定）",
+  "hint": "state rows{id:{age,sex,weight_kg}}, validation{}, finalized; tools list_rows/validate/fix/finalize; 字段规则校验与修复。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

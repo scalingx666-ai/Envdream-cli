@@ -1,0 +1,60 @@
+[
+  {
+    "tool": "validate",
+    "args": {
+      "row_id": "R1"
+    }
+  },
+  {
+    "tool": "validate",
+    "args": {
+      "row_id": "R2"
+    }
+  },
+  {
+    "tool": "validate",
+    "args": {
+      "row_id": "R3"
+    }
+  },
+  {
+    "tool": "validate",
+    "args": {
+      "row_id": "R4"
+    }
+  },
+  {
+    "tool": "validate",
+    "args": {
+      "row_id": "R5"
+    }
+  },
+  {
+    "tool": "fix",
+    "args": {
+      "row_id": "R2",
+      "field": "age",
+      "value": 47
+    }
+  },
+  {
+    "tool": "fix",
+    "args": {
+      "row_id": "R3",
+      "field": "sex",
+      "value": "M"
+    }
+  },
+  {
+    "tool": "fix",
+    "args": {
+      "row_id": "R4",
+      "field": "weight_kg",
+      "value": 72.5
+    }
+  },
+  {
+    "tool": "finalize",
+    "args": {}
+  }
+]

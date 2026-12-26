@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls20_cohort_qc",
+      "task_dir": "examples/ls20-cohort-qc/harbor/ls20_cohort_qc",
+      "method_id": "domain_vertical",
+      "domain": "life_science",
+      "run_dir": "examples/ls20-cohort-qc",
+      "env_id": "ls20_cohort_qc",
+      "record_id": "ls20-cohort-qc",
+      "tools": [
+        "finalize",
+        "fix",
+        "list_rows",
+        "validate"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}
