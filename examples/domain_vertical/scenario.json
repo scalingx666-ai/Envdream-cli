@@ -1,0 +1,45 @@
+{
+  "task": "按报销 SOP 处理 4 张报销单并全部结案：E1（120，票据齐全）自动审批后支付；E2（450，票据齐全）需 manager 审批后支付；E3（800，缺票据）拒绝，理由写 missing_receipt；E4（150，重复）拒绝，理由写 duplicate_claim。",
+  "initial_state": {
+    "policy": {
+      "auto_approve_limit": 300,
+      "manager_required_above": 300
+    },
+    "expenses": {
+      "E1": {
+        "employee": "alice",
+        "amount": 120,
+        "category": "travel",
+        "receipt": true,
+        "duplicate": false,
+        "status": "pending"
+      },
+      "E2": {
+        "employee": "bob",
+        "amount": 450,
+        "category": "lodging",
+        "receipt": true,
+        "duplicate": false,
+        "status": "pending"
+      },
+      "E3": {
+        "employee": "alice",
+        "amount": 800,
+        "category": "equipment",
+        "receipt": false,
+        "duplicate": false,
+        "status": "pending"
+      },
+      "E4": {
+        "employee": "carol",
+        "amount": 150,
+        "category": "meal",
+        "receipt": true,
+        "duplicate": true,
+        "status": "pending"
+      }
+    },
+    "audit": [],
+    "reimbursed_total": 0
+  }
+}

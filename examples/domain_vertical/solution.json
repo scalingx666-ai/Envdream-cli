@@ -1,0 +1,42 @@
+[
+  {
+    "tool": "approve",
+    "args": {
+      "expense_id": "E1",
+      "approver": "auto"
+    }
+  },
+  {
+    "tool": "pay",
+    "args": {
+      "expense_id": "E1"
+    }
+  },
+  {
+    "tool": "approve",
+    "args": {
+      "expense_id": "E2",
+      "approver": "manager"
+    }
+  },
+  {
+    "tool": "pay",
+    "args": {
+      "expense_id": "E2"
+    }
+  },
+  {
+    "tool": "reject",
+    "args": {
+      "expense_id": "E3",
+      "reason": "missing_receipt"
+    }
+  },
+  {
+    "tool": "reject",
+    "args": {
+      "expense_id": "E4",
+      "reason": "duplicate_claim"
+    }
+  }
+]

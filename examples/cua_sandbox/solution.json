@@ -1,0 +1,33 @@
+[
+  {
+    "tool": "open_app",
+    "args": {
+      "app": "editor"
+    }
+  },
+  {
+    "tool": "type_text",
+    "args": {
+      "element_id": "txt",
+      "text": "Envdream CUA demo"
+    }
+  },
+  {
+    "tool": "click",
+    "args": {
+      "element_id": "save"
+    }
+  },
+  {
+    "tool": "open_app",
+    "args": {
+      "app": "settings"
+    }
+  },
+  {
+    "tool": "click",
+    "args": {
+      "element_id": "dark_toggle"
+    }
+  }
+]

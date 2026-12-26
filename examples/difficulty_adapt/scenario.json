@@ -1,0 +1,15 @@
+{
+  "task": "把这道任务的难度校准到能力边界：通过率之和 aim 在 [0.3, 0.7] 可学习带内。用 try_difficulty(d) 依次试 d=3、d=7、d=5，然后 commit(5) 锁定。最多只能试 4 次。",
+  "initial_state": {
+    "difficulty": 1,
+    "ability": 5,
+    "band": [
+      0.3,
+      0.7
+    ],
+    "rounds": [],
+    "committed": null,
+    "budget": 4,
+    "note": "calibration round"
+  }
+}

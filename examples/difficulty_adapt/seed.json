@@ -1,0 +1,7 @@
+{
+  "id": "difficulty_adapt",
+  "method": "difficulty_adapt",
+  "family": "难度自适应/能力边界校准",
+  "topic": "",
+  "created_by": "envdream plan_run"
+}
