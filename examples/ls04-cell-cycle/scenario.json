@@ -1,0 +1,30 @@
+{
+  "task": "有 5 个细胞 C1–C5，各有 S 期与 G2M 期打分（s_score / g2m_score），阈值 0.5。判定规则：g2m_score >= 0.5 且 g2m_score > s_score 判 G2M；否则若 s_score >= 0.5 判 S；否则判 G1。请用 score_phase(cell) 查看结果，再用 assign_phase 给所有细胞分期（不得改分数），最后调用 proportions() 输出各期细胞数与占比。",
+  "initial_state": {
+    "cells": {
+      "C1": {
+        "s_score": 0.1,
+        "g2m_score": 0.05
+      },
+      "C2": {
+        "s_score": 0.8,
+        "g2m_score": 0.1
+      },
+      "C3": {
+        "s_score": 0.2,
+        "g2m_score": 0.85
+      },
+      "C4": {
+        "s_score": 0.15,
+        "g2m_score": 0.12
+      },
+      "C5": {
+        "s_score": 0.75,
+        "g2m_score": 0.6
+      }
+    },
+    "threshold": 0.5,
+    "phases": {},
+    "log": []
+  }
+}

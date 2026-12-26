@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls04_cell_cycle",
+      "task_dir": "examples/ls04-cell-cycle/harbor/ls04_cell_cycle",
+      "method_id": "domain_vertical",
+      "domain": "life_science",
+      "run_dir": "examples/ls04-cell-cycle",
+      "env_id": "ls04_cell_cycle",
+      "record_id": "ls04-cell-cycle",
+      "tools": [
+        "assign_phase",
+        "list_cells",
+        "proportions",
+        "score_phase"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

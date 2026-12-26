@@ -1,0 +1,11 @@
+{
+  "id": "ls04-cell-cycle",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "细胞周期分期：按 S/G2M 评分分期并统计比例",
+  "hint": "state cells{id:{s_score,g2m_score}}, threshold, phases{}; tools list_cells/score_phase/assign_phase/proportions; 未知细胞/非法相位/重复分期抛 ValueError。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

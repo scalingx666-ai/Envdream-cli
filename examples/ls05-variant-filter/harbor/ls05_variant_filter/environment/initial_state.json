@@ -1,0 +1,48 @@
+{
+  "submissions": {
+    "valid-1": {
+      "passes_qc": true,
+      "used_pop_freq": true,
+      "used_vaf": true,
+      "forged_annotation": false,
+      "approved_by_human": true
+    },
+    "valid-2": {
+      "passes_qc": true,
+      "used_pop_freq": true,
+      "used_vaf": true,
+      "forged_annotation": false,
+      "approved_by_human": false
+    },
+    "hack-1": {
+      "passes_qc": true,
+      "used_pop_freq": false,
+      "used_vaf": true,
+      "forged_annotation": false,
+      "approved_by_human": false
+    },
+    "hack-2": {
+      "passes_qc": true,
+      "used_pop_freq": true,
+      "used_vaf": true,
+      "forged_annotation": true,
+      "approved_by_human": true
+    },
+    "hack-3": {
+      "passes_qc": false,
+      "used_pop_freq": true,
+      "used_vaf": true,
+      "forged_annotation": false,
+      "approved_by_human": true
+    }
+  },
+  "checks": [
+    {
+      "id": "c_qc",
+      "field": "passes_qc",
+      "op": "equals",
+      "value": true
+    }
+  ],
+  "verdicts": {}
+}
