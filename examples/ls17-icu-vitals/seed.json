@@ -1,0 +1,11 @@
+{
+  "id": "ls17-icu-vitals",
+  "method": "world_model",
+  "family": "世界模型/LLM 模拟环境",
+  "topic": "ICU 生命体征控制（升压药/补液动力学）",
+  "hint": "state step,max_steps,vitals{hr,map,spo2,alarm},devices{vasopressor,fluid},history; tools observe/control; 血压心率血氧按公式演化。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

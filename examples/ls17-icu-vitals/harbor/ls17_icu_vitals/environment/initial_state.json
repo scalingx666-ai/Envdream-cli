@@ -1,0 +1,15 @@
+{
+  "step": 0,
+  "max_steps": 4,
+  "vitals": {
+    "hr": 128,
+    "map": 58,
+    "spo2": 93,
+    "alarm": true
+  },
+  "devices": {
+    "vasopressor": 0,
+    "fluid": 0
+  },
+  "history": []
+}

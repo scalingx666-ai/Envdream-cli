@@ -1,0 +1,18 @@
+{
+  "task": "ICU 患者当前 HR=128、MAP=58、SpO2=93、告警开启，时间预算 4 步。用 control(device, value) 调升压药 vasopressor（0-10）和补液 fluid（0-100），把 HR 降到 100 以下、MAP 升到 65 以上、SpO2 升到 95 以上并解除告警。每次 control 消耗 1 步。",
+  "initial_state": {
+    "step": 0,
+    "max_steps": 4,
+    "vitals": {
+      "hr": 128,
+      "map": 58,
+      "spo2": 93,
+      "alarm": true
+    },
+    "devices": {
+      "vasopressor": 0,
+      "fluid": 0
+    },
+    "history": []
+  }
+}

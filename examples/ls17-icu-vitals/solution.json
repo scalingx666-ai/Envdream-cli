@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "control",
+    "args": {
+      "device": "vasopressor",
+      "value": 4
+    }
+  },
+  {
+    "tool": "control",
+    "args": {
+      "device": "vasopressor",
+      "value": 4
+    }
+  }
+]

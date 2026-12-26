@@ -1,0 +1,29 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls17_icu_vitals",
+      "task_dir": "examples/ls17-icu-vitals/harbor/ls17_icu_vitals",
+      "method_id": "world_model",
+      "domain": "life_science",
+      "run_dir": "examples/ls17-icu-vitals",
+      "env_id": "ls17_icu_vitals",
+      "record_id": "ls17-icu-vitals",
+      "tools": [
+        "control",
+        "observe"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}
