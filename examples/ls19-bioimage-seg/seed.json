@@ -1,0 +1,11 @@
+{
+  "id": "ls19-bioimage-seg",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "显微图像筛选（面积/圆度/强度三阈值）",
+  "hint": "state thresholds, images{id:{area_px,circularity,intensity}}, accepted[], finalized; tools list_images/evaluate/accept/finalize。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

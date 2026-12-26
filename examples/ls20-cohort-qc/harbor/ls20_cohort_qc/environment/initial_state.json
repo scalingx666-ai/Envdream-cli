@@ -1,0 +1,32 @@
+{
+  "rows": {
+    "R1": {
+      "age": 45,
+      "sex": "F",
+      "weight_kg": 62
+    },
+    "R2": {
+      "age": "unknown",
+      "sex": "M",
+      "weight_kg": 70
+    },
+    "R3": {
+      "age": 52,
+      "sex": "X",
+      "weight_kg": 68.5
+    },
+    "R4": {
+      "age": 60,
+      "sex": "M",
+      "weight_kg": 999
+    },
+    "R5": {
+      "age": 33,
+      "sex": "F",
+      "weight_kg": 55
+    }
+  },
+  "validation": {},
+  "finalized": false,
+  "log": []
+}

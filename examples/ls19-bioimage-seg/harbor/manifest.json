@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls19_bioimage_seg",
+      "task_dir": "examples/ls19-bioimage-seg/harbor/ls19_bioimage_seg",
+      "method_id": "domain_vertical",
+      "domain": "life_science",
+      "run_dir": "examples/ls19-bioimage-seg",
+      "env_id": "ls19_bioimage_seg",
+      "record_id": "ls19-bioimage-seg",
+      "tools": [
+        "accept",
+        "evaluate",
+        "finalize",
+        "list_images"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

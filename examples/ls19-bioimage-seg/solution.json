@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "evaluate",
+    "args": {
+      "image_id": "I1"
+    }
+  },
+  {
+    "tool": "evaluate",
+    "args": {
+      "image_id": "I4"
+    }
+  },
+  {
+    "tool": "accept",
+    "args": {
+      "image_id": "I1"
+    }
+  },
+  {
+    "tool": "accept",
+    "args": {
+      "image_id": "I4"
+    }
+  },
+  {
+    "tool": "finalize",
+    "args": {}
+  }
+]
