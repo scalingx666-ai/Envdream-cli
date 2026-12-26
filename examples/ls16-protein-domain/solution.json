@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "annotate",
+    "args": {
+      "protein_id": "Pr1",
+      "family": "Kinase"
+    }
+  },
+  {
+    "tool": "annotate",
+    "args": {
+      "protein_id": "Pr2",
+      "family": "Ig"
+    }
+  },
+  {
+    "tool": "annotate",
+    "args": {
+      "protein_id": "Pr3",
+      "family": "ZincFinger"
+    }
+  },
+  {
+    "tool": "annotate",
+    "args": {
+      "protein_id": "Pr4",
+      "family": "Transporter"
+    }
+  }
+]

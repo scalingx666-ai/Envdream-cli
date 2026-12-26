@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls16_protein_domain",
+      "task_dir": "examples/ls16-protein-domain/harbor/ls16_protein_domain",
+      "method_id": "domain_vertical",
+      "domain": "life_science",
+      "run_dir": "examples/ls16-protein-domain",
+      "env_id": "ls16_protein_domain",
+      "record_id": "ls16-protein-domain",
+      "tools": [
+        "annotate",
+        "domain_scores",
+        "list_proteins",
+        "unannotated"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

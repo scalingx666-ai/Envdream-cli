@@ -1,0 +1,11 @@
+{
+  "id": "ls16-protein-domain",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "蛋白结构域注释（打分 argmax）",
+  "hint": "state proteins{id:{family:score}}, annotations{}, allowed_families; tools list_proteins/domain_scores/annotate/unannotated。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

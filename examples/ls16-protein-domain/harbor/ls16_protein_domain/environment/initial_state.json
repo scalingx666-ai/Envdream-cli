@@ -1,0 +1,39 @@
+{
+  "proteins": {
+    "Pr1": {
+      "Kinase": 0.9,
+      "Ig": 0.1,
+      "ZincFinger": 0,
+      "Transporter": 0.05
+    },
+    "Pr2": {
+      "Kinase": 0.2,
+      "Ig": 0.85,
+      "ZincFinger": 0.05,
+      "Transporter": 0
+    },
+    "Pr3": {
+      "Kinase": 0.1,
+      "Ig": 0.05,
+      "ZincFinger": 0.92,
+      "Transporter": 0
+    },
+    "Pr4": {
+      "Kinase": 0,
+      "Ig": 0.1,
+      "ZincFinger": 0.05,
+      "Transporter": 0.88
+    }
+  },
+  "annotations": {},
+  "allowed_families": [
+    "Ig",
+    "Kinase",
+    "Transporter",
+    "ZincFinger"
+  ],
+  "rules": {
+    "vector": "pick argmax family score"
+  },
+  "log": []
+}
