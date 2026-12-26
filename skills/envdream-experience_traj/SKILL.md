@@ -99,9 +99,9 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/experience_traj`
-- env_id：`passport_renewal_flow`；工具：`act`, `observe`, `summary`
-- checks（5 个）：`check_all_steps_completed`, `check_trajectory_logged`, `check_receipt_issued`, `check_no_duplicate_or_unknown_steps`, `check_trajectory_matches_completed`
+- 目录：`examples/ls06-fastq-qc`
+- env_id：`ls06_fastq_qc_pipeline`；工具：`act`, `observe`, `summary`
+- checks（5 个）：`check_all_steps_completed`, `check_trajectory_logged`, `check_receipt_issued`, `check_no_duplicates_or_unknown`, `check_trajectory_matches_completed`
 - solution 步数：5；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）

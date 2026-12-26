@@ -4,10 +4,10 @@
 
 ```json
 {
-  "env_id": "difficulty_calibration",
+  "env_id": "ls07_panel_difficulty",
   "method_id": "difficulty_adapt",
-  "topic": "难度校准：把通过率调进可学习带",
-  "description": "难度自适应：try_difficulty 记录确定性 logistic 通过率，commit 要求通过率落在 [0.3,0.7]，预算 4 次。",
+  "topic": "基因面板难度校准（通过率入带）",
+  "description": "难度自适应：try_difficulty 记录确定性 logistic 通过率，commit 校验 brain band 与最后一次尝试一致。",
   "class_name": "Env",
   "tools": [
     "commit",
@@ -51,7 +51,7 @@
 
 ```json
 {
-  "task": "把这道任务的难度校准到能力边界：通过率之和 aim 在 [0.3, 0.7] 可学习带内。用 try_difficulty(d) 依次试 d=3、d=7、d=5，然后 commit(5) 锁定。最多只能试 4 次。",
+  "task": "把基因位点面板的难度校准到模型的可学习带：通过率需落在 [0.3, 0.7]。用 try_difficulty(d) 依次试 d=3、d=7、d=5，然后 commit(5) 锁定；最多只能试 4 次。",
   "initial_state": {
     "difficulty": 1,
     "ability": 5,
@@ -62,7 +62,7 @@
     "rounds": [],
     "committed": null,
     "budget": 4,
-    "note": "calibration round"
+    "note": "panel calibration round"
   }
 }
 ```
@@ -101,11 +101,10 @@
 ## env.py
 
 ```python
-"""difficulty_adapt example: calibrate a task difficulty so the pass rate lands in the learnable band.
+"""基因位点面板难度校准：调整 panel 难度使模型通过率落入可学习带 [0.3, 0.7]。
 
-State: difficulty, ability, band[lo,hi], rounds[], committed, budget.
-Tools: try_difficulty(d), commit(d), summary().
-pass_rate(d) = round(1 / (1 + exp(1.2 * (d - ability))), 3) -- deterministic logistic curve.
+State: difficulty, ability, band, rounds[], committed, budget.
+pass_rate(d) = round(1/(1+exp(1.2*(d-ability))), 3)（确定性 logistic）。
 """
 import copy
 import math
@@ -129,25 +128,24 @@ class Env:
             self.state.setdefault("budget", 4)
 
     def get_state(self):
-        """Return a deep copy of the calibration state."""
+        """返回难度校准状态深拷贝。"""
         return copy.deepcopy(self.state)
 
     def try_difficulty(self, d):
-        """Evaluate one difficulty level (1..10) and record its deterministic pass rate."""
+        """尝试一个 panel 难度（1..10，位点数由难度决定），记录确定性通过率。"""
         if not isinstance(d, int) or isinstance(d, bool) or not 1 <= d <= 10:
             raise ValueError("difficulty must be an integer in 1..10")
         if len(self.state["rounds"]) >= self.state["budget"]:
             raise ValueError("evaluation budget exhausted (%d rounds)" % self.state["budget"])
         p = _pass_rate(d, self.state["ability"])
         lo, hi = self.state["band"]
-        in_band = lo <= p <= hi
         self.state["rounds"].append({"round": len(self.state["rounds"]) + 1, "difficulty": d,
-                                     "pass_rate": p, "in_band": in_band})
+                                     "pass_rate": p, "in_band": lo <= p <= hi})
         self.state["difficulty"] = d
-        return {"difficulty": d, "pass_rate": p, "in_band": in_band}
+        return {"difficulty": d, "pass_rate": p, "in_band": lo <= p <= hi}
 
     def commit(self, d):
-        """Lock in a difficulty whose measured pass rate lies in the target band."""
+        """锁定通过率在可学习带内的难度（必须是最后一次尝试的 d）。"""
         if not self.state["rounds"]:
             raise ValueError("no measurements yet; call try_difficulty first")
         last = self.state["rounds"][-1]
@@ -155,12 +153,13 @@ class Env:
             raise ValueError("commit must match the last evaluated difficulty (%s)" % last["difficulty"])
         lo, hi = self.state["band"]
         if not lo <= last["pass_rate"] <= hi:
-            raise ValueError("pass rate %.3f for d=%d is outside the band %s" % (last["pass_rate"], d, self.state["band"]))
+            raise ValueError("pass rate %.3f for d=%d is outside the band %s"
+                             % (last["pass_rate"], d, self.state["band"]))
         self.state["committed"] = d
         return {"committed": d, "pass_rate": last["pass_rate"]}
 
     def summary(self):
-        """Return rounds, committed difficulty and remaining budget."""
+        """返回已测轮次、已提交难度与剩余预算。"""
         return {"rounds": copy.deepcopy(self.state["rounds"]), "committed": self.state["committed"],
                 "budget_left": self.state["budget"] - len(self.state["rounds"])}
 ```
@@ -168,7 +167,7 @@ class Env:
 ## checks.py
 
 ```python
-"""Checks for difficulty_adapt: committed difficulty is calibrated into the learnable band."""
+"""难度校准检查：committed 落在可学习带，轮次记录可复算，预算内。"""
 import math
 
 BAND = (0.3, 0.7)
@@ -180,34 +179,30 @@ def _pass_rate(d):
 
 
 def check_committed_exists(state):
-    """已经提交了一个难度值。"""
+    """已提交一个整数难度。"""
     return isinstance(state.get("committed"), int)
 
 
 def check_committed_in_band(state):
-    """被提交难度的（独立复算）通过率落在 [0.3, 0.7]。"""
+    """提交难度的（独立复算）通过率在 [0.3, 0.7]。"""
     d = state.get("committed")
-    if not isinstance(d, int):
-        return False
-    return BAND[0] <= _pass_rate(d) <= BAND[1]
+    return isinstance(d, int) and BAND[0] <= _pass_rate(d) <= BAND[1]
 
 
 def check_rounds_match_logistic(state):
-    """记录里的每轮通过率都能由 logistic 曲线复算出来。"""
+    """每轮记录的通过率与 logistic 复算一致（容差 1e-9）。"""
     rounds = state.get("rounds", [])
-    if not rounds:
-        return False
-    return all(abs(r["pass_rate"] - _pass_rate(r["difficulty"])) < 1e-9 for r in rounds)
+    return bool(rounds) and all(abs(r["pass_rate"] - _pass_rate(r["difficulty"])) < 1e-9 for r in rounds)
 
 
 def check_budget_and_last_commit(state):
-    """尝试次数在 4 次预算内，且提交值等于最后一次尝试的难度。"""
+    """轮次在预算内，且 commit 的就是最后一次尝试的难度。"""
     rounds = state.get("rounds", [])
     return 1 <= len(rounds) <= 4 and rounds[-1]["difficulty"] == state.get("committed")
 
 
 def check_band_respected(state):
-    """最终 difficulty 字段与 committed 一致且在可学习带内。"""
+    """最终 difficulty == committed 且其通过率在带内。"""
     d = state.get("difficulty")
     return d == state.get("committed") and BAND[0] <= _pass_rate(d) <= BAND[1]
 ```

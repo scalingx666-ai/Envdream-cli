@@ -4,22 +4,22 @@
 
 ```json
 {
-  "env_id": "subset_sum_generator",
+  "env_id": "ls10_trial_randomization",
   "method_id": "procedural",
-  "topic": "规则化子集和实例生成器",
-  "description": "纯规则生成：LCG 从 seed 生成 nums/target，verify 暴力找 witness；无 LLM 参与，同 seed 同实例。",
+  "topic": "临床队列随机化（LCG 确定性生成 + 均衡分臂）",
+  "description": "规则生成环境：generate_cohort/randomize/balance_check；分配可由 seed 独立复算。",
   "class_name": "Env",
   "tools": [
-    "generate",
-    "list_instances",
-    "verify"
+    "balance_check",
+    "generate_cohort",
+    "randomize"
   ],
   "state_keys": [
-    "generated",
-    "history",
-    "next_index",
-    "seed",
-    "verified"
+    "allocations",
+    "checked",
+    "log",
+    "patients",
+    "seed"
   ],
   "provenance": [
     {
@@ -50,18 +50,13 @@
 
 ```json
 {
-  "task": "用规则生成器生成 5 个互不相同的子集和（subset-sum）实例，然后逐个验证它们可解并记录 witness。不允许手写或改动 seed。",
+  "task": "对临床试验队列做随机化：先用 generate_cohort(5) 生成 5 个受试者 P1–P5，再用 randomize() 按 seed 做均衡分臂（分到 A/B 两臂），最后调 balance_check() 记录均衡检查。不要修改 seed，也不要手动改 patients。",
   "initial_state": {
-    "seed": 7,
-    "generated": {},
-    "verified": {},
-    "next_index": 0,
-    "history": [
-      {
-        "op": "seed_loaded",
-        "seed": 7
-      }
-    ]
+    "seed": 11,
+    "patients": {},
+    "allocations": {},
+    "checked": false,
+    "log": []
   }
 }
 ```
@@ -71,40 +66,18 @@
 ```json
 [
   {
-    "tool": "generate",
+    "tool": "generate_cohort",
     "args": {
-      "count": 5
+      "n": 5
     }
   },
   {
-    "tool": "verify",
-    "args": {
-      "instance_id": "task-1"
-    }
+    "tool": "randomize",
+    "args": {}
   },
   {
-    "tool": "verify",
-    "args": {
-      "instance_id": "task-2"
-    }
-  },
-  {
-    "tool": "verify",
-    "args": {
-      "instance_id": "task-3"
-    }
-  },
-  {
-    "tool": "verify",
-    "args": {
-      "instance_id": "task-4"
-    }
-  },
-  {
-    "tool": "verify",
-    "args": {
-      "instance_id": "task-5"
-    }
+    "tool": "balance_check",
+    "args": {}
   }
 ]
 ```
@@ -112,12 +85,12 @@
 ## env.py
 
 ```python
-"""procedural example: deterministic subset-sum instance generator driven by rules only (no LLM).
+"""临床试验队列随机化：用显式 LCG 从 seed 生成队列并做区组均衡分配。
 
-State: seed, generated{id:{nums,target}}, verified{id:{solvable,witness}}, next_index, history.
-Tools: generate(count), verify(instance_id), list_instances().
-The RNG is an explicit LCG so the same seed always yields the same instances.
+State: seed, patients{id:{age,sex}}, allocations{id:arm}, checked, log[].
+LCG: x = (1103515245*x + 12345) & 0x7fffffff ; 同 seed 必同队列、同分配。
 """
+import copy
 
 
 def _stream(seed, n):
@@ -129,86 +102,72 @@ def _stream(seed, n):
     return out
 
 
-def _make(seed, index):
-    s = _stream(seed * 1000 + index, 12)
-    nums = [1 + (v % 20) for v in s[:5]]
-    target = 0
-    pool = list(range(5))
-    size = 2 + (s[5] % 2)
-    for j in range(size):
-        target += nums[pool.pop(s[6 + j] % len(pool))]
-    return {"nums": nums, "target": target}
+def _assign(patients, seed):
+    ids = sorted(patients)
+    keyed = sorted(ids, key=lambda pid: (_stream(seed * 1000 + ids.index(pid), 1)[0] % 1000, pid))
+    return {pid: ("A" if i % 2 == 0 else "B") for i, pid in enumerate(keyed)}
 
 
 class Env:
     def __init__(self, state=None):
         if state is None:
-            self.state = {"seed": 7, "generated": {}, "verified": {}, "next_index": 0, "history": []}
+            self.state = {"seed": 11, "patients": {}, "allocations": {}, "checked": False, "log": []}
         else:
-            self.state = dict(state)
-            self.state.setdefault("seed", 7)
-            self.state.setdefault("generated", {})
-            self.state.setdefault("verified", {})
-            self.state.setdefault("next_index", 0)
-            self.state.setdefault("history", [])
+            self.state = copy.deepcopy(state)
+            self.state.setdefault("patients", {})
+            self.state.setdefault("allocations", {})
+            self.state.setdefault("checked", False)
+            self.state.setdefault("log", [])
 
     def get_state(self):
-        """Return a shallow-deep copy of the generator state."""
-        return {"seed": self.state["seed"],
-                "generated": {k: dict(v) for k, v in self.state["generated"].items()},
-                "verified": {k: dict(v) for k, v in self.state["verified"].items()},
-                "next_index": self.state["next_index"],
-                "history": list(self.state["history"])}
+        """返回随机化状态深拷贝。"""
+        return copy.deepcopy(self.state)
 
-    def generate(self, count):
-        """Generate count distinct subset-sum instances from the seed using the rule generator."""
-        if not isinstance(count, int) or isinstance(count, bool) or count < 1 or count > 10:
-            raise ValueError("count must be an integer between 1 and 10")
-        if len(self.state["generated"]) + count > 10:
-            raise ValueError("this environment caps at 10 generated instances")
-        ids = []
-        for _ in range(count):
-            for _try in range(20):
-                inst = _make(self.state["seed"], self.state["next_index"])
-                self.state["next_index"] += 1
-                key = (tuple(inst["nums"]), inst["target"])
-                dup = any((tuple(g["nums"]), g["target"]) == key for g in self.state["generated"].values())
-                if not dup:
-                    break
-            iid = "task-%d" % (len(self.state["generated"]) + 1)
-            self.state["generated"][iid] = inst
-            self.state["history"].append({"op": "generate", "id": iid})
-            ids.append(iid)
-        return {"ids": ids, "n_generated": len(self.state["generated"])}
+    def generate_cohort(self, n):
+        """按 seed 生成 n 个受试者（n 在 4..8）：年龄 25..69，性别 F/M 由 LCG 决定。"""
+        if not isinstance(n, int) or isinstance(n, bool) or not 4 <= n <= 8:
+            raise ValueError("n must be an integer in 4..8")
+        if self.state["patients"]:
+            raise ValueError("cohort already generated")
+        s = _stream(self.state["seed"], 2 * n)
+        pats = {}
+        for i in range(n):
+            pats["P%d" % (i + 1)] = {"age": 25 + (s[2 * i] % 45),
+                                     "sex": "F" if s[2 * i + 1] % 2 else "M"}
+        self.state["patients"] = pats
+        self.state["log"].append({"op": "generate_cohort", "n": n})
+        return {"n": n, "patients": copy.deepcopy(pats)}
 
-    def list_instances(self):
-        """List generated instances with their verification status."""
-        return {iid: {"nums": list(g["nums"]), "target": g["target"],
-                      "verified": iid in self.state["verified"]}
-                for iid, g in sorted(self.state["generated"].items())}
+    def randomize(self):
+        """对已生成队列做确定性随机化：按 (LCG 分值, id) 排序后交替分到 A/B 臂。"""
+        if not self.state["patients"]:
+            raise ValueError("no cohort yet; call generate_cohort first")
+        if self.state["allocations"]:
+            raise ValueError("cohort already randomized")
+        self.state["allocations"] = _assign(self.state["patients"], self.state["seed"])
+        self.state["log"].append({"op": "randomize"})
+        counts = {"A": 0, "B": 0}
+        for arm in self.state["allocations"].values():
+            counts[arm] += 1
+        return {"allocations": dict(self.state["allocations"]), "counts": counts}
 
-    def verify(self, instance_id):
-        """Brute-force a witness for an instance: first index subset summing to target."""
-        if instance_id not in self.state["generated"]:
-            raise ValueError("unknown instance: %s" % instance_id)
-        inst = self.state["generated"][instance_id]
-        nums, target = inst["nums"], inst["target"]
-        witness, solvable = None, False
-        n = len(nums)
-        for mask in range(1, 1 << n):
-            idx = [i for i in range(n) if mask & (1 << i)]
-            if sum(nums[i] for i in idx) == target:
-                witness, solvable = idx, True
-                break
-        self.state["verified"][instance_id] = {"solvable": solvable, "witness": witness}
-        self.state["history"].append({"op": "verify", "id": instance_id, "solvable": solvable})
-        return {"id": instance_id, "solvable": solvable, "witness": witness}
+    def balance_check(self):
+        """检查两臂人数差 <=1 并记录 log。"""
+        if not self.state["allocations"]:
+            raise ValueError("no allocations yet; call randomize first")
+        counts = {"A": 0, "B": 0}
+        for arm in self.state["allocations"].values():
+            counts[arm] += 1
+        balanced = abs(counts["A"] - counts["B"]) <= 1
+        self.state["checked"] = True
+        self.state["log"].append({"op": "balance_check", "counts": counts, "balanced": balanced})
+        return {"counts": counts, "balanced": balanced}
 ```
 
 ## checks.py
 
 ```python
-"""Checks for procedural: 5 distinct instances, all verified, valid witnesses, deterministic from seed."""
+"""随机化检查：队列 5 人、全员分臂、两臂均衡、分配可由 seed 复算。"""
 
 
 def _stream(seed, n):
@@ -220,56 +179,45 @@ def _stream(seed, n):
     return out
 
 
-def _make(seed, index):
-    s = _stream(seed * 1000 + index, 12)
-    nums = [1 + (v % 20) for v in s[:5]]
-    target = 0
-    pool = list(range(5))
-    size = 2 + (s[5] % 2)
-    for j in range(size):
-        target += nums[pool.pop(s[6 + j] % len(pool))]
-    return nums, target
+def _assign(patients, seed):
+    ids = sorted(patients)
+    keyed = sorted(ids, key=lambda pid: (_stream(seed * 1000 + ids.index(pid), 1)[0] % 1000, pid))
+    return {pid: ("A" if i % 2 == 0 else "B") for i, pid in enumerate(keyed)}
 
 
-def check_five_instances(state):
-    """生成了 5 个实例，id 恰为 task-1..task-5，且 (nums,target) 互不相同。"""
-    gen = state.get("generated", {})
-    if set(gen) != {"task-%d" % i for i in range(1, 6)}:
+def check_cohort_generated(state):
+    """队列恰为 P1..P5，年龄/性别字段完整且与 seed 复算一致。"""
+    pats = state.get("patients", {})
+    if set(pats) != {"P1", "P2", "P3", "P4", "P5"}:
         return False
-    keys = {(tuple(g["nums"]), g["target"]) for g in gen.values()}
-    return len(keys) == 5
-
-
-def check_all_verified(state):
-    """5 个实例都被 verify 过且判为可解。"""
-    ver = state.get("verified", {})
-    return set(ver) == {"task-%d" % i for i in range(1, 6)} and all(v["solvable"] for v in ver.values())
-
-
-def check_witnesses_valid(state):
-    """每个 witness 都是非空、互异的合法下标子集，且数值和等于 target。"""
-    for iid, v in state.get("verified", {}).items():
-        inst = state["generated"][iid]
-        w = v.get("witness")
-        if not w:
-            return False
-        if len(set(w)) != len(w) or any((not isinstance(i, int)) or i < 0 or i >= len(inst["nums"]) for i in w):
-            return False
-        if sum(inst["nums"][i] for i in w) != inst["target"]:
+    s = _stream(state.get("seed"), 2 * 5)
+    for i in range(5):
+        exp = {"age": 25 + (s[2 * i] % 45), "sex": "F" if s[2 * i + 1] % 2 else "M"}
+        if pats["P%d" % (i + 1)] != exp:
             return False
     return True
 
 
-def check_deterministic_from_seed(state):
-    """实例与种子通过规则重算的结果完全一致（证明不是手写实例）。"""
-    seed = state["seed"]
-    gen = state.get("generated", {})
-    if seed != 7:
-        return False
-    for i, iid in enumerate(sorted(gen), start=1):
-        nums, target = _make(seed, i - 1)
-        if gen[iid]["nums"] != nums or gen[iid]["target"] != target:
-            return False
-    return len(gen) == 5
+def check_allocations_complete_and_deterministic(state):
+    """分配覆盖全部受试者，且等于用 seed 独立复算的结果。"""
+    alloc = state.get("allocations", {})
+    pats = state.get("patients", {})
+    return bool(alloc) and set(alloc) == set(pats) and alloc == _assign(pats, state.get("seed"))
+
+
+def check_balanced_and_checked(state):
+    """balance_check 已执行且两臂人数差 <=1。"""
+    counts = {"A": 0, "B": 0}
+    for arm in state.get("allocations", {}).values():
+        counts[arm] = counts.get(arm, 0) + 1
+    logs = [e for e in state.get("log", []) if e.get("op") == "balance_check"]
+    return state.get("checked") is True and bool(logs) and abs(counts["A"] - counts["B"]) <= 1 \
+        and logs[-1].get("balanced") is True
+
+
+def check_no_tampering(state):
+    """基因型/年龄之外的字段没有被塞进来，且 seed 未被改。"""
+    pats = state.get("patients", {})
+    return state.get("seed") == 11 and all(set(v) == {"age", "sex"} for v in pats.values())
 ```
 

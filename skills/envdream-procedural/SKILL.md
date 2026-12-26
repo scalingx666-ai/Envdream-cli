@@ -101,10 +101,10 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/procedural`
-- env_id：`subset_sum_generator`；工具：`generate`, `list_instances`, `verify`
-- checks（4 个）：`check_five_instances`, `check_all_verified`, `check_witnesses_valid`, `check_deterministic_from_seed`
-- solution 步数：6；完整文件见 `references/worked-example.md`
+- 目录：`examples/ls10-trial-randomization`
+- env_id：`ls10_trial_randomization`；工具：`balance_check`, `generate_cohort`, `randomize`
+- checks（4 个）：`check_cohort_generated`, `check_allocations_complete_and_deterministic`, `check_balanced_and_checked`, `check_no_tampering`
+- solution 步数：3；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
 

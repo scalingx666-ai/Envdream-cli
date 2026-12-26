@@ -4,10 +4,10 @@
 
 ```json
 {
-  "env_id": "passport_renewal_flow",
+  "env_id": "ls06_fastq_qc_pipeline",
   "method_id": "experience_traj",
-  "topic": "护照换发流程轨迹合成",
-  "description": "前置条件图驱动的流程环境：observe 看可执行步骤、act 按前置约束推进并记录轨迹，payment 签发回执。",
+  "topic": "测序质控流水线（有序轨迹 + 回执）",
+  "description": "轨迹合成环境：observe/act/summary；按前置条件图约束顺序，markdup 产生回执。",
   "class_name": "Env",
   "tools": [
     "act",
@@ -50,25 +50,28 @@
 
 ```json
 {
-  "task": "按护照换发的合法流程完成全部四个步骤：填表 form → 拍照 photo → 预约 appointment → 付款 payment。每一步都必须在工具里执行（不得跳步或乱序），付款后应拿到回执 R-1001。",
+  "task": "按测序质控流水线的合法顺序完成全部五个步骤：fastqc → trim → align → markdup → multiqc。每一步都要用 act(step) 执行，不得跳步或乱序；markdup 完成后应签发回执 QC-R-1001。",
   "initial_state": {
     "prereqs": {
-      "form": [],
-      "photo": [
-        "form"
+      "fastqc": [],
+      "trim": [
+        "fastqc"
       ],
-      "appointment": [
-        "photo"
+      "align": [
+        "trim"
       ],
-      "payment": [
-        "appointment"
+      "markdup": [
+        "align"
+      ],
+      "multiqc": [
+        "markdup"
       ]
     },
     "completed": [],
     "trajectory": [],
     "receipt": null,
     "notes": [
-      "case opened by agent"
+      "run started by pipeline driver"
     ]
   }
 }
@@ -79,31 +82,33 @@
 ```json
 [
   {
-    "tool": "observe",
-    "args": {}
-  },
-  {
     "tool": "act",
     "args": {
-      "step": "form"
+      "step": "fastqc"
     }
   },
   {
     "tool": "act",
     "args": {
-      "step": "photo"
+      "step": "trim"
     }
   },
   {
     "tool": "act",
     "args": {
-      "step": "appointment"
+      "step": "align"
     }
   },
   {
     "tool": "act",
     "args": {
-      "step": "payment"
+      "step": "markdup"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "step": "multiqc"
     }
   }
 ]
@@ -112,15 +117,15 @@
 ## env.py
 
 ```python
-"""experience_traj example: execute a strictly ordered passport-renewal procedure and log the trajectory.
+"""测序质控流水线：按合法顺序执行 FASTQ→FastQC→Trim→Align→MarkDup。
 
-State: prereqs{step: [required steps]}, completed[], trajectory[], receipt, notes[].
-Tools: observe(), act(step), summary().
-act() enforces the precondition graph: unknown step, duplicate step or violated prerequisite raises.
+State: prereqs{step:[所需前置]}, completed[], trajectory[], receipt, notes[].
+Rules: 未知步骤、重复步骤、前置未满足 → ValueError；receipt 只在 markdup 产生。
 """
 import copy
 
-DEFAULT_PREREQS = {"form": [], "photo": ["form"], "appointment": ["photo"], "payment": ["appointment"]}
+DEFAULT_PREREQS = {"fastqc": [], "trim": ["fastqc"], "align": ["trim"],
+                   "markdup": ["align"], "multiqc": ["markdup"]}
 
 
 class Env:
@@ -137,11 +142,11 @@ class Env:
             self.state.setdefault("notes", [])
 
     def get_state(self):
-        """Return a deep copy of the procedure state."""
+        """返回流水线状态深拷贝。"""
         return copy.deepcopy(self.state)
 
     def observe(self):
-        """Return the prerequisites and the steps that are legal right now."""
+        """返回已完成步骤、当前可执行步骤与剩余步骤。"""
         done = set(self.state["completed"])
         allowed = [s for s, req in self.state["prereqs"].items()
                    if s not in done and all(r in done for r in req)]
@@ -149,26 +154,24 @@ class Env:
                 "remaining": [s for s in self.state["prereqs"] if s not in done]}
 
     def act(self, step):
-        """Perform one step of the procedure if and only if its prerequisites are done."""
-        prereqs = self.state["prereqs"]
-        if step not in prereqs:
+        """执行一个步骤（前置必须都已完成、且不能重复）。"""
+        if step not in self.state["prereqs"]:
             raise ValueError("unknown step: %s" % step)
         if step in self.state["completed"]:
             raise ValueError("step already completed: %s" % step)
-        missing = [r for r in prereqs[step] if r not in self.state["completed"]]
+        missing = [r for r in self.state["prereqs"][step] if r not in self.state["completed"]]
         if missing:
             raise ValueError("step %s is out of order; missing prerequisites: %s" % (step, missing))
         self.state["completed"].append(step)
-        self.state["trajectory"].append({"index": len(self.state["trajectory"]) + 1, "action": step,
-                                         "result": "ok"})
-        effect = {"step": step, "completed": list(self.state["completed"])}
-        if step == "payment":
-            self.state["receipt"] = "R-1001"
-            effect["receipt"] = self.state["receipt"]
-        return effect
+        self.state["trajectory"].append({"index": len(self.state["trajectory"]) + 1, "action": step, "result": "ok"})
+        out = {"step": step, "completed": list(self.state["completed"])}
+        if step == "markdup":
+            self.state["receipt"] = "QC-R-1001"
+            out["receipt"] = self.state["receipt"]
+        return out
 
     def summary(self):
-        """Return completed steps, receipt number and trajectory length."""
+        """返回已完成步骤、回执号与轨迹长度。"""
         return {"completed": list(self.state["completed"]), "receipt": self.state["receipt"],
                 "trajectory_len": len(self.state["trajectory"])}
 ```
@@ -176,37 +179,36 @@ class Env:
 ## checks.py
 
 ```python
-"""Checks for experience_traj: the full ordered procedure ran and a receipt was issued."""
-VALID = ["form", "photo", "appointment", "payment"]
+"""测序质控流水线检查：完整有序执行、轨迹与回执一致、不可乱序。"""
+VALID = ["fastqc", "trim", "align", "markdup", "multiqc"]
 
 
 def check_all_steps_completed(state):
-    """四个步骤按合法顺序全部完成。"""
+    """五个步骤按合法顺序全部完成。"""
     return state.get("completed") == VALID
 
 
 def check_trajectory_logged(state):
-    """轨迹里恰好 4 步，index 连续且 action 与完成顺序一致。"""
+    """轨迹 5 步、index 连续、action 与 VALID 一致、result 都是 ok。"""
     tr = state.get("trajectory", [])
-    if len(tr) != 4:
-        return False
-    return [t.get("index") for t in tr] == [1, 2, 3, 4] and [t.get("action") for t in tr] == VALID \
-        and all(t.get("result") == "ok" for t in tr)
+    return (len(tr) == 5 and [t.get("index") for t in tr] == [1, 2, 3, 4, 5]
+            and [t.get("action") for t in tr] == VALID
+            and all(t.get("result") == "ok" for t in tr))
 
 
 def check_receipt_issued(state):
-    """付款步骤签发了回执 R-1001。"""
-    return state.get("receipt") == "R-1001"
+    """markdup 步骤签发了回执 QC-R-1001。"""
+    return state.get("receipt") == "QC-R-1001"
 
 
-def check_no_duplicate_or_unknown_steps(state):
-    """没有重复步骤，也没有非法步骤混入。"""
+def check_no_duplicates_or_unknown(state):
+    """completed 无重复且都在合法步骤集合内。"""
     done = state.get("completed", [])
     return len(done) == len(set(done)) and set(done) <= set(VALID)
 
 
 def check_trajectory_matches_completed(state):
-    """轨迹记录与 completed 列表严格一致（不能绕过 act 直接改状态）。"""
+    """轨迹与 completed 严格一致（不能绕过 act 改状态）。"""
     return [t.get("action") for t in state.get("trajectory", [])] == state.get("completed")
 ```
 

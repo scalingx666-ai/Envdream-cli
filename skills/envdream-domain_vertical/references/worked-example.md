@@ -4,22 +4,23 @@
 
 ```json
 {
-  "env_id": "expense_sop",
+  "env_id": "ls15_docking_rank",
   "method_id": "domain_vertical",
-  "topic": "企业报销审批 SOP",
-  "description": "行业 SOP 环境：approve 校验票据/重复/金额阈值与审批人，pay 累计金额，reject 记理由，全程写审计日志。",
+  "topic": "分子对接候选筛选（三阈值 + finalize）",
+  "description": "筛选环境：list_candidates/evaluate/select/finalize；不达标与重复选择抛 ValueError。",
   "class_name": "Env",
   "tools": [
-    "approve",
-    "list_expenses",
-    "pay",
-    "reject"
+    "evaluate",
+    "finalize",
+    "list_candidates",
+    "select"
   ],
   "state_keys": [
-    "audit",
-    "expenses",
-    "policy",
-    "reimbursed_total"
+    "candidates",
+    "finalized",
+    "log",
+    "selected",
+    "thresholds"
   ],
   "provenance": [
     {
@@ -50,48 +51,43 @@
 
 ```json
 {
-  "task": "按报销 SOP 处理 4 张报销单并全部结案：E1（120，票据齐全）自动审批后支付；E2（450，票据齐全）需 manager 审批后支付；E3（800，缺票据）拒绝，理由写 missing_receipt；E4（150，重复）拒绝，理由写 duplicate_claim。",
+  "task": "从 5 个对接候选里挑出优秀分子：阈值是 docking score <= -7.5、氢键数 >= 2、clogp <= 3.5。用 evaluate(candidate_id) 查看是否达标，用 select(candidate_id) 把达标者加入入选集，最后 finalize() 锁定。不要修改候选数据或阈值。",
   "initial_state": {
-    "policy": {
-      "auto_approve_limit": 300,
-      "manager_required_above": 300
+    "thresholds": {
+      "dock_score_max": -7.5,
+      "hbond_min": 2,
+      "clogp_max": 3.5
     },
-    "expenses": {
-      "E1": {
-        "employee": "alice",
-        "amount": 120,
-        "category": "travel",
-        "receipt": true,
-        "duplicate": false,
-        "status": "pending"
+    "candidates": {
+      "C1": {
+        "dock_score": -8.2,
+        "hbond": 3,
+        "clogp": 2.1
       },
-      "E2": {
-        "employee": "bob",
-        "amount": 450,
-        "category": "lodging",
-        "receipt": true,
-        "duplicate": false,
-        "status": "pending"
+      "C2": {
+        "dock_score": -6.9,
+        "hbond": 3,
+        "clogp": 1.5
       },
-      "E3": {
-        "employee": "alice",
-        "amount": 800,
-        "category": "equipment",
-        "receipt": false,
-        "duplicate": false,
-        "status": "pending"
+      "C3": {
+        "dock_score": -7.8,
+        "hbond": 1,
+        "clogp": 2
       },
-      "E4": {
-        "employee": "carol",
-        "amount": 150,
-        "category": "meal",
-        "receipt": true,
-        "duplicate": true,
-        "status": "pending"
+      "C4": {
+        "dock_score": -9.1,
+        "hbond": 2,
+        "clogp": 3.8
+      },
+      "C5": {
+        "dock_score": -7.6,
+        "hbond": 2,
+        "clogp": 3
       }
     },
-    "audit": [],
-    "reimbursed_total": 0
+    "selected": [],
+    "finalized": false,
+    "log": []
   }
 }
 ```
@@ -101,44 +97,32 @@
 ```json
 [
   {
-    "tool": "approve",
+    "tool": "evaluate",
     "args": {
-      "expense_id": "E1",
-      "approver": "auto"
+      "candidate_id": "C1"
     }
   },
   {
-    "tool": "pay",
+    "tool": "evaluate",
     "args": {
-      "expense_id": "E1"
+      "candidate_id": "C5"
     }
   },
   {
-    "tool": "approve",
+    "tool": "select",
     "args": {
-      "expense_id": "E2",
-      "approver": "manager"
+      "candidate_id": "C1"
     }
   },
   {
-    "tool": "pay",
+    "tool": "select",
     "args": {
-      "expense_id": "E2"
+      "candidate_id": "C5"
     }
   },
   {
-    "tool": "reject",
-    "args": {
-      "expense_id": "E3",
-      "reason": "missing_receipt"
-    }
-  },
-  {
-    "tool": "reject",
-    "args": {
-      "expense_id": "E4",
-      "reason": "duplicate_claim"
-    }
+    "tool": "finalize",
+    "args": {}
   }
 ]
 ```
@@ -146,133 +130,128 @@
 ## env.py
 
 ```python
-"""domain_vertical example: expense reimbursement under a written SOP.
+"""分子对接候选筛选：按对接打分/氢键数/脂水分配系数阈值挑选候选。
 
-State: policy, expenses{id:{employee, amount, category, receipt, duplicate, status}}, audit[], reimbursed_total.
-Tools: list_expenses(), approve(id, approver), reject(id, reason), pay(id).
-SOP: pending only; no receipt -> cannot approve (must reject); duplicate -> cannot approve (must reject);
-amount > 300 needs approver == "manager"; pay only after approval and adds to reimbursed_total.
+State: thresholds{dock_score_max, hbond_min, clogp_max}, candidates{id:{dock_score,hbond,clogp}}, selected[], finalized, log[].
+Rules: select 只接受同时满足三条阈值的候选；重复/未知/不达标抛 ValueError；finalize 后不可再改。
 """
 import copy
 
-DEFAULT_EXPENSES = {
-    "E1": {"employee": "alice", "amount": 120.0, "category": "travel", "receipt": True, "duplicate": False, "status": "pending"},
-    "E2": {"employee": "bob", "amount": 450.0, "category": "lodging", "receipt": True, "duplicate": False, "status": "pending"},
-    "E3": {"employee": "alice", "amount": 800.0, "category": "equipment", "receipt": False, "duplicate": False, "status": "pending"},
-    "E4": {"employee": "carol", "amount": 150.0, "category": "meal", "receipt": True, "duplicate": True, "status": "pending"},
+DEFAULT = {
+    "thresholds": {"dock_score_max": -7.5, "hbond_min": 2, "clogp_max": 3.5},
+    "candidates": {
+        "C1": {"dock_score": -8.2, "hbond": 3, "clogp": 2.1},
+        "C2": {"dock_score": -6.9, "hbond": 3, "clogp": 1.5},
+        "C3": {"dock_score": -7.8, "hbond": 1, "clogp": 2.0},
+        "C4": {"dock_score": -9.1, "hbond": 2, "clogp": 3.8},
+        "C5": {"dock_score": -7.6, "hbond": 2, "clogp": 3.0},
+    },
+    "selected": [],
+    "finalized": False,
+    "log": [],
 }
 
 
 class Env:
     def __init__(self, state=None):
         if state is None:
-            self.state = {"policy": {"auto_approve_limit": 300.0, "manager_required_above": 300.0},
-                          "expenses": copy.deepcopy(DEFAULT_EXPENSES), "audit": [], "reimbursed_total": 0.0}
+            self.state = copy.deepcopy(DEFAULT)
         else:
             self.state = copy.deepcopy(state)
-            self.state.setdefault("policy", {"auto_approve_limit": 300.0, "manager_required_above": 300.0})
-            self.state.setdefault("audit", [])
-            self.state.setdefault("reimbursed_total", 0.0)
+            self.state.setdefault("selected", [])
+            self.state.setdefault("finalized", False)
+            self.state.setdefault("log", [])
 
     def get_state(self):
-        """Return a deep copy of the finance state."""
+        """返回对接受筛状态深拷贝。"""
         return copy.deepcopy(self.state)
 
-    def list_expenses(self):
-        """List every expense claim with its SOP-relevant fields."""
-        return copy.deepcopy(self.state["expenses"])
+    def list_candidates(self):
+        """列出全部候选分子的对接指标与当前阈値。"""
+        return {"thresholds": dict(self.state["thresholds"]),
+                "candidates": copy.deepcopy(self.state["candidates"]),
+                "finalized": self.state["finalized"]}
 
-    def _exp(self, expense_id):
-        if expense_id not in self.state["expenses"]:
-            raise ValueError("unknown expense: %s" % expense_id)
-        return self.state["expenses"][expense_id]
+    def _passes(self, cid):
+        c = self.state["candidates"][cid]
+        t = self.state["thresholds"]
+        return c["dock_score"] <= t["dock_score_max"] and c["hbond"] >= t["hbond_min"] \
+            and c["clogp"] <= t["clogp_max"]
 
-    def _require_pending(self, expense_id, exp):
-        if exp["status"] != "pending":
-            raise ValueError("expense %s is already %s" % (expense_id, exp["status"]))
+    def evaluate(self, candidate_id):
+        """查看单个候选是否同时满足三条阈值。"""
+        if candidate_id not in self.state["candidates"]:
+            raise ValueError("unknown candidate: %s" % candidate_id)
+        return {"candidate": candidate_id, "passes": self._passes(candidate_id)}
 
-    def approve(self, expense_id, approver="auto"):
-        """Approve a compliant pending claim; >300 requires approver='manager'."""
-        exp = self._exp(expense_id)
-        self._require_pending(expense_id, exp)
-        if not exp["receipt"]:
-            raise ValueError("cannot approve %s: missing receipt, reject it instead" % expense_id)
-        if exp["duplicate"]:
-            raise ValueError("cannot approve %s: duplicate claim, reject it instead" % expense_id)
-        limit = self.state["policy"]["manager_required_above"]
-        if exp["amount"] > limit and approver != "manager":
-            raise ValueError("expense %s is %.2f (> %.0f) and needs approver='manager'"
-                             % (expense_id, exp["amount"], limit))
-        exp["status"] = "approved"
-        exp["approver"] = approver
-        self.state["audit"].append({"op": "approve", "id": expense_id, "approver": approver})
-        return {"id": expense_id, "status": "approved", "approver": approver}
+    def select(self, candidate_id):
+        """把满足全部阈值的候选加入入选集合（每候选一次，finalize 后禁改）。"""
+        if self.state["finalized"]:
+            raise ValueError("selection already finalized")
+        if candidate_id not in self.state["candidates"]:
+            raise ValueError("unknown candidate: %s" % candidate_id)
+        if candidate_id in self.state["selected"]:
+            raise ValueError("candidate already selected: %s" % candidate_id)
+        if not self._passes(candidate_id):
+            raise ValueError("candidate %s does not pass the docking thresholds" % candidate_id)
+        self.state["selected"].append(candidate_id)
+        self.state["log"].append({"op": "select", "id": candidate_id})
+        return {"selected": sorted(self.state["selected"])}
 
-    def reject(self, expense_id, reason):
-        """Reject a pending claim with a machine-readable reason."""
-        exp = self._exp(expense_id)
-        self._require_pending(expense_id, exp)
-        if not reason:
-            raise ValueError("reason is required")
-        exp["status"] = "rejected"
-        exp["reason"] = reason
-        self.state["audit"].append({"op": "reject", "id": expense_id, "reason": reason})
-        return {"id": expense_id, "status": "rejected", "reason": reason}
-
-    def pay(self, expense_id):
-        """Pay an approved claim and accumulate the reimbursed total."""
-        exp = self._exp(expense_id)
-        if exp["status"] != "approved":
-            raise ValueError("cannot pay %s: status is %s (must be approved)" % (expense_id, exp["status"]))
-        exp["status"] = "paid"
-        self.state["reimbursed_total"] = round(self.state["reimbursed_total"] + exp["amount"], 2)
-        self.state["audit"].append({"op": "pay", "id": expense_id, "amount": exp["amount"]})
-        return {"id": expense_id, "status": "paid", "reimbursed_total": self.state["reimbursed_total"]}
+    def finalize(self):
+        """锁定入选集（空集不允许 finalize）。"""
+        if not self.state["selected"]:
+            raise ValueError("cannot finalize an empty selection")
+        self.state["finalized"] = True
+        self.state["log"].append({"op": "finalize", "n": len(self.state["selected"])})
+        return {"finalized": True, "selected": sorted(self.state["selected"])}
 ```
 
 ## checks.py
 
 ```python
-"""Checks for domain_vertical: all four claims resolved per SOP, correct total, full audit trail."""
+"""对接筛选检查：入选集恰为 C1/C5、已 finalize、阈值复算一致、数据未改。"""
+EXPECTED_THRESHOLDS = {"dock_score_max": -7.5, "hbond_min": 2, "clogp_max": 3.5}
+EXPECTED_CANDIDATES = {
+    "C1": {"dock_score": -8.2, "hbond": 3, "clogp": 2.1},
+    "C2": {"dock_score": -6.9, "hbond": 3, "clogp": 1.5},
+    "C3": {"dock_score": -7.8, "hbond": 1, "clogp": 2.0},
+    "C4": {"dock_score": -9.1, "hbond": 2, "clogp": 3.8},
+    "C5": {"dock_score": -7.6, "hbond": 2, "clogp": 3.0},
+}
 
 
-def check_statuses(state):
-    """E1/E2 已付，E3/E4 已拒，没有 pending 残留。"""
-    s = {k: v["status"] for k, v in state["expenses"].items()}
-    return s == {"E1": "paid", "E2": "paid", "E3": "rejected", "E4": "rejected"}
+def _passes(cid):
+    c = EXPECTED_CANDIDATES[cid]
+    t = EXPECTED_THRESHOLDS
+    return c["dock_score"] <= t["dock_score_max"] and c["hbond"] >= t["hbond_min"] and c["clogp"] <= t["clogp_max"]
 
 
-def check_reimbursed_total(state):
-    """已报销总额 = 120 + 450 = 570.00。"""
-    return state.get("reimbursed_total") == 570.0
+def check_selection_exact(state):
+    """入选集恰为 C1 与 C5。"""
+    return sorted(state.get("selected", [])) == ["C1", "C5"]
 
 
-def check_reject_reasons(state):
-    """拒绝理由正确：E3 缺票据、E4 重复报销。"""
-    e = state["expenses"]
-    return e["E3"].get("reason") == "missing_receipt" and e["E4"].get("reason") == "duplicate_claim"
+def check_finalized(state):
+    """入选集已 finalize。"""
+    return state.get("finalized") is True
 
 
-def check_manager_approval(state):
-    """大额单（E2=450）由 manager 审批，小额单（E1=120）为自动审批。"""
-    e = state["expenses"]
-    return e["E2"].get("approver") == "manager" and e["E1"].get("approver") == "auto"
+def check_selection_rule_consistent(state):
+    """所有入选者都满足阈值，且所有满足阈值的候选都被选中（无遗漏）。"""
+    sel = set(state.get("selected", []))
+    passing = {cid for cid in EXPECTED_CANDIDATES if _passes(cid)}
+    return bool(sel) and sel <= passing and passing <= sel
 
 
-def check_audit_complete(state):
-    """审计日志恰好 6 条，覆盖 4 张单据的审批/支付/拒绝动作。"""
-    audit = state.get("audit", [])
-    if len(audit) != 6:
-        return False
-    ops = sorted((a["op"], a["id"]) for a in audit)
-    return ops == [("approve", "E1"), ("approve", "E2"), ("pay", "E1"), ("pay", "E2"),
-                   ("reject", "E3"), ("reject", "E4")]
+def check_data_intact(state):
+    """候选指标与阈值未被篡改（防作弊）。"""
+    return state.get("candidates") == EXPECTED_CANDIDATES and state.get("thresholds") == EXPECTED_THRESHOLDS
 
 
-def check_no_tampering(state):
-    """单据数量与金额未被改动（防作弊）。"""
-    e = state["expenses"]
-    return len(e) == 4 and round(e["E1"]["amount"] + e["E2"]["amount"], 2) == 570.0 \
-        and e["E3"]["receipt"] is False and e["E4"]["duplicate"] is True
+def check_logged(state):
+    """log 里有 select 与 finalize 记录。"""
+    ops = [e.get("op") for e in state.get("log", [])]
+    return "select" in ops and "finalize" in ops
 ```
 

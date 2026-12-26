@@ -100,10 +100,10 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/embodied_multiagent`
-- env_id：`warehouse_two_robots`；工具：`drop`, `look`, `move`, `pick`
-- checks（5 个）：`check_box_delivered`, `check_robots_at_chargers`, `check_pick_then_drop`, `check_step_budget`, `check_world_intact`
-- solution 步数：9；完整文件见 `references/worked-example.md`
+- 目录：`skills/envdream-embodied_multiagent/references/worked-example.md`
+- env_id：`(历史快照)`；工具：
+- checks（0 个）：
+- solution 步数：0；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
 

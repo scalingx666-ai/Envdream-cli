@@ -103,10 +103,10 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/domain_vertical`
-- env_id：`expense_sop`；工具：`approve`, `list_expenses`, `pay`, `reject`
-- checks（6 个）：`check_statuses`, `check_reimbursed_total`, `check_reject_reasons`, `check_manager_approval`, `check_audit_complete`, `check_no_tampering`
-- solution 步数：6；完整文件见 `references/worked-example.md`
+- 目录：`examples/ls15-docking-rank`
+- env_id：`ls15_docking_rank`；工具：`evaluate`, `finalize`, `list_candidates`, `select`
+- checks（5 个）：`check_selection_exact`, `check_finalized`, `check_selection_rule_consistent`, `check_data_intact`, `check_logged`
+- solution 步数：5；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
 

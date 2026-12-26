@@ -100,8 +100,8 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/difficulty_adapt`
-- env_id：`difficulty_calibration`；工具：`commit`, `summary`, `try_difficulty`
+- 目录：`examples/ls07-panel-difficulty`
+- env_id：`ls07_panel_difficulty`；工具：`commit`, `summary`, `try_difficulty`
 - checks（5 个）：`check_committed_exists`, `check_committed_in_band`, `check_rounds_match_logistic`, `check_budget_and_last_commit`, `check_band_respected`
 - solution 步数：4；完整文件见 `references/worked-example.md`
 

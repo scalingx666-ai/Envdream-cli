@@ -104,10 +104,10 @@ description: >
 
 ## 已通过的参考示例
 
-- 目录：`examples/repo2rlenv`
-- env_id：`repo_calcmini`；工具：`list_files`, `read_file`, `run_tests`, `write_file`
-- checks（4 个）：`check_tests_green`, `check_tests_untouched`, `check_verified_by_runner`, `check_run_recorded_in_history`
-- solution 步数：2；完整文件见 `references/worked-example.md`
+- 目录：`skills/envdream-repo2rlenv/references/worked-example.md`
+- env_id：`(历史快照)`；工具：
+- checks（0 个）：
+- solution 步数：0；完整文件见 `references/worked-example.md`
 
 ## 质量清单（交付前逐条打分）
 
