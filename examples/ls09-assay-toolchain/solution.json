@@ -1,0 +1,68 @@
+[
+  {
+    "tool": "invoke",
+    "args": {
+      "tool_name": "register_sample",
+      "args": {
+        "sample_id": "S1"
+      }
+    }
+  },
+  {
+    "tool": "invoke",
+    "args": {
+      "tool_name": "register_sample",
+      "args": {
+        "sample_id": "S2"
+      }
+    }
+  },
+  {
+    "tool": "invoke",
+    "args": {
+      "tool_name": "register_sample",
+      "args": {
+        "sample_id": "S3"
+      }
+    }
+  },
+  {
+    "tool": "unlock",
+    "args": {
+      "tool_name": "extract_dna"
+    }
+  },
+  {
+    "tool": "invoke",
+    "args": {
+      "tool_name": "extract_dna",
+      "args": {}
+    }
+  },
+  {
+    "tool": "unlock",
+    "args": {
+      "tool_name": "sequence_lib"
+    }
+  },
+  {
+    "tool": "invoke",
+    "args": {
+      "tool_name": "sequence_lib",
+      "args": {}
+    }
+  },
+  {
+    "tool": "unlock",
+    "args": {
+      "tool_name": "qc_report"
+    }
+  },
+  {
+    "tool": "invoke",
+    "args": {
+      "tool_name": "qc_report",
+      "args": {}
+    }
+  }
+]

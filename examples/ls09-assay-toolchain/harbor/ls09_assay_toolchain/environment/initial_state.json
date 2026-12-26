@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "register_sample": {
+      "deps": [],
+      "unlocked": true,
+      "description": "register a sample by id"
+    },
+    "extract_dna": {
+      "deps": [
+        "register_sample"
+      ],
+      "unlocked": false,
+      "description": "extract DNA for registered samples"
+    },
+    "sequence_lib": {
+      "deps": [
+        "extract_dna"
+      ],
+      "unlocked": false,
+      "description": "build sequencing libraries"
+    },
+    "qc_report": {
+      "deps": [
+        "sequence_lib"
+      ],
+      "unlocked": false,
+      "description": "render the assay QC report"
+    }
+  },
+  "invocations": [],
+  "unlocks": [],
+  "artifacts": {},
+  "world": {
+    "samples": [
+      {
+        "id": "S1",
+        "patient": "P-101",
+        "tissue": "blood"
+      },
+      {
+        "id": "S2",
+        "patient": "P-102",
+        "tissue": "tumor"
+      },
+      {
+        "id": "S3",
+        "patient": "P-103",
+        "tissue": "blood"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ls09-assay-toolchain",
+  "method": "toolgraph_mcp",
+  "family": "工具依赖图 / MCP 生态环境",
+  "topic": "实验流水线工具解锁（登记→提取→建库→QC）",
+  "hint": "state tools{deps[],unlocked}, invocations[], unlocks[], artifacts{}, world.samples; tools list_tools/unlock/invoke; unlock 需依赖已解锁且已调用。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

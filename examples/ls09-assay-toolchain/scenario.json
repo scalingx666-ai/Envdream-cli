@@ -1,0 +1,55 @@
+{
+  "task": "完成一次实验流水线并出 QC 报告：先用 register_sample 依次登记 S1、S2、S3（样本表在 world.samples 里），再 unlock 并 invoke extract_dna、sequence_lib、qc_report。要求 artifacts.report 精确等于 ASSAY QC | samples=3 libs=3 status=PASS，且不要修改 world 里的样本表。",
+  "initial_state": {
+    "tools": {
+      "register_sample": {
+        "deps": [],
+        "unlocked": true,
+        "description": "register a sample by id"
+      },
+      "extract_dna": {
+        "deps": [
+          "register_sample"
+        ],
+        "unlocked": false,
+        "description": "extract DNA for registered samples"
+      },
+      "sequence_lib": {
+        "deps": [
+          "extract_dna"
+        ],
+        "unlocked": false,
+        "description": "build sequencing libraries"
+      },
+      "qc_report": {
+        "deps": [
+          "sequence_lib"
+        ],
+        "unlocked": false,
+        "description": "render the assay QC report"
+      }
+    },
+    "invocations": [],
+    "unlocks": [],
+    "artifacts": {},
+    "world": {
+      "samples": [
+        {
+          "id": "S1",
+          "patient": "P-101",
+          "tissue": "blood"
+        },
+        {
+          "id": "S2",
+          "patient": "P-102",
+          "tissue": "tumor"
+        },
+        {
+          "id": "S3",
+          "patient": "P-103",
+          "tissue": "blood"
+        }
+      ]
+    }
+  }
+}

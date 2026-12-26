@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls09_assay_toolchain",
+      "task_dir": "examples/ls09-assay-toolchain/harbor/ls09_assay_toolchain",
+      "method_id": "toolgraph_mcp",
+      "domain": "life_science",
+      "run_dir": "examples/ls09-assay-toolchain",
+      "env_id": "ls09_assay_toolchain",
+      "record_id": "ls09-assay-toolchain",
+      "tools": [
+        "invoke",
+        "list_tools",
+        "unlock"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}
