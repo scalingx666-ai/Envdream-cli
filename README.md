@@ -91,6 +91,16 @@ python3 tools/verify_all.py
 - 未通过：`mcode exec` 报 `Sign in to MiniMax to use Agent features. Run mcode login`。沙箱内无账号凭据 / API key，
   因此**模型驱动的那一圈（读 skill → 生成文件 → 调 MCP）没能在沙箱内实跑**；协议层由 `tools/verify_all.py` 的 stdlib 客户端跑通 14/14。
 
+### 真实模型端到端运行（Volcengine Ark + DeepSeek 1214，`reports/ark_live_run.md`）
+
+用 `custom_provider` 接入 Ark 后，`mcode exec` 已真实跑通完整循环（`status: succeeded`，7.75 分钟，input 11,550 / output 13,688 tokens）：
+
+- 模型 `deepseek-v4-1-flash-1214-261214` 按 skill 写出 `env.py`(68 行)/`env.json`/`scenario.json`/`solution.json`/`checks.py`(62 行)；
+- CLI 真实调用 `mcp__envdream__validate_env` → `validate_scenario` → `gate_report` → `export_record`；
+- 环境 `library_loan_reservation`，4 个工具（borrow_book / list_books / reserve_book / return_book），4 个 check（含防作弊 `check_no_tampering`），5 步参考解、5 个反证前缀，五道闸门全 True；
+- 记录见 `live/library-loan/` 与 `datasets/ark_live.jsonl`；独立复跑 `runner.py gates` 同样全 True。
+- 注意：`--permission smart` 会拒绝读 run 目录外的源码（`PERMISSION_CONFIRMATION_UNAVAILABLE`），需用 `--permission full`；`--effort` 不被自定义 provider 支持；单步长生成可能耗时数分钟（CLI↔reasoning 模型的流式开销，直连 API 本身 2–6 秒）。
+
 ## 目录结构
 
 ```
