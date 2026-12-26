@@ -1,59 +1,185 @@
 {
   "version": 1,
   "domains": {
-    "life_science_cell": {
-      "domain_id": "life_science_cell",
-      "name": "生命科学·细胞层面",
+    "life_science": {
+      "domain_id": "life_science",
+      "name": "生命科学·医学",
       "keywords": [
         "生命科学",
+        "医学",
+        "医疗",
+        "临床",
         "细胞",
         "单细胞",
         "single-cell",
-        "single cell",
         "scrna",
         "rna-seq",
         "转录组",
         "基因",
-        "扰动",
-        "细胞周期",
-        "细胞类型",
-        "marker",
+        "蛋白",
+        "结构域",
+        "药物",
+        "分子对接",
+        "对接",
+        "测序",
         "质控",
+        "生物信息",
+        "标记物",
+        "marker",
+        "试验",
+        "临床试验",
+        "队列",
+        "入排",
+        "危急值",
+        "化验",
+        "影像",
+        "流式",
+        "细胞周期",
+        "扰动",
         "差异表达",
-        "药物处理"
+        "随机化"
       ],
       "default_method": "domain_vertical",
       "secondary_methods": [
         "spec2stateful",
-        "verifier_synth"
+        "verifier_synth",
+        "experience_traj",
+        "world_model",
+        "procedural",
+        "selfplay",
+        "difficulty_adapt",
+        "toolgraph_mcp"
       ],
       "evidence_queries": [
         "single-cell",
         "cell",
         "perturbation",
         "biology",
-        "bio"
+        "bio",
+        "clinical",
+        "medical",
+        "drug"
       ],
       "tasks": [
         {
-          "task_id": "cell-qc-filtering",
-          "topic": "单细胞 RNA-seq 质控：按基因数与线粒体比例过滤细胞与基因",
-          "hint": "state 保存一个小型计数矩阵/细胞表（cell_id、n_genes、mito_frac、counts）。工具：inspect_matrix()（汇总）、filter_cells(min_genes,max_mito_pct)（过滤并记录被移除细胞 id）、filter_genes(min_cells)（移除低表达基因）、summary()。规则：非法阈值/重复过滤抛 ValueError；checks 要校验剩余细胞集合正确、被移除记录正确、原始矩阵未被篡改、结果与参数一致。"
+          "task_id": "ls01-cell-qc",
+          "method_id": "domain_vertical",
+          "topic": "单细胞 RNA-seq 质控：过滤低质量细胞与基因",
+          "hint": "state cells{id:{n_genes,mito_frac}}, genes{gene:n_cells}, removed[], filters[]; tools inspect_matrix/filter_cells(min_genes,max_mito_pct)/filter_genes(min_cells)/summary; 重复过滤与非法阈值抛 ValueError。"
         },
         {
-          "task_id": "cell-type-annotation",
-          "topic": "细胞类型注释：用 marker 基因分数把 cluster 标注为细胞类型",
-          "hint": "state 保存 clusters 与每个 cluster 的 marker 分数（如 CD3D/CD4/CD8A/EPCAM/CD14/MS4A1 等示意基因）。工具：list_clusters()、marker_scores(cluster)、annotate(cluster,label)、unannotated()。规则：未知 cluster / 重复注释 / 未知 label 抛 ValueError；checks 校验所有 cluster 都被注释、注释与 marker 规则一致、无篡改。"
+          "task_id": "ls02-cell-annotation",
+          "method_id": "domain_vertical",
+          "topic": "细胞类型注释：用 marker 分数标注 cluster",
+          "hint": "state clusters{id:{marker:score}}, labels{}, allowed_labels[]; tools list_clusters/marker_scores/annotate/unannotated; 未知 cluster/未知 label/重复注释抛 ValueError。"
         },
         {
-          "task_id": "perturbation-de",
-          "topic": "药物扰动差异表达：筛选显著差异基因并计算效应量",
-          "hint": "state 保存 treatment/control 的表达向量与阈值（min_abs_log2fc, max_padj）。工具：list_genes()、compute_de(gene)（返回 log2fc/padj）、add_candidate(gene)、finalize()。规则：只有满足阈值的基因可入候选，重复添加或未知基因抛 ValueError；checks 校验候选集合正确、阈值被记录、原始表达数据未改。"
+          "task_id": "ls03-perturbation-de",
+          "method_id": "domain_vertical",
+          "topic": "药物扰动差异表达：筛选显著基因",
+          "hint": "state thresholds{min_abs_log2fc,max_padj}, genes{gene:{log2fc,padj}}, candidates[]; tools list_genes/compute_de/add_candidate/finalize; 只有达阈值可入候选，重复与未达阈值抛 ValueError。"
         },
         {
-          "task_id": "cell-cycle-phase",
-          "topic": "细胞周期分期：按 S/G2M 评分给细胞分期并统计比例",
-          "hint": "state 保存细胞列表与相位分数（G1/S/G2M）。工具：list_cells()、score_phase(cell)（返回 phase 与分数）、assign_phase(cell,phase)、proportions()。规则：未知 cell、重复分期、非法 phase 抛 ValueError，低分默认 G1；checks 校验所有细胞有相位、phase 判定与分数规则一致、比例可复算、分数未篡改。"
+          "task_id": "ls04-cell-cycle",
+          "method_id": "domain_vertical",
+          "topic": "细胞周期分期：按 S/G2M 评分分期并统计比例",
+          "hint": "state cells{id:{s_score,g2m_score}}, threshold, phases{}; tools list_cells/score_phase/assign_phase/proportions; 未知细胞/非法相位/重复分期抛 ValueError。"
+        },
+        {
+          "task_id": "ls05-variant-filter",
+          "method_id": "verifier_synth",
+          "topic": "变异判读验证器防作弊（补检查项 + hack 反证）",
+          "hint": "state submissions{valid-*, hack-*}, checks[], verdicts{}; tools list_submissions/list_checks/add_check/evaluate_all; 让 3 个 hack 全拒、2 个 valid 全过。"
+        },
+        {
+          "task_id": "ls06-fastq-qc",
+          "method_id": "experience_traj",
+          "topic": "测序质控流水线（有序轨迹 + 回执）",
+          "hint": "state prereqs{fastqc,trim,align,markdup,multiqc}, completed[], trajectory[], receipt; tools observe/act/summary; 乱序/重复/未知步骤抛 ValueError。"
+        },
+        {
+          "task_id": "ls07-panel-difficulty",
+          "method_id": "difficulty_adapt",
+          "topic": "基因面板难度校准（通过率入带）",
+          "hint": "state difficulty, ability, band[0.3,0.7], rounds[], committed, budget; tools try_difficulty/commit/summary; 通过率用 logistic 复算。"
+        },
+        {
+          "task_id": "ls08-microscope-control",
+          "method_id": "world_model",
+          "topic": "显微成像平台对焦与温控（确定性动力学）",
+          "hint": "state step,max_steps,sensors{focus_um,temp_c,in_focus},devices{focus_motor,cooler},history; tools observe/control; 每步按固定公式推进并计预算。"
+        },
+        {
+          "task_id": "ls09-assay-toolchain",
+          "method_id": "toolgraph_mcp",
+          "topic": "实验流水线工具解锁（登记→提取→建库→QC）",
+          "hint": "state tools{deps[],unlocked}, invocations[], unlocks[], artifacts{}, world.samples; tools list_tools/unlock/invoke; unlock 需依赖已解锁且已调用。"
+        },
+        {
+          "task_id": "ls10-trial-randomization",
+          "method_id": "procedural",
+          "topic": "临床队列随机化（LCG 确定性生成 + 均衡分臂）",
+          "hint": "state seed, patients{}, allocations{}; tools generate_cohort(n)/randomize/balance_check; 分配可由 seed 在 checks 里独立复算。"
+        },
+        {
+          "task_id": "ls11-dose-selfplay",
+          "method_id": "selfplay",
+          "topic": "剂量反应建模自博弈（设计师↔PK 模型）",
+          "hint": "state rounds[], pending_design, designs[], solver_skill; tools design(dose_index)/attempt(model)/list_rounds/best_solvable; 规则判定成败并定位边界。"
+        },
+        {
+          "task_id": "ls12-lab-critical-triage",
+          "method_id": "domain_vertical",
+          "topic": "检验科危急值分诊（分级 + 上报 + 审计）",
+          "hint": "state labs{id:{test,value,low,high,crit_low,crit_high,status,level,notified}}, audit[]; tools list_labs/triage/notify; 分级按阈值算、仅 critical 可 notify。"
+        },
+        {
+          "task_id": "ls13-trial-eligibility",
+          "method_id": "spec2stateful",
+          "topic": "临床试验入排筛选（screen + enroll）",
+          "hint": "state subjects{id:{age,egfr,prior_lines,pregnant,status,verdict,enrolled}}, audit[]; tools list_subjects/screen/enroll; 判定必须与入排标准一致。"
+        },
+        {
+          "task_id": "ls14-med-interaction",
+          "method_id": "spec2stateful",
+          "topic": "处方药物相互作用审核（定级 + 决策）",
+          "hint": "state orders{id:{drugs[],status,decision,severity}}, audit[], 相互作用表; tools list_orders/assess/resolve; major 仅可 reject。"
+        },
+        {
+          "task_id": "ls15-docking-rank",
+          "method_id": "domain_vertical",
+          "topic": "分子对接候选筛选（三阈值 + finalize）",
+          "hint": "state thresholds, candidates{id:{dock_score,hbond,clogp}}, selected[], finalized; tools list_candidates/evaluate/select/finalize。"
+        },
+        {
+          "task_id": "ls16-protein-domain",
+          "method_id": "domain_vertical",
+          "topic": "蛋白结构域注释（打分 argmax）",
+          "hint": "state proteins{id:{family:score}}, annotations{}, allowed_families; tools list_proteins/domain_scores/annotate/unannotated。"
+        },
+        {
+          "task_id": "ls17-icu-vitals",
+          "method_id": "world_model",
+          "topic": "ICU 生命体征控制（升压药/补液动力学）",
+          "hint": "state step,max_steps,vitals{hr,map,spo2,alarm},devices{vasopressor,fluid},history; tools observe/control; 血压心率血氧按公式演化。"
+        },
+        {
+          "task_id": "ls18-flow-gating",
+          "method_id": "experience_traj",
+          "topic": "流式细胞术门控序列（有序轨迹 + 回执）",
+          "hint": "state prereqs{fsc_ssc→singlets→live_cells→cd45_pos→cd3_pos}, completed[], trajectory[], receipt; tools observe/act/summary。"
+        },
+        {
+          "task_id": "ls19-bioimage-seg",
+          "method_id": "domain_vertical",
+          "topic": "显微图像筛选（面积/圆度/强度三阈值）",
+          "hint": "state thresholds, images{id:{area_px,circularity,intensity}}, accepted[], finalized; tools list_images/evaluate/accept/finalize。"
+        },
+        {
+          "task_id": "ls20-cohort-qc",
+          "method_id": "domain_vertical",
+          "topic": "临床队列表格清洗（校验 + 修复 + 锁定）",
+          "hint": "state rows{id:{age,sex,weight_kg}}, validation{}, finalized; tools list_rows/validate/fix/finalize; 字段规则校验与修复。"
         }
       ]
     }
