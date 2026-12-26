@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls10_trial_randomization",
+      "task_dir": "examples/ls10-trial-randomization/harbor/ls10_trial_randomization",
+      "method_id": "procedural",
+      "domain": "life_science",
+      "run_dir": "examples/ls10-trial-randomization",
+      "env_id": "ls10_trial_randomization",
+      "record_id": "ls10-trial-randomization",
+      "tools": [
+        "balance_check",
+        "generate_cohort",
+        "randomize"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

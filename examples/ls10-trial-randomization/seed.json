@@ -1,0 +1,11 @@
+{
+  "id": "ls10-trial-randomization",
+  "method": "procedural",
+  "family": "程序化/规则生成环境",
+  "topic": "临床队列随机化（LCG 确定性生成 + 均衡分臂）",
+  "hint": "state seed, patients{}, allocations{}; tools generate_cohort(n)/randomize/balance_check; 分配可由 seed 在 checks 里独立复算。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

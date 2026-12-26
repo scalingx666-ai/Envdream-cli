@@ -1,0 +1,10 @@
+{
+  "task": "对临床试验队列做随机化：先用 generate_cohort(5) 生成 5 个受试者 P1–P5，再用 randomize() 按 seed 做均衡分臂（分到 A/B 两臂），最后调 balance_check() 记录均衡检查。不要修改 seed，也不要手动改 patients。",
+  "initial_state": {
+    "seed": 11,
+    "patients": {},
+    "allocations": {},
+    "checked": false,
+    "log": []
+  }
+}

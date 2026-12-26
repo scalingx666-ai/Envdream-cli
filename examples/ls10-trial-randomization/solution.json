@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "generate_cohort",
+    "args": {
+      "n": 5
+    }
+  },
+  {
+    "tool": "randomize",
+    "args": {}
+  },
+  {
+    "tool": "balance_check",
+    "args": {}
+  }
+]
