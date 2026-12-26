@@ -1,0 +1,26 @@
+{
+  "task": "按流式细胞术的合法门控顺序完成全部五步：fsc_ssc → singlets → live_cells → cd45_pos → cd3_pos。每一步都必须用 act(gate) 执行，不能跳步或乱序；cd3_pos 完成后会得到门控回执 GATE-77。",
+  "initial_state": {
+    "prereqs": {
+      "fsc_ssc": [],
+      "singlets": [
+        "fsc_ssc"
+      ],
+      "live_cells": [
+        "singlets"
+      ],
+      "cd45_pos": [
+        "live_cells"
+      ],
+      "cd3_pos": [
+        "cd45_pos"
+      ]
+    },
+    "completed": [],
+    "trajectory": [],
+    "receipt": null,
+    "notes": [
+      "cytometry run opened"
+    ]
+  }
+}

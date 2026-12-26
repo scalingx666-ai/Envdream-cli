@@ -1,0 +1,23 @@
+{
+  "prereqs": {
+    "fsc_ssc": [],
+    "singlets": [
+      "fsc_ssc"
+    ],
+    "live_cells": [
+      "singlets"
+    ],
+    "cd45_pos": [
+      "live_cells"
+    ],
+    "cd3_pos": [
+      "cd45_pos"
+    ]
+  },
+  "completed": [],
+  "trajectory": [],
+  "receipt": null,
+  "notes": [
+    "cytometry run opened"
+  ]
+}

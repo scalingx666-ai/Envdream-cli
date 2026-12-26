@@ -1,0 +1,38 @@
+{
+  "thresholds": {
+    "area_min": 50,
+    "area_max": 500,
+    "circ_min": 0.6,
+    "intensity_min": 100
+  },
+  "images": {
+    "I1": {
+      "area_px": 120,
+      "circularity": 0.8,
+      "intensity": 150
+    },
+    "I2": {
+      "area_px": 40,
+      "circularity": 0.9,
+      "intensity": 200
+    },
+    "I3": {
+      "area_px": 300,
+      "circularity": 0.5,
+      "intensity": 180
+    },
+    "I4": {
+      "area_px": 260,
+      "circularity": 0.75,
+      "intensity": 120
+    },
+    "I5": {
+      "area_px": 180,
+      "circularity": 0.7,
+      "intensity": 90
+    }
+  },
+  "accepted": [],
+  "finalized": false,
+  "log": []
+}

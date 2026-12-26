@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls18_flow_gating",
+      "task_dir": "examples/ls18-flow-gating/harbor/ls18_flow_gating",
+      "method_id": "experience_traj",
+      "domain": "life_science",
+      "run_dir": "examples/ls18-flow-gating",
+      "env_id": "ls18_flow_gating",
+      "record_id": "ls18-flow-gating",
+      "tools": [
+        "act",
+        "observe",
+        "summary"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

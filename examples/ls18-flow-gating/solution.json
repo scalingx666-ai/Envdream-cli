@@ -1,0 +1,32 @@
+[
+  {
+    "tool": "act",
+    "args": {
+      "gate": "fsc_ssc"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "gate": "singlets"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "gate": "live_cells"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "gate": "cd45_pos"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "gate": "cd3_pos"
+    }
+  }
+]

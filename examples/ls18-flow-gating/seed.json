@@ -1,0 +1,11 @@
+{
+  "id": "ls18-flow-gating",
+  "method": "experience_traj",
+  "family": "经验/交互轨迹合成",
+  "topic": "流式细胞术门控序列（有序轨迹 + 回执）",
+  "hint": "state prereqs{fsc_ssc→singlets→live_cells→cd45_pos→cd3_pos}, completed[], trajectory[], receipt; tools observe/act/summary。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}
