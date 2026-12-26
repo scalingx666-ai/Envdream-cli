@@ -1,0 +1,131 @@
+{"repo": "Accenture/mcp-bench", "url": "https://github.com/Accenture/mcp-bench", "mentioned_in": ["ae-0698"]}
+{"repo": "Accio-Lab/Dressage", "url": "https://github.com/Accio-Lab/Dressage", "mentioned_in": ["ae-0686"]}
+{"repo": "agent-infra/sandbox", "url": "https://github.com/agent-infra/sandbox", "mentioned_in": ["ae-0524", "ae-0750"]}
+{"repo": "Agentix-Project/Agentix", "url": "https://github.com/Agentix-Project/Agentix", "mentioned_in": ["ae-0691"]}
+{"repo": "aiming-lab/WebHarbor", "url": "https://github.com/aiming-lab/WebHarbor", "mentioned_in": ["ae-0675"]}
+{"repo": "aisa-group/PostTrainBench", "url": "https://github.com/aisa-group/PostTrainBench", "mentioned_in": ["ae-0753"]}
+{"repo": "alibaba/OpenSandbox", "url": "https://github.com/alibaba/OpenSandbox", "mentioned_in": ["ae-0526", "ae-0750"]}
+{"repo": "allenai/discoverybench", "url": "https://github.com/allenai/discoverybench", "mentioned_in": ["ae-0714"]}
+{"repo": "AMAP-ML/Code2World", "url": "https://github.com/AMAP-ML/Code2World", "mentioned_in": ["ae-0751"]}
+{"repo": "apple/ToolSandbox", "url": "https://github.com/apple/ToolSandbox", "mentioned_in": ["ae-0436", "ae-0754"]}
+{"repo": "AQ-MedAI/MedResearcher-R1", "url": "https://github.com/AQ-MedAI/MedResearcher-R1", "mentioned_in": ["ae-0708"]}
+{"repo": "awslabs/agentcore-rl-toolkit", "url": "https://github.com/awslabs/agentcore-rl-toolkit", "mentioned_in": ["ae-0687"]}
+{"repo": "browser-use/rl-env-use", "url": "https://github.com/browser-use/rl-env-use", "mentioned_in": ["ae-0690"]}
+{"repo": "bytedance/Repo2Run", "url": "https://github.com/bytedance/Repo2Run", "mentioned_in": ["ae-0752"]}
+{"repo": "camel-ai/seta", "url": "https://github.com/camel-ai/seta", "mentioned_in": ["ae-0751"]}
+{"repo": "CelestoAI/celesto", "url": "https://github.com/CelestoAI/celesto", "mentioned_in": ["ae-0694"]}
+{"repo": "cuhk-shenzhen-se/utboost", "url": "https://github.com/cuhk-shenzhen-se/utboost", "mentioned_in": ["ae-0753"]}
+{"repo": "Danau5tin/tbench-agentic-data-pipeline", "url": "https://github.com/Danau5tin/tbench-agentic-data-pipeline", "mentioned_in": ["ae-0689"]}
+{"repo": "danijar/crafter", "url": "https://github.com/danijar/crafter", "mentioned_in": ["ae-0621"]}
+{"repo": "DeepSoftwareAnalytics/swe-factory", "url": "https://github.com/DeepSoftwareAnalytics/swe-factory", "mentioned_in": ["ae-0752"]}
+{"repo": "e2b-dev/E2B", "url": "https://github.com/e2b-dev/E2B", "mentioned_in": ["ae-0527", "ae-0750"]}
+{"repo": "e2b-dev/open-computer-use", "url": "https://github.com/e2b-dev/open-computer-use", "mentioned_in": ["ae-0553"]}
+{"repo": "emrecanacikgoz/Tool-R0", "url": "https://github.com/emrecanacikgoz/Tool-R0", "mentioned_in": ["ae-0751"]}
+{"repo": "ethz-spylab/agentdojo", "url": "https://github.com/ethz-spylab/agentdojo", "mentioned_in": ["ae-0754"]}
+{"repo": "EuniAI/HerAgent", "url": "https://github.com/EuniAI/HerAgent", "mentioned_in": ["ae-0752"]}
+{"repo": "eval-sys/mcpmark", "url": "https://github.com/eval-sys/mcpmark", "mentioned_in": ["ae-0697"]}
+{"repo": "evalplus/evalplus", "url": "https://github.com/evalplus/evalplus", "mentioned_in": ["ae-0717"]}
+{"repo": "evo-eval/evoeval", "url": "https://github.com/evo-eval/evoeval", "mentioned_in": ["ae-0716"]}
+{"repo": "facebookresearch/meta-agents-research-environments", "url": "https://github.com/facebookresearch/meta-agents-research-environments", "mentioned_in": ["ae-0701"]}
+{"repo": "FSoft-AI4Code/SWE-Synth", "url": "https://github.com/FSoft-AI4Code/SWE-Synth", "mentioned_in": ["ae-0752"]}
+{"repo": "Future-House/BixBench", "url": "https://github.com/Future-House/BixBench", "mentioned_in": ["ae-0713"]}
+{"repo": "Gen-Verse/GenEnv", "url": "https://github.com/Gen-Verse/GenEnv", "mentioned_in": ["ae-0751"]}
+{"repo": "google-research/android_world", "url": "https://github.com/google-research/android_world", "mentioned_in": ["ae-0754"]}
+{"repo": "gumlau/awesome-workplace-agent-environments", "url": "https://github.com/gumlau/awesome-workplace-agent-environments", "mentioned_in": ["ae-0742"]}
+{"repo": "Hambaobao/SWE-Flow", "url": "https://github.com/Hambaobao/SWE-Flow", "mentioned_in": ["ae-0752"]}
+{"repo": "harbor-framework/terminal-bench-science", "url": "https://github.com/harbor-framework/terminal-bench-science", "mentioned_in": ["ae-0720"]}
+{"repo": "HealthRex/SimEHR", "url": "https://github.com/HealthRex/SimEHR", "mentioned_in": ["ae-0696"]}
+{"repo": "HHHHHejia/Awesome-AgenticLLM-RL-Papers", "url": "https://github.com/HHHHHejia/Awesome-AgenticLLM-RL-Papers", "mentioned_in": ["ae-0744"]}
+{"repo": "hud-evals/hud-python", "url": "https://github.com/hud-evals/hud-python", "mentioned_in": ["ae-0685"]}
+{"repo": "huggingface/Repo2RLEnv", "url": "https://github.com/huggingface/Repo2RLEnv", "mentioned_in": ["ae-0090", "ae-0751"]}
+{"repo": "IBM/TDD-Bench-Verified", "url": "https://github.com/IBM/TDD-Bench-Verified", "mentioned_in": ["ae-0753"]}
+{"repo": "icip-cas/LiveMCPBench", "url": "https://github.com/icip-cas/LiveMCPBench", "mentioned_in": ["ae-0699"]}
+{"repo": "inclusionAI/AEnvironment", "url": "https://github.com/inclusionAI/AEnvironment", "mentioned_in": ["ae-0528", "ae-0750"]}
+{"repo": "instavm/tarit", "url": "https://github.com/instavm/tarit", "mentioned_in": ["ae-0704"]}
+{"repo": "jc-ryan/awesome-scaling-coding-agent-envs", "url": "https://github.com/jc-ryan/awesome-scaling-coding-agent-envs", "mentioned_in": ["ae-0739"]}
+{"repo": "JetBrains-Research/EnvBench", "url": "https://github.com/JetBrains-Research/EnvBench", "mentioned_in": ["ae-0752"]}
+{"repo": "Kiln-AI/Seahaven", "url": "https://github.com/Kiln-AI/Seahaven", "mentioned_in": ["ae-0681"]}
+{"repo": "ktwu01/benchmark-radar", "url": "https://github.com/ktwu01/benchmark-radar", "mentioned_in": ["ae-0494", "ae-0748"]}
+{"repo": "kubernetes-sigs/agent-sandbox", "url": "https://github.com/kubernetes-sigs/agent-sandbox", "mentioned_in": ["ae-0525", "ae-0750"]}
+{"repo": "kvcache-ai/AgentENV", "url": "https://github.com/kvcache-ai/AgentENV", "mentioned_in": ["ae-0511", "ae-0668"]}
+{"repo": "LARK-AI-Lab/EnvFactory", "url": "https://github.com/LARK-AI-Lab/EnvFactory", "mentioned_in": ["ae-0670"]}
+{"repo": "laude-institute/harbor", "url": "https://github.com/laude-institute/harbor", "mentioned_in": ["ae-0523", "ae-0750"]}
+{"repo": "laude-institute/terminal-bench", "url": "https://github.com/laude-institute/terminal-bench", "mentioned_in": ["ae-0754"]}
+{"repo": "lblankl/SWE-MiniSandbox", "url": "https://github.com/lblankl/SWE-MiniSandbox", "mentioned_in": ["ae-0688"]}
+{"repo": "lgy0404/MemGUI-Bench", "url": "https://github.com/lgy0404/MemGUI-Bench", "mentioned_in": ["ae-0706"]}
+{"repo": "LianjiaTech/astra", "url": "https://github.com/LianjiaTech/astra", "mentioned_in": ["ae-0671"]}
+{"repo": "LiberCoders/CLI-Gym", "url": "https://github.com/LiberCoders/CLI-Gym", "mentioned_in": ["ae-0678"]}
+{"repo": "logic-star-ai/swt-bench", "url": "https://github.com/logic-star-ai/swt-bench", "mentioned_in": ["ae-0753"]}
+{"repo": "matrix-agent/awesome-agentic-world-modeling", "url": "https://github.com/matrix-agent/awesome-agentic-world-modeling", "mentioned_in": ["ae-0703"]}
+{"repo": "mcp-tool-bench/MCPToolBenchPP", "url": "https://github.com/mcp-tool-bench/MCPToolBenchPP", "mentioned_in": ["ae-0700"]}
+{"repo": "Mercor-Intelligence/archipelago", "url": "https://github.com/Mercor-Intelligence/archipelago", "mentioned_in": ["ae-0684"]}
+{"repo": "meta-pytorch/OpenEnv", "url": "https://github.com/meta-pytorch/OpenEnv", "mentioned_in": ["ae-0521", "ae-0750"]}
+{"repo": "microsoft/debug-gym", "url": "https://github.com/microsoft/debug-gym", "mentioned_in": ["ae-0753"]}
+{"repo": "microsoft/Echoverse", "url": "https://github.com/microsoft/Echoverse", "mentioned_in": ["ae-0674"]}
+{"repo": "microsoft/Orchard-Agentic", "url": "https://github.com/microsoft/Orchard-Agentic", "mentioned_in": ["ae-0719"]}
+{"repo": "microsoft/RepoLaunch", "url": "https://github.com/microsoft/RepoLaunch", "mentioned_in": ["ae-0752"]}
+{"repo": "microsoft/WindowsAgentArena", "url": "https://github.com/microsoft/WindowsAgentArena", "mentioned_in": ["ae-0754"]}
+{"repo": "mlbio-epfl/HeurekaBench", "url": "https://github.com/mlbio-epfl/HeurekaBench", "mentioned_in": ["ae-0712"]}
+{"repo": "mll-lab-nu/VAGEN", "url": "https://github.com/mll-lab-nu/VAGEN", "mentioned_in": ["ae-0707"]}
+{"repo": "ModalMinds/gym-v", "url": "https://github.com/ModalMinds/gym-v", "mentioned_in": ["ae-0751"]}
+{"repo": "MSR-Orchard/WildAWM", "url": "https://github.com/MSR-Orchard/WildAWM", "mentioned_in": ["ae-0361", "ae-0751"]}
+{"repo": "neulab/SWE-Playground", "url": "https://github.com/neulab/SWE-Playground", "mentioned_in": ["ae-0752"]}
+{"repo": "open-thought/reasoning-gym", "url": "https://github.com/open-thought/reasoning-gym", "mentioned_in": ["ae-0718"]}
+{"repo": "OpenAutoCoder/live-swe-agent", "url": "https://github.com/OpenAutoCoder/live-swe-agent", "mentioned_in": ["ae-0753"]}
+{"repo": "OpenHands/critic-rubrics", "url": "https://github.com/OpenHands/critic-rubrics", "mentioned_in": ["ae-0753"]}
+{"repo": "OS-Copilot/OS-Genesis", "url": "https://github.com/OS-Copilot/OS-Genesis", "mentioned_in": ["ae-0754"]}
+{"repo": "OS-Copilot/OS-Sentinel", "url": "https://github.com/OS-Copilot/OS-Sentinel", "mentioned_in": ["ae-0709"]}
+{"repo": "OS-Copilot/ScienceBoard", "url": "https://github.com/OS-Copilot/ScienceBoard", "mentioned_in": ["ae-0754"]}
+{"repo": "OSU-NLP-Group/RedTeamCUA", "url": "https://github.com/OSU-NLP-Group/RedTeamCUA", "mentioned_in": ["ae-0705"]}
+{"repo": "P90-RushB/AgentArk", "url": "https://github.com/P90-RushB/AgentArk", "mentioned_in": ["ae-0683"]}
+{"repo": "philschmid/ai-agent-benchmark-compendium", "url": "https://github.com/philschmid/ai-agent-benchmark-compendium", "mentioned_in": ["ae-0747"]}
+{"repo": "PrimeIntellect-ai/verifiers", "url": "https://github.com/PrimeIntellect-ai/verifiers", "mentioned_in": ["ae-0522", "ae-0750"]}
+{"repo": "QuantaAlpha/GitTaskBench", "url": "https://github.com/QuantaAlpha/GitTaskBench", "mentioned_in": ["ae-0754"]}
+{"repo": "QwenLM/open-computer-use", "url": "https://github.com/QwenLM/open-computer-use", "mentioned_in": ["ae-0552"]}
+{"repo": "QwenLM/Qwen-AgentWorld", "url": "https://github.com/QwenLM/Qwen-AgentWorld", "mentioned_in": ["ae-0702"]}
+{"repo": "QwenLM/RecreationWorld", "url": "https://github.com/QwenLM/RecreationWorld", "mentioned_in": ["ae-0673"]}
+{"repo": "R2E-Gym/R2E-Gym", "url": "https://github.com/R2E-Gym/R2E-Gym", "mentioned_in": ["ae-0752"]}
+{"repo": "r2e-project/r2e", "url": "https://github.com/r2e-project/r2e", "mentioned_in": ["ae-0752"]}
+{"repo": "RUC-NLPIR/Agent-World", "url": "https://github.com/RUC-NLPIR/Agent-World", "mentioned_in": ["ae-0669"]}
+{"repo": "RUC-NLPIR/EnvScaler", "url": "https://github.com/RUC-NLPIR/EnvScaler", "mentioned_in": ["ae-0751"]}
+{"repo": "RUCAIBox/SWE-World", "url": "https://github.com/RUCAIBox/SWE-World", "mentioned_in": ["ae-0752"]}
+{"repo": "SalesforceAIResearch/MCP-Universe", "url": "https://github.com/SalesforceAIResearch/MCP-Universe", "mentioned_in": ["ae-0754"]}
+{"repo": "scaleapi/agentenv-framework", "url": "https://github.com/scaleapi/agentenv-framework", "mentioned_in": ["ae-0682"]}
+{"repo": "ServiceNow/BrowserGym", "url": "https://github.com/ServiceNow/BrowserGym", "mentioned_in": ["ae-0754"]}
+{"repo": "ServiceNow/DoomArena", "url": "https://github.com/ServiceNow/DoomArena", "mentioned_in": ["ae-0754"]}
+{"repo": "ServiceNow/GroundCUA", "url": "https://github.com/ServiceNow/GroundCUA", "mentioned_in": ["ae-0754"]}
+{"repo": "ServiceNow/WorkArena", "url": "https://github.com/ServiceNow/WorkArena", "mentioned_in": ["ae-0754"]}
+{"repo": "shepherd-agents/shepherd", "url": "https://github.com/shepherd-agents/shepherd", "mentioned_in": ["ae-0692"]}
+{"repo": "sierra-research/tau2-bench", "url": "https://github.com/sierra-research/tau2-bench", "mentioned_in": ["ae-0754"]}
+{"repo": "Snowflake-Labs/agent-world-model", "url": "https://github.com/Snowflake-Labs/agent-world-model", "mentioned_in": ["ae-0751"]}
+{"repo": "sola-st/ExecutionAgent", "url": "https://github.com/sola-st/ExecutionAgent", "mentioned_in": ["ae-0753"]}
+{"repo": "StonyBrookNLP/appworld", "url": "https://github.com/StonyBrookNLP/appworld", "mentioned_in": ["ae-0754"]}
+{"repo": "sunblaze-ucb/AgentSynth", "url": "https://github.com/sunblaze-ucb/AgentSynth", "mentioned_in": ["ae-0676"]}
+{"repo": "SWE-bench/SWE-smith", "url": "https://github.com/SWE-bench/SWE-smith", "mentioned_in": ["ae-0752"]}
+{"repo": "SWE-Gym/SWE-Gym", "url": "https://github.com/SWE-Gym/SWE-Gym", "mentioned_in": ["ae-0752"]}
+{"repo": "TarferSoul/Code2Math", "url": "https://github.com/TarferSoul/Code2Math", "mentioned_in": ["ae-0711"]}
+{"repo": "TencentYoutuResearch/EnConda-Bench", "url": "https://github.com/TencentYoutuResearch/EnConda-Bench", "mentioned_in": ["ae-0752"]}
+{"repo": "tensorchord/envd", "url": "https://github.com/tensorchord/envd", "mentioned_in": ["ae-0693"]}
+{"repo": "test-generation/issue2test", "url": "https://github.com/test-generation/issue2test", "mentioned_in": ["ae-0753"]}
+{"repo": "TheAgentArk/Toucan", "url": "https://github.com/TheAgentArk/Toucan", "mentioned_in": ["ae-0751"]}
+{"repo": "thinkwee/AgentsMeetRL", "url": "https://github.com/thinkwee/AgentsMeetRL", "mentioned_in": ["ae-0743"]}
+{"repo": "Tongyi-MAI/MAI-Gym", "url": "https://github.com/Tongyi-MAI/MAI-Gym", "mentioned_in": ["ae-0695"]}
+{"repo": "Tongyi-MAI/MobileWorld", "url": "https://github.com/Tongyi-MAI/MobileWorld", "mentioned_in": ["ae-0754"]}
+{"repo": "TraceLite-AI/Awesome-Agentic-Environments", "url": "https://github.com/TraceLite-AI/Awesome-Agentic-Environments", "mentioned_in": ["ae-0741"]}
+{"repo": "trycua/acu", "url": "https://github.com/trycua/acu", "mentioned_in": ["ae-0746"]}
+{"repo": "trycua/cua", "url": "https://github.com/trycua/cua", "mentioned_in": ["ae-0537"]}
+{"repo": "usail-hkust/LLM-MM-Agent", "url": "https://github.com/usail-hkust/LLM-MM-Agent", "mentioned_in": ["ae-0710"]}
+{"repo": "wasiahmad/Awesome-LLM-Synthetic-Data", "url": "https://github.com/wasiahmad/Awesome-LLM-Synthetic-Data", "mentioned_in": ["ae-0745"]}
+{"repo": "web-arena-x/visualwebarena", "url": "https://github.com/web-arena-x/visualwebarena", "mentioned_in": ["ae-0754"]}
+{"repo": "web-arena-x/webarena", "url": "https://github.com/web-arena-x/webarena", "mentioned_in": ["ae-0754"]}
+{"repo": "web-arena-x/webarena-infinity", "url": "https://github.com/web-arena-x/webarena-infinity", "mentioned_in": ["ae-0211", "ae-0754"]}
+{"repo": "windskyyx/Cua-Sandbox", "url": "https://github.com/windskyyx/Cua-Sandbox", "mentioned_in": ["ae-0520"]}
+{"repo": "Wusiwei0410/TerminalTraj", "url": "https://github.com/Wusiwei0410/TerminalTraj", "mentioned_in": ["ae-0751"]}
+{"repo": "XiangLi1999/AutoBencher", "url": "https://github.com/XiangLi1999/AutoBencher", "mentioned_in": ["ae-0715"]}
+{"repo": "xirui-li/ClawEnvKit", "url": "https://github.com/xirui-li/ClawEnvKit", "mentioned_in": ["ae-0680"]}
+{"repo": "xlang-ai/AgentTrek", "url": "https://github.com/xlang-ai/AgentTrek", "mentioned_in": ["ae-0677"]}
+{"repo": "xlang-ai/CUA-Gym-Hub", "url": "https://github.com/xlang-ai/CUA-Gym-Hub", "mentioned_in": ["ae-0672"]}
+{"repo": "xlang-ai/OSWorld", "url": "https://github.com/xlang-ai/OSWorld", "mentioned_in": ["ae-0754"]}
+{"repo": "yihaohu0118/Trajectory2Gym", "url": "https://github.com/yihaohu0118/Trajectory2Gym", "mentioned_in": ["ae-0679"]}
+{"repo": "yiqingxyq/RepoST", "url": "https://github.com/yiqingxyq/RepoST", "mentioned_in": ["ae-0752"]}
+{"repo": "ZackZikaiXiao/Awesome-Agent-Environments", "url": "https://github.com/ZackZikaiXiao/Awesome-Agent-Environments", "mentioned_in": ["ae-0740"]}
