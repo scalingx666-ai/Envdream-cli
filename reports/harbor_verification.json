@@ -1,0 +1,55 @@
+{
+  "n_tasks": 5,
+  "all_ok": true,
+  "manifests": [
+    "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/envdream-cli/harbor/cell-envs-4/manifest.json",
+    "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/envdream-cli/harbor/examples/manifest.json"
+  ],
+  "tasks": [
+    {
+      "task_id": "cell_qc_filtering",
+      "ok": true,
+      "reward_initial": "0.0000",
+      "reward_after_solution": "1.0000",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "n_steps": 2
+    },
+    {
+      "task_id": "cell_type_annotation",
+      "ok": true,
+      "reward_initial": "0.0000",
+      "reward_after_solution": "1.0000",
+      "checks_passed": 4,
+      "checks_total": 4,
+      "n_steps": 5
+    },
+    {
+      "task_id": "perturbation_de",
+      "ok": true,
+      "reward_initial": "0.0000",
+      "reward_after_solution": "1.0000",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "n_steps": 7
+    },
+    {
+      "task_id": "cell_cycle_phase",
+      "ok": true,
+      "reward_initial": "0.0000",
+      "reward_after_solution": "1.0000",
+      "checks_passed": 4,
+      "checks_total": 4,
+      "n_steps": 6
+    },
+    {
+      "task_id": "datacenter_plant",
+      "ok": true,
+      "reward_initial": "0.0000",
+      "reward_after_solution": "1.0000",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "n_steps": 3
+    }
+  ]
+}

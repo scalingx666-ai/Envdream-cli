@@ -1,0 +1,11 @@
+{
+  "id": "cell-type-annotation",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "细胞类型注释：用 marker 基因分数把 cluster 标注为细胞类型",
+  "hint": "state 保存 clusters 与每个 cluster 的 marker 分数（如 CD3D/CD4/CD8A/EPCAM/CD14/MS4A1 等示意基因）。工具：list_clusters()、marker_scores(cluster)、annotate(cluster,label)、unannotated()。规则：未知 cluster / 重复注释 / 未知 label 抛 ValueError；checks 校验所有 cluster 都被注释、注释与 marker 规则一致、无篡改。",
+  "domain": "life_science_cell",
+  "output_format": "harbor",
+  "batch": "cell-envs-4",
+  "created_by": "envdream plan_batch"
+}

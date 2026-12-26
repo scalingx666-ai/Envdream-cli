@@ -27,6 +27,9 @@ env.py、env.json、scenario.json、solution.json、checks.py，然后通过 env
 | gate_report() | 五道闸门：artifacts / env_interface / scenario_replay / falsifiable / provenance |
 | export_record(record_id?, seed_id?) | 仅闸门全过时追加（或覆盖）一行 JSONL 记录 |
 | get_status() / coverage_report() | run 文件 + 导出条数 / 14 方法族覆盖与验证情况 |
+| route_intent(intent, n_tasks?, output_format?) | 一句话意图 → 领域 + 方法族路由 + 任务报价单（自动路由） |
+| plan_batch(intent, run_dir?, batch_id?, export?) | 按路由为每个任务建 run 目录，写 batch.json |
+| export_harbor(run, out_dir?, task_id?) | 闸门全过后导出 Harbor 任务包（instruction/task.toml/environment/tests） |
 
 ## 工作流（写一步验一步，最多重试 5 轮）
 
@@ -51,6 +54,35 @@ env.py、env.json、scenario.json、solution.json、checks.py，然后通过 env
 7. **校验**：validate_scenario() 要求 ok: true、终态全 True、initial_all_passed: false；
    再调 gate_report() 要求 5 个闸门全 True。不通过就改文件再验。
 8. **导出**：export_record(record_id="<seed id>", seed_id="<seed id>")，确认 ok: true。
+
+## 自动路由与批量（route_intent / plan_batch）
+
+当用户给出的是**一句话需求**而不是单条 seed（例如「我想合成生命科学领域的细胞层面的，四个环境题目，harbor 格式的」）时：
+
+1. 调 `route_intent(intent="<原话>")`：返回领域（domain）、主方法族与候选方法、打分与目录证据、任务报价单（plan）。
+   - 领域识别来自 `catalog/domain_seeds.json`（含 life_science_cell 四个细胞层面任务种子）；
+   - 打分 = `ROUTING_KEYWORDS` 命中 + 领域先验 + awesome-environment 目录条目投票；
+   - 数量/格式会从原话里解析（「四个」→ 4，「harbor」→ harbor）。
+2. 确认路由合理后调 `plan_batch(intent="<原话>", run_dir="runs/<batch_id>", batch_id="<batch_id>", export="datasets/<batch_id>.jsonl")`：
+   - 为 plan 里每个任务建一个 run 目录（seed.json 含 hint/domain/batch、METHOD.md、.mcp.json）；
+   - 写入 `<run_dir>/batch.json`（路由结果 + 任务清单 + 导出路径）。
+3. 对每个 run 目录走上面的 8 步工作流（写 5 文件 → validate → gate → export_record）。
+
+## Harbor 导出（export_harbor）
+
+当一个 run 的 `gate_report` 五道闸门全过后，调 `export_harbor(run=<run_dir>, out_dir="harbor/<batch>")` 把它变成 Harbor 任务包：
+
+```
+harbor/<batch>/<task_id>/
+├── instruction.md              # 任务描述 + 工具用法（不含 verifier 细节）
+├── task.toml                   # schema_version = "1.4"
+├── environment/{Dockerfile,env.py,envctl.py,initial_state.json}
+└── tests/{test.sh,verify/run.py,checks.py}
+```
+
+- 容器里 agent 用 `python3 /app/envctl.py list-tools|show-state|call <tool> '<json>'` 操作环境，状态写 `/app/state.json`；
+- 验收获奖：`tests/test.sh` 在 agent 之后运行，`verify/run.py` 对 `/app/state.json` 跑 `check_*`，全过才 `reward=1.0`；
+- 参考解（solution.json）**不放进** Harbor 包，留在 run 目录里仅用于本地回放验证（`tools/verify_harbor.py`）。
 
 ## 方法族速查
 

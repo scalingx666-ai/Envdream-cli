@@ -245,6 +245,120 @@ def tool_get_status(root, run, export_path):
             "n_methods": len(load_methods(root)), "export_path": export_path, "n_records": n}
 
 
+# ---------------------------------------------------------------- routing / batch / harbor
+def _write_method_card(run, m):
+    lines = ["# Method card: %s (%s)" % (m["name"], m["id"]), "",
+             "> %s" % m["one_liner"], "", "## Stages"]
+    for st in m["stages"]:
+        lines.append("- **%s** %s → `%s`" % (st["stage"], st["goal"], st["artifact"]))
+    lines += ["", "## Verification", m["verification"], "",
+              "## Gates", ", ".join("`%s`" % g for g in m["gates"]), "",
+              "## Representative works (from awesome-environment)"]
+    for r in m.get("representative_works", [])[:8]:
+        link = r["links"][0]["url"] if r.get("links") else ""
+        lines.append("- %s %s" % (r["title"], link))
+    lines.append("")
+    with open(os.path.join(run, "METHOD.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
+def _write_mcp_json(root, run, export_path):
+    cfg = {"mcpServers": {"envdream": {
+        "type": "stdio", "command": "python3",
+        "args": [os.path.join(HERE, "server.py"), "--root", os.path.abspath(root),
+                 "--run", os.path.abspath(run), "--export", os.path.abspath(export_path)],
+        "enabled": True}}}
+    with open(os.path.join(run, ".mcp.json"), "w", encoding="utf-8") as f:
+        json.dump(cfg, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def tool_route_intent(root, intent, n_tasks=None, output_format=None):
+    import routing  # local import keeps the module graph flat
+    if not intent:
+        return {"ok": False, "errors": ["intent is required"]}
+    res = routing.route(root, intent, n_tasks, output_format)
+    return {"ok": True, **res,
+            "next": "plan_batch(intent=..., run_dir=..., batch_id=...)"}
+
+
+def tool_plan_batch(root, intent=None, run_dir=None, batch_id=None, n_tasks=None,
+                    output_format=None, export=None):
+    import routing
+    if not intent:
+        return {"ok": False, "errors": ["intent is required"]}
+    r = routing.route(root, intent, n_tasks, output_format)
+    plan, routing_meta, fmt = r["plan"], r["routing"], r["output_format"]
+    batch_id = batch_id or "batch"
+    run_dir = os.path.abspath(run_dir or os.path.join(root, "runs", batch_id))
+    export_path = os.path.abspath(export or os.path.join(root, "datasets", batch_id + ".jsonl"))
+    os.makedirs(run_dir, exist_ok=True)
+    tasks = []
+    for t in plan:
+        m = _method(root, t["method_id"])
+        if m is None:
+            return {"ok": False, "errors": ["unknown method in plan: %s" % t["method_id"]]}
+        d = os.path.join(run_dir, t["task_id"])
+        os.makedirs(d, exist_ok=True)
+        seed = {
+            "id": t["task_id"], "method": m["id"], "family": m["name"],
+            "topic": t["topic"], "hint": t.get("hint", ""),
+            "domain": t.get("domain"), "output_format": t.get("output_format", fmt),
+            "batch": batch_id, "created_by": "envdream plan_batch",
+        }
+        with open(os.path.join(d, "seed.json"), "w", encoding="utf-8") as f:
+            json.dump(seed, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        _write_method_card(d, m)
+        _write_mcp_json(root, d, export_path)
+        tasks.append({"task_id": t["task_id"], "method_id": m["id"], "topic": t["topic"],
+                      "run_dir": d, "output_format": seed["output_format"]})
+    manifest = {"batch_id": batch_id, "intent": intent, "output_format": fmt,
+                "routing": routing_meta, "export": export_path,
+                "tasks": [{"task_id": x["task_id"], "method_id": x["method_id"],
+                           "topic": x["topic"], "run_dir": os.path.relpath(x["run_dir"], root)}
+                          for x in tasks]}
+    with open(os.path.join(run_dir, "batch.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    return {"ok": True, "batch_id": batch_id, "run_dir": run_dir, "n_tasks": len(tasks),
+            "output_format": fmt, "export": export_path, "routing": routing_meta,
+            "tasks": [{"task_id": x["task_id"], "method_id": x["method_id"], "topic": x["topic"]}
+                      for x in tasks],
+            "next": "for each task: write env.py/env.json/scenario.json/solution.json/checks.py → gate_report → export_record → export_harbor"}
+
+
+def tool_export_harbor(root, run, out_dir=None, task_id=None):
+    import harbor
+    gates = tool_gate_report(root, run)
+    if not gates.get("ok"):
+        return {"ok": False, "errors": ["gate_report failed; fix before exporting harbor"],
+                "gates": gates.get("gates")}
+    env_meta = _read_json(os.path.join(run, "env.json"), {}) or {}
+    seed = _read_json(os.path.join(run, "seed.json"), {}) or {}
+    scenario = _read_json(os.path.join(run, "scenario.json"), {}) or {}
+    hroot = os.path.abspath(out_dir or os.path.join(root, "harbor"))
+    info = harbor.build(root, run, hroot, task_id=task_id, env_meta=env_meta,
+                        scenario=scenario, seed=seed)
+    manifest_path = os.path.join(hroot, "manifest.json")
+    manifest = _read_json(manifest_path, {}) or {"tasks": []}
+    entry = {
+        "task_id": info["task_id"], "task_dir": os.path.relpath(info["task_dir"], root),
+        "method_id": env_meta.get("method_id") or seed.get("method"), "domain": seed.get("domain"),
+        "run_dir": os.path.relpath(os.path.abspath(run), root), "env_id": env_meta.get("env_id"),
+        "record_id": seed.get("id") or os.path.basename(run),
+        "tools": [t["name"] for t in info["tools"]],
+        "files": info["files"],
+    }
+    manifest["tasks"] = [t for t in manifest.get("tasks", []) if t.get("task_id") != entry["task_id"]] + [entry]
+    manifest["n_tasks"] = len(manifest["tasks"])
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    return {"ok": True, "task_id": info["task_id"], "task_dir": info["task_dir"],
+            "files": info["files"], "manifest": manifest_path, "n_tasks": manifest["n_tasks"]}
+
+
 def tool_coverage_report(root, export_path):
     ms = load_methods(root)
     records = []

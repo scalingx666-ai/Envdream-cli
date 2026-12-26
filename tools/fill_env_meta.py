@@ -13,9 +13,21 @@ REPO_URL = "https://github.com/scalingx666-ai/awesome-environment"
 
 def main():
     methods = {m["id"]: m for m in core.load_methods(ROOT)}
+    targets = []
     ex_root = os.path.join(ROOT, "examples")
     for name in sorted(os.listdir(ex_root)):
-        run = os.path.join(ex_root, name)
+        targets.append(os.path.join(ex_root, name))
+    runs_root = os.path.join(ROOT, "runs")
+    if os.path.isdir(runs_root):
+        for batch in sorted(os.listdir(runs_root)):
+            bdir = os.path.join(runs_root, batch)
+            if os.path.isdir(bdir):
+                for name in sorted(os.listdir(bdir)):
+                    d = os.path.join(bdir, name)
+                    if os.path.isdir(d) and os.path.exists(os.path.join(d, "seed.json")):
+                        targets.append(d)
+    for run in targets:
+        name = os.path.relpath(run, ROOT)
         meta_path = os.path.join(run, "env.json")
         if not os.path.exists(meta_path):
             continue

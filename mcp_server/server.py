@@ -38,6 +38,13 @@ _T = [
     ("get_status", "Show run files, catalog size and dataset record count.", {"run": {"type": "string"}}, []),
     ("coverage_report", "Per-method coverage: catalog entries, example presence, verified records, check counts.",
      {}, []),
+    ("route_intent", "Route a natural-language synthesis intent to method families + a task plan (auto-routing).",
+     {"intent": {"type": "string"}, "n_tasks": {"type": "integer"}, "output_format": {"type": "string"}}, ["intent"]),
+    ("plan_batch", "Route the intent and create one run directory per task (seed.json/METHOD.md/.mcp.json) + batch.json.",
+     {"intent": {"type": "string"}, "run_dir": {"type": "string"}, "batch_id": {"type": "string"},
+      "n_tasks": {"type": "integer"}, "output_format": {"type": "string"}, "export": {"type": "string"}}, ["intent"]),
+    ("export_harbor", "Export a gate-passing run as a Harbor task package (instruction.md/task.toml/environment/tests).",
+     {"run": {"type": "string"}, "out_dir": {"type": "string"}, "task_id": {"type": "string"}}, []),
 ]
 TOOLS = [{"name": n, "description": d, "inputSchema": {"type": "object", "properties": p,
           "required": r, "additionalProperties": False}} for n, d, p, r in _T]
@@ -88,6 +95,13 @@ def handle(req, root, default_run, export):
                 out = core.tool_get_status(root, run, export)
             elif name == "coverage_report":
                 out = core.tool_coverage_report(root, export)
+            elif name == "route_intent":
+                out = core.tool_route_intent(root, args.get("intent"), args.get("n_tasks"), args.get("output_format"))
+            elif name == "plan_batch":
+                out = core.tool_plan_batch(root, args.get("intent"), args.get("run_dir"), args.get("batch_id"),
+                                           args.get("n_tasks"), args.get("output_format"), args.get("export"))
+            elif name == "export_harbor":
+                out = core.tool_export_harbor(root, run, args.get("out_dir"), args.get("task_id"))
             else:
                 return {"jsonrpc": "2.0", "id": rid, "error": {"code": -32602, "message": f"unknown tool {name}"}}
         except Exception as e:  # noqa: BLE001
