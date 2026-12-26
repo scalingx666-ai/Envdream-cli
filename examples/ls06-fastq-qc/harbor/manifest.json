@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls06_fastq_qc_pipeline",
+      "task_dir": "examples/ls06-fastq-qc/harbor/ls06_fastq_qc_pipeline",
+      "method_id": "experience_traj",
+      "domain": "life_science",
+      "run_dir": "examples/ls06-fastq-qc",
+      "env_id": "ls06_fastq_qc_pipeline",
+      "record_id": "ls06-fastq-qc",
+      "tools": [
+        "act",
+        "observe",
+        "summary"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

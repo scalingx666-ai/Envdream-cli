@@ -1,0 +1,12 @@
+{
+  "difficulty": 1,
+  "ability": 5,
+  "band": [
+    0.3,
+    0.7
+  ],
+  "rounds": [],
+  "committed": null,
+  "budget": 4,
+  "note": "panel calibration round"
+}

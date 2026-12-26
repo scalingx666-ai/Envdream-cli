@@ -1,0 +1,32 @@
+[
+  {
+    "tool": "act",
+    "args": {
+      "step": "fastqc"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "step": "trim"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "step": "align"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "step": "markdup"
+    }
+  },
+  {
+    "tool": "act",
+    "args": {
+      "step": "multiqc"
+    }
+  }
+]

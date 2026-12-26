@@ -1,0 +1,11 @@
+{
+  "id": "ls06-fastq-qc",
+  "method": "experience_traj",
+  "family": "经验/交互轨迹合成",
+  "topic": "测序质控流水线（有序轨迹 + 回执）",
+  "hint": "state prereqs{fastqc,trim,align,markdup,multiqc}, completed[], trajectory[], receipt; tools observe/act/summary; 乱序/重复/未知步骤抛 ValueError。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls07_panel_difficulty",
+      "task_dir": "examples/ls07-panel-difficulty/harbor/ls07_panel_difficulty",
+      "method_id": "difficulty_adapt",
+      "domain": "life_science",
+      "run_dir": "examples/ls07-panel-difficulty",
+      "env_id": "ls07_panel_difficulty",
+      "record_id": "ls07-panel-difficulty",
+      "tools": [
+        "commit",
+        "summary",
+        "try_difficulty"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

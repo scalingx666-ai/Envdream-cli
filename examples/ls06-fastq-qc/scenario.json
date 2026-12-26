@@ -1,0 +1,26 @@
+{
+  "task": "按测序质控流水线的合法顺序完成全部五个步骤：fastqc → trim → align → markdup → multiqc。每一步都要用 act(step) 执行，不得跳步或乱序；markdup 完成后应签发回执 QC-R-1001。",
+  "initial_state": {
+    "prereqs": {
+      "fastqc": [],
+      "trim": [
+        "fastqc"
+      ],
+      "align": [
+        "trim"
+      ],
+      "markdup": [
+        "align"
+      ],
+      "multiqc": [
+        "markdup"
+      ]
+    },
+    "completed": [],
+    "trajectory": [],
+    "receipt": null,
+    "notes": [
+      "run started by pipeline driver"
+    ]
+  }
+}
