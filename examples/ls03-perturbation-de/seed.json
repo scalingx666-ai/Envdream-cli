@@ -1,0 +1,11 @@
+{
+  "id": "ls03-perturbation-de",
+  "method": "domain_vertical",
+  "family": "垂直行业/企业办公环境",
+  "topic": "药物扰动差异表达：筛选显著基因",
+  "hint": "state thresholds{min_abs_log2fc,max_padj}, genes{gene:{log2fc,padj}}, candidates[]; tools list_genes/compute_de/add_candidate/finalize; 只有达阈值可入候选，重复与未达阈值抛 ValueError。",
+  "domain": "life_science",
+  "output_format": "harbor",
+  "batch": "life-science-20",
+  "created_by": "envdream plan_batch"
+}

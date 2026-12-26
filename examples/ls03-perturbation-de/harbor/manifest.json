@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "task_id": "ls03_perturbation_de",
+      "task_dir": "examples/ls03-perturbation-de/harbor/ls03_perturbation_de",
+      "method_id": "domain_vertical",
+      "domain": "life_science",
+      "run_dir": "examples/ls03-perturbation-de",
+      "env_id": "ls03_perturbation_de",
+      "record_id": "ls03-perturbation-de",
+      "tools": [
+        "add_candidate",
+        "compute_de",
+        "finalize",
+        "list_genes"
+      ],
+      "files": [
+        "environment/Dockerfile",
+        "environment/env.py",
+        "environment/envctl.py",
+        "environment/initial_state.json",
+        "instruction.md",
+        "task.toml",
+        "tests/checks.py",
+        "tests/test.sh",
+        "tests/verify/run.py"
+      ]
+    }
+  ],
+  "n_tasks": 1
+}

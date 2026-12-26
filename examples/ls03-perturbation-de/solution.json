@@ -1,0 +1,42 @@
+[
+  {
+    "tool": "compute_de",
+    "args": {
+      "gene": "GENE1"
+    }
+  },
+  {
+    "tool": "compute_de",
+    "args": {
+      "gene": "GENE3"
+    }
+  },
+  {
+    "tool": "compute_de",
+    "args": {
+      "gene": "GENE5"
+    }
+  },
+  {
+    "tool": "add_candidate",
+    "args": {
+      "gene": "GENE1"
+    }
+  },
+  {
+    "tool": "add_candidate",
+    "args": {
+      "gene": "GENE3"
+    }
+  },
+  {
+    "tool": "add_candidate",
+    "args": {
+      "gene": "GENE5"
+    }
+  },
+  {
+    "tool": "finalize",
+    "args": {}
+  }
+]
