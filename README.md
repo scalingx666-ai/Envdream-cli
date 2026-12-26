@@ -3,7 +3,7 @@
 把 [awesome-environment](https://github.com/scalingx666-ai/awesome-environment) 里的环境合成方法抽象成 **1 个 MCP server + 1 个 skill + 14 个方法族 + 14 个已实测通过的可运行示例** 的最小 CLI 数据合成栈。
 
 - **目录来源**：awesome-environment（MIT，commit `f36e845`）共解析 **755 行**、**690 个唯一作品**、**594 篇 arXiv**、**131 个 GitHub 仓库**，逐行映射到 14 个方法族（覆盖 100% 的行）。
-- **MCP server**：0 外部依赖的 stdlib stdio JSON-RPC 2.0 服务，11 个工具（目录检索 / 方法配方 / 建 run / 校验 / 闸门 / 导出 / 覆盖率）。
+- **MCP server**：0 外部依赖的 stdlib stdio JSON-RPC 2.0 服务，14 个工具（目录检索 / 方法配方 / 建 run / **自动路由** / **批量计划** / 校验 / 闸门 / 导出 / **Harbor 导出** / 覆盖率）。
 - **skill**：`skills/envdream/SKILL.md` + `references/methods/*.md` 14 张方法卡（已同步到工作区 `.skills/envdream/`）。
 - **真实示例**：`examples/` 下 14 个方法族各 1 个真环境（`env.py` 由 `runner.py` 子进程真实导入执行），合 **73 个 check、71 步参考解、71 个“真前缀必然失败”反证**，全部通过 5 道闸门并导出到 `datasets/examples.jsonl`（14 条）。
 
@@ -55,6 +55,39 @@ mcode exec --cwd <run_dir>              ← 循环层（MiniMax Code CLI）
 | `provenance` | `env.json.method_id` 命中 14 方法族；`provenance` 至少一条真实 URL（由 `tools/fill_env_meta.py` 从目录库回填） |
 
 任一闸门失败，`export_record` 直接拒绝写盘（已实测：截断 `solution.json` 后 `scenario_replay` / `falsifiable` 变红，导出目录保持空）。
+
+## 一句话需求 → 自动路由 → 批量环境 → Harbor 任务包
+
+不需要手工挑方法族。把需求原话交给 `route_intent` / `plan_batch`，它会识别领域、给方法族打分、从原话解析数量和输出格式，并生成 run 目录；每个 run 过完五道闸门后，`export_harbor` 直接产出 Harbor 任务包。
+
+```bash
+python3 mcp_client.py --root . call route_intent '{"intent":"我想合成生命科学领域的细胞层面的，四个环境题目，harbor 格式的"}'
+python3 mcp_client.py --root . call plan_batch '{"intent":"我想合成生命科学领域的细胞层面的，四个环境题目，harbor 格式的","run_dir":"runs/cell-envs-4","batch_id":"cell-envs-4","export":"datasets/cell-envs-4.jsonl"}'
+# 对 runs/cell-envs-4/<task> 写 5 个文件 → gate_report → export_record → export_harbor
+python3 mcp_client.py --root . --run runs/cell-envs-4/cell-qc-filtering call export_harbor '{"out_dir":"harbor/cell-envs-4"}'
+python3 tools/verify_harbor.py harbor/cell-envs-4/manifest.json
+```
+
+实测（见 [`reports/cell-harbor-run.md`](reports/cell-harbor-run.md)）：该需求被路由到 `domain_vertical`（生命科学领域先验 + 关键词命中 + 9 条目录证据），`harbor`/4 个任务从原话解析，产出 4 个细胞层面环境：
+
+| task | 工具 | check | 参考解步数 | Harbor 回放（初始→回放后） |
+|---|---|---:|---:|---|
+| cell-qc-filtering（单细胞 RNA-seq 质控） | 4 | 5 | 2 | 0.0000 → 1.0000 |
+| cell-type-annotation（marker 注释细胞类型） | 4 | 4 | 5 | 0.0000 → 1.0000 |
+| perturbation-de（药物扰动差异表达筛选） | 4 | 5 | 7 | 0.0000 → 1.0000 |
+| cell-cycle-phase（细胞周期分期与比例） | 4 | 4 | 6 | 0.0000 → 1.0000 |
+
+**Harbor 包结构**（与 FVCB 的 Harbor 布局一致，`schema_version = "1.4"`）：
+
+```
+harbor/cell-envs-4/cell_qc_filtering/
+├── instruction.md              # 目标 + envctl 用法 + 工具清单（不含 checks 细节）
+├── task.toml                   # [task]/[metadata]/[verifier]/[agent]/[environment]
+├── environment/{Dockerfile, env.py, envctl.py, initial_state.json}
+└── tests/{test.sh, verify/run.py, checks.py}
+```
+
+容器内 agent 用 `python3 /app/envctl.py call <tool> '<json>'` 操作环境（状态写 `/app/state.json`）；`tests/test.sh` 在 agent 之后对终态跑 `check_*`，全过才 `reward=1.0`。参考解不放进 Harbor 包，只留在 run 目录供 `tools/verify_harbor.py` 本地回放（无 Docker）。
 
 ## 快速开始（本地有登录态时）
 
@@ -109,14 +142,18 @@ envdream-cli/
 │   ├── entries.jsonl        755 行目录（section / title / summary / links / arxiv / github / families）
 │   ├── repos.jsonl          131 个 GitHub 仓库及其出处条目
 │   ├── methods.json         14 个方法族配方（stages / artifacts / gates / representative_works）
+│   ├── domain_seeds.json    领域任务种子库（含 life_science_cell 四个细胞层面任务）
 │   └── coverage.json        统计：行数、唯一作品、链接数、每族条目数
-├── mcp_server/{server.py,core.py,runner.py}
+├── mcp_server/{server.py,core.py,runner.py,routing.py,harbor.py}
 ├── mcp_client.py            stdlib MCP 客户端（库 + CLI）
 ├── skills/envdream/{SKILL.md,references/methods/*.md}
 ├── examples/<method_id>/    seed.json env.py env.json scenario.json solution.json checks.py METHOD.md
-├── datasets/examples.jsonl  14 条已过闸门记录
-├── reports/{verification.md,verification.json,cli_check.md}
-├── tools/{build_catalog.py,fill_env_meta.py,gen_skill_cards.py,verify_all.py,bootstrap_mcp.py}
+├── runs/cell-envs-4/        自动路由批量：4 个细胞 run（+ batch.json）
+├── live/library-loan/       真实 LLM（DeepSeek 1214）合成产物与 trace
+├── harbor/cell-envs-4/      Harbor 任务包 ×4（+ manifest.json）；harbor/examples/ 为既有示例导出对照
+├── datasets/{examples,cell-envs-4,ark_live}.jsonl
+├── reports/{verification.md,verification.json,harbor_verification.json,cli_check.md,ark_live_run.md,cell-harbor-run.md}
+├── tools/{build_catalog.py,fill_env_meta.py,gen_skill_cards.py,verify_all.py,verify_harbor.py,bootstrap_mcp.py}
 ├── seeds/example-world-model.json + batch.sh   多 seed 批量驱动模板
 └── README.md / LICENSE / .mcp.json.example
 ```
