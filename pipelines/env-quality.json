@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "env-quality",
+  "description": "DataJuicer-style pipeline applied to environment records: normalize -> dedup -> quality filters -> selection",
+  "pipeline": [
+    {
+      "name": "mapper_default_fields",
+      "fields": {
+        "domain": "life_science"
+      }
+    },
+    {
+      "name": "mapper_add_domain_tag",
+      "domain": "life_science"
+    },
+    {
+      "name": "dedup_by_task_signature"
+    },
+    {
+      "name": "filter_has_data_source"
+    },
+    {
+      "name": "filter_min_entities",
+      "min_entities": 15
+    },
+    {
+      "name": "filter_min_checks",
+      "min_checks": 4
+    },
+    {
+      "name": "filter_max_literal_ids",
+      "max_literal_ids": 0
+    },
+    {
+      "name": "filter_min_sensitivity",
+      "min_ratio": 0.5
+    },
+    {
+      "name": "filter_flags_absent",
+      "banned": [
+        "vacuous_check_on_empty_state",
+        "redundant_solution_steps",
+        "initial_state_all_passing",
+        "checks_insensitive_to_state"
+      ]
+    },
+    {
+      "name": "filter_flags_absent",
+      "banned": [
+        "redundant_solution_steps"
+      ]
+    },
+    {
+      "name": "filter_flags_absent",
+      "banned": [
+        "vacuous_check_on_empty_state"
+      ]
+    },
+    {
+      "name": "filter_min_score",
+      "min_score": 70
+    },
+    {
+      "name": "mapper_add_curation_stamp",
+      "stage": "curated"
+    },
+    {
+      "name": "select_topk",
+      "k": 50,
+      "by": "score"
+    }
+  ]
+}

@@ -49,3 +49,7 @@ python3 mcp_client.py --root . call plan_batch '{"intent":"<用户原话>","run_
 
 router MCP 与方法绑定 MCP 都提供知识库工具：目录条目、路由结果、seed、过闸记录、Harbor 包会自动入库；要查历史结论/示例/方法/目录，调 `kb_search(query, topk, kind?)`；本轮的关键结论用 `kb_add(text, title, kind='note')` 持久化到 `kb/documents.jsonl`。
 后端是 zvec（FTS jieba BM25 + 256 维向量，RRF 融合），索引在本地临时目录按需重建；详见 `docs/KNOWLEDGE_BASE.md`。
+
+## 算子库与 RSI 闭环
+
+生成后先让 **envdream-checker** 跑 `quality_review`；不过则 `rsi_step` 把失败模式沉淀为下一轮约束并自动追加算子；质量数据用 `pipeline_run` / `ops_list` 处理（DataJuicer 风格 filter/mapper/dedup/selector）。详见 skills/envdream-rsi/SKILL.md 与 docs/OPS_AND_RSI.md。

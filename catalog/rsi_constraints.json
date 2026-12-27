@@ -1,0 +1,24 @@
+{
+  "round": 1,
+  "constraints": [
+    "checks 禁止用字面量实体 id（C1/P1/S1…）逐条比对，必须写 _helper 从 state 重算",
+    "env.json 必须声明 data_source{dataset, accession, metric}，初始状态数值须来自真实实测数据（实体≥15、数值字段≥25、去重值≥10）",
+    "solution 每步都必须不可省略：删掉任意一步后终态不得全绿",
+    "每条 check 对空 state {} 必须返回 False 且不抛异常（用 bool(state.get(...)) 守卫）"
+  ],
+  "learned_ops": [
+    {
+      "name": "filter_flags_absent",
+      "banned": [
+        "redundant_solution_steps"
+      ]
+    },
+    {
+      "name": "filter_flags_absent",
+      "banned": [
+        "vacuous_check_on_empty_state"
+      ]
+    }
+  ],
+  "avg_score": 58.8
+}

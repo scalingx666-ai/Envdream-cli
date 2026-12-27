@@ -1,0 +1,454 @@
+{
+  "n": 20,
+  "avg_score": 58.8,
+  "dim_avg": {
+    "realism": 0.4,
+    "interaction": 18.5,
+    "verifier": 17.2,
+    "anticheat": 9.8,
+    "falsifiable": 12.9
+  },
+  "verdicts": {
+    "needs_revision": 17,
+    "pass": 1,
+    "reject": 2
+  },
+  "flag_counts": {
+    "hardcoded_entity_ids_in_checks": 19,
+    "no_data_source": 20,
+    "vacuous_check_on_empty_state": 5,
+    "redundant_solution_steps": 6
+  },
+  "rows": [
+    {
+      "task": "ls01-cell-qc",
+      "ok": true,
+      "score": 59,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 12,
+        "verifier": 17,
+        "anticheat": 15,
+        "falsifiable": 15
+      },
+      "entities": 6,
+      "has_ds": false,
+      "literal_ids": 10,
+      "sensitivity": 0.8
+    },
+    {
+      "task": "ls02-cell-annotation",
+      "ok": true,
+      "score": 75,
+      "verdict": "pass",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 8,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 15,
+        "falsifiable": 15
+      },
+      "entities": 5,
+      "has_ds": false,
+      "literal_ids": 14,
+      "sensitivity": 0.5
+    },
+    {
+      "task": "ls03-perturbation-de",
+      "ok": true,
+      "score": 50,
+      "verdict": "needs_revision",
+      "flags": [
+        "vacuous_check_on_empty_state",
+        "hardcoded_entity_ids_in_checks",
+        "redundant_solution_steps",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 5,
+        "falsifiable": 8
+      },
+      "entities": 6,
+      "has_ds": false,
+      "literal_ids": 9,
+      "sensitivity": 0.667
+    },
+    {
+      "task": "ls04-cell-cycle",
+      "ok": true,
+      "score": 67,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 15,
+        "falsifiable": 15
+      },
+      "entities": 5,
+      "has_ds": false,
+      "literal_ids": 8,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls05-variant-filter",
+      "ok": true,
+      "score": 57,
+      "verdict": "needs_revision",
+      "flags": [
+        "vacuous_check_on_empty_state",
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 5,
+        "falsifiable": 15
+      },
+      "entities": 5,
+      "has_ds": false,
+      "literal_ids": 8,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls06-fastq-qc",
+      "ok": true,
+      "score": 52,
+      "verdict": "needs_revision",
+      "flags": [
+        "vacuous_check_on_empty_state",
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 0,
+        "falsifiable": 15
+      },
+      "entities": 5,
+      "has_ds": false,
+      "literal_ids": 7,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls07-panel-difficulty",
+      "ok": true,
+      "score": 49,
+      "verdict": "reject",
+      "flags": [
+        "redundant_solution_steps",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 21,
+        "anticheat": 0,
+        "falsifiable": 8
+      },
+      "entities": 2,
+      "has_ds": false,
+      "literal_ids": 1,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls08-microscope-control",
+      "ok": true,
+      "score": 55,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 13,
+        "verifier": 17,
+        "anticheat": 10,
+        "falsifiable": 15
+      },
+      "entities": 3,
+      "has_ds": false,
+      "literal_ids": 2,
+      "sensitivity": 0.75
+    },
+    {
+      "task": "ls09-assay-toolchain",
+      "ok": true,
+      "score": 67,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 15,
+        "falsifiable": 15
+      },
+      "entities": 4,
+      "has_ds": false,
+      "literal_ids": 10,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls10-trial-randomization",
+      "ok": true,
+      "score": 67,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 15,
+        "falsifiable": 15
+      },
+      "entities": 0,
+      "has_ds": false,
+      "literal_ids": 3,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls11-dose-selfplay",
+      "ok": true,
+      "score": 52,
+      "verdict": "needs_revision",
+      "flags": [
+        "vacuous_check_on_empty_state",
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 0,
+        "falsifiable": 15
+      },
+      "entities": 0,
+      "has_ds": false,
+      "literal_ids": 2,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls12-lab-critical-triage",
+      "ok": true,
+      "score": 67,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 15,
+        "falsifiable": 15
+      },
+      "entities": 4,
+      "has_ds": false,
+      "literal_ids": 6,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls13-trial-eligibility",
+      "ok": true,
+      "score": 57,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 5,
+        "falsifiable": 15
+      },
+      "entities": 5,
+      "has_ds": false,
+      "literal_ids": 7,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls14-med-interaction",
+      "ok": true,
+      "score": 60,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "redundant_solution_steps",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 15,
+        "falsifiable": 8
+      },
+      "entities": 3,
+      "has_ds": false,
+      "literal_ids": 6,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls15-docking-rank",
+      "ok": true,
+      "score": 60,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "redundant_solution_steps",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 15,
+        "falsifiable": 8
+      },
+      "entities": 5,
+      "has_ds": false,
+      "literal_ids": 9,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls16-protein-domain",
+      "ok": true,
+      "score": 67,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 15,
+        "falsifiable": 15
+      },
+      "entities": 4,
+      "has_ds": false,
+      "literal_ids": 8,
+      "sensitivity": 0.5
+    },
+    {
+      "task": "ls17-icu-vitals",
+      "ok": true,
+      "score": 47,
+      "verdict": "reject",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 5,
+        "verifier": 17,
+        "anticheat": 10,
+        "falsifiable": 15
+      },
+      "entities": 4,
+      "has_ds": false,
+      "literal_ids": 2,
+      "sensitivity": 0.75
+    },
+    {
+      "task": "ls18-flow-gating",
+      "ok": true,
+      "score": 52,
+      "verdict": "needs_revision",
+      "flags": [
+        "vacuous_check_on_empty_state",
+        "hardcoded_entity_ids_in_checks",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 0,
+        "falsifiable": 15
+      },
+      "entities": 5,
+      "has_ds": false,
+      "literal_ids": 7,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls19-bioimage-seg",
+      "ok": true,
+      "score": 60,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "redundant_solution_steps",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 15,
+        "falsifiable": 8
+      },
+      "entities": 5,
+      "has_ds": false,
+      "literal_ids": 9,
+      "sensitivity": 1.0
+    },
+    {
+      "task": "ls20-cohort-qc",
+      "ok": true,
+      "score": 55,
+      "verdict": "needs_revision",
+      "flags": [
+        "hardcoded_entity_ids_in_checks",
+        "redundant_solution_steps",
+        "no_data_source"
+      ],
+      "dimensions": {
+        "realism": 0,
+        "interaction": 20,
+        "verifier": 17,
+        "anticheat": 10,
+        "falsifiable": 8
+      },
+      "entities": 5,
+      "has_ds": false,
+      "literal_ids": 8,
+      "sensitivity": 1.0
+    }
+  ]
+}

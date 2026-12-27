@@ -200,6 +200,58 @@ def mode_gates(run):
     return out
 
 
+def _probe_checks(checks_mod, state):
+    names = sorted(n for n in dir(checks_mod) if n.startswith("check_") and callable(getattr(checks_mod, n)))
+    out, errs = {}, []
+    for n in names:
+        try:
+            out[n] = bool(getattr(checks_mod, n)(copy.deepcopy(state)))
+        except Exception as e:  # noqa: BLE001
+            out[n] = False
+            errs.append("%s: %s: %s" % (n, type(e).__name__, e))
+    return out, errs
+
+
+def mode_review(run):
+    cls, scenario, checks_mod, solution = _replay(run)
+    init = copy.deepcopy(scenario["initial_state"])
+    initial, e0 = _probe_checks(checks_mod, init)
+    envf = _make_env(cls, init)
+    for step in solution:
+        getattr(envf, step["tool"])(**(step.get("args") or {}))
+    final_state = _get_state(envf)
+    final, e1 = _probe_checks(checks_mod, final_state)
+    empty, e2 = _probe_checks(checks_mod, {})
+    redundant = []
+    for i in range(len(solution)):
+        try:
+            env2 = _make_env(cls, init)
+            for j, step in enumerate(solution):
+                if j == i:
+                    continue
+                getattr(env2, step["tool"])(**(step.get("args") or {}))
+            res, _ = _probe_checks(checks_mod, _get_state(env2))
+            if res and all(res.values()):
+                redundant.append(i)
+        except Exception:  # noqa: BLE001
+            pass
+    sensitivity = {}
+    for k in sorted(final_state.keys()):
+        if k in init and init[k] == final_state[k]:
+            continue
+        forged = copy.deepcopy(final_state)
+        if k in init:
+            forged[k] = copy.deepcopy(init[k])
+        else:
+            forged.pop(k, None)
+        res, _ = _probe_checks(checks_mod, forged)
+        killed = sorted(n for n, v in res.items() if not v)
+        sensitivity[k] = {"killed": killed, "flips": bool(killed)}
+    return {"ok": True, "initial": initial, "final": final, "empty": empty, "empty_errors": e2,
+            "redundant_steps": redundant, "sensitivity": sensitivity,
+            "final_state_keys": sorted(final_state.keys()), "errors": e0 + e1}
+
+
 def main():
     mode = sys.argv[1]
     run = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.getcwd()
@@ -212,6 +264,8 @@ def main():
             out = mode_validate_scenario(run)
         elif mode == "gates":
             out = mode_gates(run)
+        elif mode == "review":
+            out = mode_review(run)
         else:
             out = {"ok": False, "errors": [f"unknown mode {mode}"]}
     except Exception as e:  # noqa: BLE001
