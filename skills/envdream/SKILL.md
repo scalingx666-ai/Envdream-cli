@@ -44,3 +44,8 @@ python3 mcp_client.py --root . call plan_batch '{"intent":"<用户原话>","run_
 
 调 `get_method(method_id)` 看配方，或直接加载对应 `envdream-<method_id>` skill。
 
+
+## 知识库（kb_search / kb_add / kb_stats / kb_list）
+
+router MCP 与方法绑定 MCP 都提供知识库工具：目录条目、路由结果、seed、过闸记录、Harbor 包会自动入库；要查历史结论/示例/方法/目录，调 `kb_search(query, topk, kind?)`；本轮的关键结论用 `kb_add(text, title, kind='note')` 持久化到 `kb/documents.jsonl`。
+后端是 zvec（FTS jieba BM25 + 256 维向量，RRF 融合），索引在本地临时目录按需重建；详见 `docs/KNOWLEDGE_BASE.md`。

@@ -91,10 +91,16 @@ def tool_search_catalog(root, query, section=None, limit=10):
         hay = (e["title"] + " " + e["summary"]).lower()
         if q in hay:
             hits.append(e)
+    shown = hits[: int(limit or 10)]
+    for e in shown:
+        _kb_add(root, text=(e["title"] + " | " + e["summary"][:600]),
+                title=e["title"], kind="catalog", source="awesome-environment:" + e["section"],
+                meta={"links": e["links"][:2], "families": e.get("families")},
+                doc_id="catalog:" + e["id"])
     return {"ok": True, "query": query, "n_hits": len(hits),
             "hits": [{"title": e["title"], "section": e["section"], "families": e["families"],
                       "summary": e["summary"][:240], "links": e["links"][:2]}
-                     for e in hits[: int(limit or 10)]]}
+                     for e in shown]}
 
 
 def tool_plan_run(root, run, method_id, seed_id=None, topic=None, write_mcp=True):
@@ -140,6 +146,11 @@ def tool_plan_run(root, run, method_id, seed_id=None, topic=None, write_mcp=True
         _write_mcp_json(root, run, os.path.join(os.path.abspath(root), "datasets", m["id"] + ".jsonl"),
                         method=m["id"])
 
+    _kb_add(root, text=("seed %s | method=%s | topic=%s | hint=%s" % (
+                seed.get("id"), m["id"], seed.get("topic") or "", seed.get("hint") or "")),
+            title="seed: " + str(seed.get("id")), kind="seed", source="plan_run:" + m["id"],
+            meta={"method": m["id"], "run": os.path.relpath(run, os.path.abspath(root))},
+            doc_id="seed:" + str(seed.get("id")))
     return {"ok": True, "run": run, "method": m["id"],
             "files": sorted(os.listdir(run)),
             "required_artifacts": REQUIRED_ARTIFACTS,
@@ -225,6 +236,16 @@ def tool_export_record(root, run, export_path, record_id=None, seed_id=None):
     with open(export_path, "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    scen = record.get("scenario") or {}
+    checks = [c["name"] for c in record.get("validation", {}).get("checklist", [])]
+    _kb_add(root, text=("记录 %s | 方法 %s | 任务: %s | 工具: %s | checks: %s | 解 %d 步" % (
+                rid, record.get("method_id"), scen.get("task", "")[:400],
+                ", ".join((record.get("env_meta") or {}).get("tools", [])), ", ".join(checks),
+                len(record.get("solution") or []))),
+            title="record: " + str(rid), kind="record", source="export_record:" + record["method_id"],
+            meta={"record_id": rid, "method_id": record.get("method_id"),
+                  "dataset": os.path.relpath(export_path, os.path.abspath(root))},
+            doc_id="record:" + str(rid))
     return {"ok": True, "record_id": rid, "method_id": record["method_id"], "path": export_path,
             "replaced_existing": replaced, "n_records": len(rows),
             "n_checks": len(gates.get("validation", {}).get("checklist", []))}
@@ -273,6 +294,15 @@ def tool_route_intent(root, intent, n_tasks=None, output_format=None):
     if not intent:
         return {"ok": False, "errors": ["intent is required"]}
     res = routing.route(root, intent, n_tasks, output_format)
+    r = res["routing"]
+    _kb_add(root, text=("意图: %s | 领域: %s | 主方法: %s | 任务: %s" % (
+                intent, r.get("domain"), r.get("primary_method"),
+                ", ".join(t["task_id"] for t in res["plan"]))),
+            title="路由: " + intent[:40], kind="route", source="route_intent",
+            meta={"intent": intent, "primary_method": r.get("primary_method"),
+                  "domain": r.get("domain"), "n_tasks": res["n_tasks"],
+                  "output_format": res["output_format"]},
+            doc_id="route:" + __import__("hashlib").sha1(intent.encode("utf-8")).hexdigest()[:12])
     return {"ok": True, **res,
             "next": "plan_batch(intent=..., run_dir=..., batch_id=...)"}
 
@@ -306,6 +336,11 @@ def tool_plan_batch(root, intent=None, run_dir=None, batch_id=None, n_tasks=None
             f.write("\n")
         _write_method_card(d, m)
         _write_mcp_json(root, d, export_path, method=m["id"])
+        _kb_add(root, text=("seed %s | method=%s | topic=%s | hint=%s" % (
+                    seed["id"], m["id"], seed.get("topic"), seed.get("hint") or "")),
+                title="seed: " + seed["id"], kind="seed", source="plan_batch:" + m["id"],
+                meta={"method": m["id"], "batch": batch_id, "domain": seed.get("domain")},
+                doc_id="seed:" + seed["id"])
         tasks.append({"task_id": t["task_id"], "method_id": m["id"], "topic": t["topic"],
                       "run_dir": d, "output_format": seed["output_format"]})
     manifest = {"batch_id": batch_id, "intent": intent, "output_format": fmt,
@@ -350,6 +385,15 @@ def tool_export_harbor(root, run, out_dir=None, task_id=None):
     with open(manifest_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")
+    instr_path = os.path.join(info["task_dir"], "instruction.md")
+    instr = open(instr_path, encoding="utf-8").read() if os.path.exists(instr_path) else ""
+    tools = ", ".join(t["name"] for t in info.get("tools", []))
+    _kb_add(root, text=("Harbor 任务 %s | 方法 %s | 工具: %s | 指令: %s" % (
+                info["task_id"], entry.get("method_id"), tools, instr[:700])),
+            title="harbor: " + info["task_id"], kind="harbor", source="export_harbor:" + str(entry.get("method_id")),
+            meta={"task_id": info["task_id"], "task_dir": os.path.relpath(info["task_dir"], os.path.abspath(root)),
+                  "tools": tools},
+            doc_id="harbor:" + str(info["task_id"]))
     return {"ok": True, "task_id": info["task_id"], "task_dir": info["task_dir"],
             "files": info["files"], "manifest": manifest_path, "n_tasks": manifest["n_tasks"]}
 
@@ -388,6 +432,43 @@ def tool_list_catalog_entries(root, method_id, limit=10):
                          "summary": e["summary"][:220], "links": e["links"][:2]})
     return {"ok": True, "method_id": method_id, "n_hits": len(hits),
             "entries": hits[: int(limit or 10)]}
+
+
+# ---------------------------------------------------------------- knowledge base (zvec hybrid index)
+def _kb(root):
+    import kb as kbmod  # noqa: PLC0415
+    return kbmod.KB(root)
+
+
+def _kb_add(root, text, title=None, kind="note", source="", meta=None, doc_id=None):
+    """Best-effort ingest: never let a knowledge-base failure break the main tool path."""
+    try:
+        return _kb(root).add(text=text, title=title, kind=kind, source=source, meta=meta, doc_id=doc_id)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def tool_kb_add(root, text, title=None, kind="note", source="", meta=None, doc_id=None):
+    if not text:
+        return {"ok": False, "errors": ["text is required"]}
+    return {"ok": True, **_kb(root).add(text=text, title=title, kind=kind or "note",
+                                        source=source or "", meta=meta or {}, doc_id=doc_id)}
+
+
+def tool_kb_search(root, query, topk=5, kind=None):
+    if not query:
+        return {"ok": False, "errors": ["query is required"]}
+    hits = _kb(root).search(query, topk=topk or 5, kind=kind)
+    return {"ok": True, "query": query, "n_hits": len(hits), "hits": hits}
+
+
+def tool_kb_stats(root):
+    return {"ok": True, **_kb(root).stats()}
+
+
+def tool_kb_list(root, kind=None, limit=20):
+    rows = _kb(root).list(kind=kind, limit=limit or 20)
+    return {"ok": True, "n": len(rows), "documents": rows}
 
 
 def tool_coverage_report(root, export_path):

@@ -53,6 +53,12 @@ ROUTER_TOOLS = [
      {"intent": S, "run_dir": S, "batch_id": S, "n_tasks": I, "output_format": S, "export": S}, ["intent"]),
     ("coverage_report", "Per-method coverage: catalog entries, example presence, verified records, check counts.",
      {}, []),
+    ("kb_add", "Ingest a document into the persistent knowledge base (zvec FTS + vector).",
+     {"text": S, "title": S, "kind": S, "source": S, "meta": O, "doc_id": S}, ["text"]),
+    ("kb_search", "Hybrid search over the knowledge base: zvec FTS (jieba BM25) + dense vector, RRF fused.",
+     {"query": S, "topk": I, "kind": S}, ["query"]),
+    ("kb_stats", "Knowledge base stats: n_docs, by_kind, backend, vector_dim, store/index paths.", {}, []),
+    ("kb_list", "List recent knowledge-base documents (optionally by kind).", {"kind": S, "limit": I}, []),
 ] + VALIDATION_TOOLS
 
 METHOD_TOOLS = [
@@ -66,6 +72,12 @@ METHOD_TOOLS = [
      {"limit": I}, []),
     ("plan_run", "Create a run directory for this bound method (seed.json, METHOD.md, method-bound .mcp.json).",
      {"seed_id": S, "topic": S, "run": S, "write_mcp": {"type": "boolean"}}, []),
+    ("kb_add", "Ingest a document into the persistent knowledge base (zvec FTS + vector).",
+     {"text": S, "title": S, "kind": S, "source": S, "meta": O, "doc_id": S}, ["text"]),
+    ("kb_search", "Hybrid search over the knowledge base: zvec FTS (jieba BM25) + dense vector, RRF fused.",
+     {"query": S, "topk": I, "kind": S}, ["query"]),
+    ("kb_stats", "Knowledge base stats: n_docs, by_kind, backend, vector_dim, store/index paths.", {}, []),
+    ("kb_list", "List recent knowledge-base documents (optionally by kind).", {"kind": S, "limit": I}, []),
 ] + VALIDATION_TOOLS
 
 
@@ -143,6 +155,16 @@ def dispatch(name, args, root, method, run, export):
                                       args.get("write_mcp", True))
         return core.tool_plan_run(root, args.get("run"), args.get("method_id"),
                                   args.get("seed_id"), args.get("topic"), args.get("write_mcp", True))
+    # ---- knowledge base
+    if name == "kb_add":
+        return core.tool_kb_add(root, args.get("text"), args.get("title"), args.get("kind"),
+                                args.get("source"), args.get("meta"), args.get("doc_id"))
+    if name == "kb_search":
+        return core.tool_kb_search(root, args.get("query"), args.get("topk"), args.get("kind"))
+    if name == "kb_stats":
+        return core.tool_kb_stats(root)
+    if name == "kb_list":
+        return core.tool_kb_list(root, args.get("kind"), args.get("limit"))
     # ---- validation pipeline
     if name == "validate_env":
         return core.tool_validate_env(run)
