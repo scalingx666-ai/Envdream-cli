@@ -59,6 +59,14 @@ ROUTER_TOOLS = [
      {"query": S, "topk": I, "kind": S}, ["query"]),
     ("kb_stats", "Knowledge base stats: n_docs, by_kind, backend, vector_dim, store/index paths.", {}, []),
     ("kb_list", "List recent knowledge-base documents (optionally by kind).", {"kind": S, "limit": I}, []),
+    ("quality_review", "Checker: score the run on realism / interaction / verifier / anti-cheat / falsifiability and return a verdict (pass|needs_revision|reject).",
+     {"run": S, "save": {"type": "boolean"}}, []),
+    ("ops_list", "List DataJuicer-style operators available on environment records (filter / mapper / deduplicator / selector).",
+     {"kind": S}, []),
+    ("pipeline_run", "Run the operator pipeline (default pipelines/env-quality.json) over reviewed examples; returns per-op stats.",
+     {"config": S, "write": {"type": "boolean"}}, []),
+    ("rsi_status", "Show RSI state: round, learned constraints, learned ops, recent history.", {}, []),
+    ("rsi_step", "Run one RSI round: audit -> derive constraints -> evolve operator pipeline -> persist round report.", {}, []),
 ] + VALIDATION_TOOLS
 
 METHOD_TOOLS = [
@@ -78,6 +86,14 @@ METHOD_TOOLS = [
      {"query": S, "topk": I, "kind": S}, ["query"]),
     ("kb_stats", "Knowledge base stats: n_docs, by_kind, backend, vector_dim, store/index paths.", {}, []),
     ("kb_list", "List recent knowledge-base documents (optionally by kind).", {"kind": S, "limit": I}, []),
+    ("quality_review", "Checker: score the run on realism / interaction / verifier / anti-cheat / falsifiability and return a verdict (pass|needs_revision|reject).",
+     {"run": S, "save": {"type": "boolean"}}, []),
+    ("ops_list", "List DataJuicer-style operators available on environment records (filter / mapper / deduplicator / selector).",
+     {"kind": S}, []),
+    ("pipeline_run", "Run the operator pipeline (default pipelines/env-quality.json) over reviewed examples; returns per-op stats.",
+     {"config": S, "write": {"type": "boolean"}}, []),
+    ("rsi_status", "Show RSI state: round, learned constraints, learned ops, recent history.", {}, []),
+    ("rsi_step", "Run one RSI round: audit -> derive constraints -> evolve operator pipeline -> persist round report.", {}, []),
 ] + VALIDATION_TOOLS
 
 
@@ -155,6 +171,34 @@ def dispatch(name, args, root, method, run, export):
                                       args.get("write_mcp", True))
         return core.tool_plan_run(root, args.get("run"), args.get("method_id"),
                                   args.get("seed_id"), args.get("topic"), args.get("write_mcp", True))
+    if name == "quality_review":
+        return core.tool_quality_review(root, run, args.get("save", True))
+    if name == "ops_list":
+        import ops  # noqa: PLC0415
+        return {"ok": True, "n_ops": len(ops.list_ops(args.get("kind"))), "ops": ops.list_ops(args.get("kind"))}
+    if name == "pipeline_run":
+        import ops, rsi  # noqa: PLC0415
+        cfg = args.get("config") or os.path.join(root, "pipelines", "env-quality.json")
+        if not os.path.isabs(cfg):
+            cfg = os.path.join(root, cfg)
+        specs = (json.load(open(cfg, encoding="utf-8")) or {}).get("pipeline", []) if os.path.exists(cfg) else []
+        items = rsi.dataset_from_examples(root)
+        kept, stats, dropped = ops.run_pipeline(items, specs)
+        if args.get("write", True):
+            outp = os.path.join(root, "datasets", "curated.jsonl")
+            os.makedirs(os.path.dirname(outp), exist_ok=True)
+            with open(outp, "w", encoding="utf-8") as f:
+                for it in kept:
+                    f.write(json.dumps(it, ensure_ascii=False) + "\n")
+        return {"ok": True, "config": cfg, "n_input": len(items), "n_kept": len(kept),
+                "n_dropped": len(dropped), "stats": stats, "kept": [it.get("task") for it in kept],
+                "dropped": dropped}
+    if name == "rsi_status":
+        import rsi  # noqa: PLC0415
+        return {"ok": True, **rsi.rsi_status(root)}
+    if name == "rsi_step":
+        import rsi  # noqa: PLC0415
+        return rsi.rsi_step(root)
     # ---- knowledge base
     if name == "kb_add":
         return core.tool_kb_add(root, args.get("text"), args.get("title"), args.get("kind"),

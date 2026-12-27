@@ -120,6 +120,9 @@ def tool_plan_run(root, run, method_id, seed_id=None, topic=None, write_mcp=True
     }
     seed.setdefault("method", m["id"])
     seed.setdefault("id", seed_id or os.path.basename(run))
+    rc = _read_json(os.path.join(root, "catalog", "rsi_constraints.json"), {}) or {}
+    if rc.get("constraints"):
+        seed["rsi_constraints"] = rc["constraints"]
     if topic:
         seed["topic"] = topic
     with open(seed_path, "w", encoding="utf-8") as f:
@@ -331,6 +334,9 @@ def tool_plan_batch(root, intent=None, run_dir=None, batch_id=None, n_tasks=None
             "domain": t.get("domain"), "output_format": t.get("output_format", fmt),
             "batch": batch_id, "created_by": "envdream plan_batch",
         }
+        rc = _read_json(os.path.join(root, "catalog", "rsi_constraints.json"), {}) or {}
+        if rc.get("constraints"):
+            seed["rsi_constraints"] = rc["constraints"]
         with open(os.path.join(d, "seed.json"), "w", encoding="utf-8") as f:
             json.dump(seed, f, ensure_ascii=False, indent=2)
             f.write("\n")
@@ -469,6 +475,21 @@ def tool_kb_stats(root):
 def tool_kb_list(root, kind=None, limit=20):
     rows = _kb(root).list(kind=kind, limit=limit or 20)
     return {"ok": True, "n": len(rows), "documents": rows}
+
+
+def tool_quality_review(root, run, save=True):
+    """Checker role: run review.review_run on a run directory (optionally persist review.json)."""
+    import review as revmod  # noqa: PLC0415
+    rep = revmod.review_run(root, run)
+    if rep.get("ok") and save:
+        try:
+            with open(os.path.join(run, "review.json"), "w", encoding="utf-8") as f:
+                json.dump(rep, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            rep["saved"] = os.path.join(run, "review.json")
+        except Exception:  # noqa: BLE001
+            pass
+    return rep
 
 
 def tool_coverage_report(root, export_path):

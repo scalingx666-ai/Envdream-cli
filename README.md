@@ -4,7 +4,7 @@
 
 - **目录**：awesome-environment（MIT，commit `f36e845`）解析出 755 行、690 个唯一作品、594 篇 arXiv、131 个 GitHub 仓库，逐行映射到 14 个方法族。
 - **15 个 skill**：`envdream` 只做路由；`envdream-<method>` ×14 每个只讲一种方法（约 120–135 行：何时用、绑定 MCP、产物契约、0–8 步流程、状态/工具设计、硬规则、checks 必查项、常见坑、参考示例、质量清单）+ `references/worked-example.md`。
-- **MCP**：router 模式 18 个工具；方法绑定模式（`--method <id>`，server 名 `envdream-<id>`）16 个工具 = 知识 4（get_method_recipe / get_knowledge / get_example / list_catalog_entries）+ 绑定 plan_run + 校验 7 + **知识库 4（kb_search / kb_add / kb_stats / kb_list）**。
+- **MCP**：router 模式 23 个工具；方法绑定模式 21 个工具 = 知识 4 + 绑定 plan_run + 校验 7（含 export_harbor）+ **检查者 1（quality_review）** + **知识库 4** + **算子/RSI 4（ops_list / pipeline_run / rsi_status / rsi_step）**。
 - **20 个生命科学/医学 RL Env**：全部放在 `examples/ls01…ls20/`，每个都有 env.py / env.json / scenario.json / solution.json / checks.py / seed.json / METHOD.md 和 **Harbor 任务包** `examples/<task>/harbor/<env_id>/`；20/20 通过五道闸门 + Harbor 回放（初始 0.0000 → 参考解 1.0000）。
 - **不绑定单一 Agent**：纯 stdio MCP（JSON-RPC 2.0）+ 纯文本 skill，任何 MCP-capable / ACP Agent 都能用（见 `docs/AGENT_COMPAT.md`）。
 
@@ -37,7 +37,7 @@
 
 ## 方法族 × skill × MCP
 
-| method_id | 方法 | 目录条目 | skill | MCP（16 工具） |
+| method_id | 方法 | 目录条目 | skill | MCP（21 工具） |
 |---|---|---:|---|---|
 | spec2stateful | 规格→有状态工具环境 | 97 | envdream-spec2stateful | envdream-spec2stateful |
 | repo2rlenv | 代码库→可执行 RL 环境 | 119 | envdream-repo2rlenv | envdream-repo2rlenv |
@@ -94,6 +94,9 @@ examples/ls20-cohort-qc/harbor/ls20_cohort_qc/
 
 ```bash
 python3 tools/verify_examples.py                 # 20 个生命科学示例：闸门 → JSONL → Harbor → 回放（不需要模型）
+python3 tools/review_examples.py                 # 检查者：五维质量评分 + flags → reports/quality_audit.md
+python3 tools/data_pipeline.py                   # 算子 pipeline：过滤/映射/去重/选择 → reports/data_pipeline.md
+python3 tools/rsi_loop.py --rounds 1             # RSI：归纳约束 + 自动追加算子 + round 报告
 python3 mcp_client.py --root . --method domain_vertical --run examples/ls01-cell-qc call get_knowledge '{}'
 python3 tools/agent_setup.py --target mcode --run examples/ls01-cell-qc    # 写 .mcp.json（其他 target: claude/codex/gemini/cursor/generic）
 ```
@@ -105,6 +108,18 @@ mcode exec --cwd examples/ls01-cell-qc --output-format json --prompt-mode coding
   "按 envdream-domain_vertical skill 复核/演进这个环境：validate_env → validate_scenario → gate_report → export_record → export_harbor，最后一句话总结。"
 ```
 其他 Agent（Claude Code / Codex / Gemini / Cursor / ACP Agent）接入见 [docs/AGENT_COMPAT.md](docs/AGENT_COMPAT.md)。
+
+## 三层：检查者 · 算子库 · RSI 闭环（skill/MCP 之外的两层）
+
+只靠 agent 写 + 五道闸门不够：审计 20 个手写环境 **均分 58.8，0 条过质量线**（realism 0.4/25、20/20 无 data_source、19/20 checks 硬编码实体 id）。所以加了：
+
+**① 检查者（envdream-checker，与生成者分离）**：MCP `quality_review` 做五维评分（数据真实性 25 / 交互深度 20 / 验证器强度 25 / 防作弊鲁棒 15 / 可证伪与最小性 15）+ 对抗探针（空 state 全 False、删步冗余、终态篡改灵敏度、AST 查 checks 硬编码实体 id）+ 判定 pass / needs_revision / reject，写 `<run>/review.json`。审计报告 `reports/quality_audit.md`。
+
+**② 算子层（DataJuicer 风格，mcp_server/ops.py，18 个算子）**：OP / Filter / Mapper / Deduplicator / Selector / Pipeline 抽象 + 注册表 + 配置化 pipeline（`pipelines/env-quality.json`）+ 逐算子统计（total/kept/removed/time）。当前 20 条记录过 `filter_has_data_source` 后 **0 条保留**。MCP：ops_list / pipeline_run；CLI：python3 tools/data_pipeline.py。
+
+**③ RSI 闭环（mcp_server/rsi.py）**：`rsi_step` 一轮 = 审计 → 从 flags 归纳**生成约束** → 自动给 pipeline 追加覆盖该 flag 的**新算子** → 写 `rsi/state.json` / `catalog/rsi_constraints.json`（下一轮 plan_run/plan_batch 注入 seed 的 rsi_constraints）/ `reports/rsi_round-NN.md`。第 1 轮：均分 58.8，学到 4 条约束、自动追加 2 个算子。MCP：rsi_step / rsi_status；CLI：python3 tools/rsi_loop.py。
+
+详见 [docs/OPS_AND_RSI.md](docs/OPS_AND_RSI.md)（含 DataJuicer 借鉴点对照与诚实边界：RSI 是 harness 级，不是权重进化）。
 
 ## 知识库（zvec 向量 + BM25 混合检索，经 MCP 调用）
 
@@ -129,16 +144,20 @@ python3 mcp_client.py --root . --method domain_vertical --run examples/ls01-cell
 ```
 envdream-cli/
 ├── catalog/{entries.jsonl, repos.jsonl, methods.json, method_knowledge.json, domain_seeds.json, coverage.json}
-├── mcp_server/{server.py, core.py, runner.py, routing.py, harbor.py, kb.py}
+├── mcp_server/{server.py, core.py, runner.py, routing.py, harbor.py, kb.py, review.py, ops.py, rsi.py}
 ├── kb/documents.jsonl + kb/shards/*.jsonl  持久化知识库（846 条：catalog/method/example/harbor/record/report…；仓库以 4 个分片提交）
 ├── mcp_client.py                         stdlib MCP 客户端（--root / --method / --run）
 ├── skills/envdream/SKILL.md              路由 skill
+├── skills/envdream-checker/SKILL.md      检查者 skill（quality_review 五维评分）
+├── skills/envdream-rsi/SKILL.md          RSI skill（约束归纳 + 算子演化）
+├── pipelines/env-quality.json            算子 pipeline 配置
+├── rsi/state.json                        RSI 轮次历史（约束 / 学到的算子）
 ├── skills/envdream-<method>/SKILL.md     14 个方法 skill（每个带 references/worked-example.md）
 ├── mcp_configs/envdream-<method>.mcp.json  14 份方法绑定配置模板
 ├── examples/ls01…ls20/                   20 个生命科学 RL Env（含 seed/METHOD/harbor 包）
 ├── datasets/life-science-20.jsonl        20 条已过闸门记录
-├── reports/{life-science-20.md, harbor_verification.json, per-method-skills.md, ark_live_run.md, cli_check.md}
-├── tools/{build_catalog.py, gen_method_skills.py, skill_knowledge.py, fill_env_meta.py, verify_examples.py, agent_setup.py, bootstrap_mcp.py, kb_bootstrap.py}
+├── reports/{life-science-20.md, harbor_verification.json, quality_audit.md, data_pipeline.md, rsi_round-01.md, per-method-skills.md, cli_check.md}
+├── tools/{build_catalog.py, gen_method_skills.py, skill_knowledge.py, fill_env_meta.py, verify_examples.py, agent_setup.py, bootstrap_mcp.py, kb_bootstrap.py, kb_shard.py, review_examples.py, data_pipeline.py, rsi_loop.py}
 ├── docs/{AGENT_COMPAT.md, KNOWLEDGE_BASE.md, XIAOHONGSHU_ENVDREAM_CLI.md, poster.html} + 海报 PNG/JPG
 └── README.md / LICENSE / .mcp.json.example / batch.sh
 ```
