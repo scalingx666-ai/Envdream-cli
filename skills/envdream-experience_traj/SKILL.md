@@ -31,6 +31,9 @@ description: >
 | `export_harbor(out_dir?)` | 闸门全过才产出 Harbor 任务包 |
 | `plan_run(seed_id?, topic?)` | 以本方法建 run 目录（seed.json / METHOD.md / .mcp.json） |
 | `get_status()` | run 目录文件与导出条数 |
+| `kb_search(query, topk?, kind?)` | 知识库混合检索（zvec FTS + 向量，RRF）；自动入库：route_intent / plan_run / search_catalog / export_record / export_harbor |
+| `kb_add(text, title?, kind?, source?, doc_id?)` | 往持久化知识库追加一条文档（kb/documents.jsonl） |
+| `kb_stats()` / `kb_list(kind?, limit?)` | 知识库统计 / 最近文档 |
 
 **本方法专属知识工具**：
 
@@ -69,6 +72,8 @@ description: >
 **Step 7 — 校验**：调 `validate_scenario()`，要求 ok=true、initial_all_passed=false、终态全真；再调 `gate_report()`，要求 5 道闸门全 true。失败就改文件再验（最多 5 轮）。
 
 **Step 8 — 导出**：调 `export_record(record_id="<id>", seed_id="<id>")`；需要 Harbor 包就再调 `export_harbor(out_dir="harbor/<batch>")`。
+
+**Step 9 — 记一笔知识**：把本轮关键结论用 `kb_add(text="...", title="...", kind="note")` 写入知识库（持久化在 kb/documents.jsonl）；之后任意 Agent 可用 `kb_search(query=...)` 召回历史结论、示例、方法与目录。
 
 ## 状态设计（本方法）
 
