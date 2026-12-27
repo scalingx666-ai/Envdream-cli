@@ -41,6 +41,10 @@ python3 mcp_client.py --root . --method domain_vertical --run examples/ls01-cell
 | `export_harbor` | `harbor` | Harbor 任务 id、工具清单、instruction 摘要 |
 | `kb_bootstrap.py` | `catalog/method/method_knowledge/example/harbor/record/report/doc` | 仓库内既有语料一次性入库 |
 
+## 仓库里的分片
+
+连接器单文件载荷有限，仓库里把知识库分成 \`kb/shards/docs-01..04.jsonl\`（每片 ≤140KB）提交；\`kb.py\` 自动合并读取 \`kb/documents.jsonl\` 与全部分片（按 id 去重）。本地仍可只用单文件 \`kb/documents.jsonl\`；用 \`python3 tools/kb_shard.py\` 重新切分。
+
 ## 初始化 / 重建
 
 ```bash

@@ -130,7 +130,7 @@ python3 mcp_client.py --root . --method domain_vertical --run examples/ls01-cell
 envdream-cli/
 ├── catalog/{entries.jsonl, repos.jsonl, methods.json, method_knowledge.json, domain_seeds.json, coverage.json}
 ├── mcp_server/{server.py, core.py, runner.py, routing.py, harbor.py, kb.py}
-├── kb/documents.jsonl                   持久化知识库（846 条：catalog/method/example/harbor/record/report…）
+├── kb/documents.jsonl + kb/shards/*.jsonl  持久化知识库（846 条：catalog/method/example/harbor/record/report…；仓库以 4 个分片提交）
 ├── mcp_client.py                         stdlib MCP 客户端（--root / --method / --run）
 ├── skills/envdream/SKILL.md              路由 skill
 ├── skills/envdream-<method>/SKILL.md     14 个方法 skill（每个带 references/worked-example.md）

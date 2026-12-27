@@ -69,22 +69,41 @@ class KB:
         self._synced_sig = None
 
     # ------------------------------------------------------------ store
-    def docs(self):
-        out = []
+    def _store_files(self):
+        """documents.jsonl plus any kb/shards/*.jsonl (the repo ships shards to stay under connector limits)."""
+        files = []
         if os.path.exists(self.store):
-            for line in open(self.store, encoding="utf-8"):
+            files.append(self.store)
+        shard_dir = os.path.join(self.root, "kb", "shards")
+        if os.path.isdir(shard_dir):
+            files.extend(os.path.join(shard_dir, f) for f in sorted(os.listdir(shard_dir))
+                         if f.endswith(".jsonl"))
+        return files
+
+    def docs(self):
+        out, seen = [], set()
+        for fp in self._store_files():
+            for line in open(fp, encoding="utf-8"):
                 line = line.strip()
-                if line:
-                    try:
-                        out.append(json.loads(line))
-                    except Exception:  # noqa: BLE001
-                        continue
+                if not line:
+                    continue
+                try:
+                    d = json.loads(line)
+                except Exception:  # noqa: BLE001
+                    continue
+                if d.get("id") in seen:
+                    continue
+                seen.add(d.get("id"))
+                out.append(d)
         return out
 
     def _signature(self):
         try:
-            st = os.stat(self.store)
-            return (st.st_size, st.st_mtime_ns)
+            sig = []
+            for fp in self._store_files():
+                st = os.stat(fp)
+                sig.append((fp, st.st_size, st.st_mtime_ns))
+            return tuple(sig)
         except OSError:
             return (0, 0)
 
